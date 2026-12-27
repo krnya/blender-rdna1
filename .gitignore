@@ -1,0 +1,22 @@
+# Local upstream checkouts and build/install outputs
+/blender/
+/build/
+/deps/
+/install/
+
+# Python caches and temporary files
+**/__pycache__/
+*.pyc
+*.pyo
+*.tmp
+
+# Keep acceptance docs, benchmark summaries, probe sources, scripts, and package list;
+# exclude heavy PNG renders, telemetry timelines, and raw execution logs
+/evidence/**
+!/evidence/**/
+!/evidence/**/*.md
+!/evidence/**/*.py
+!/evidence/**/*.cpp
+!/evidence/**/*.diff
+!/evidence/audit/logs/02_installed_packages_diff.txt
+!/evidence/cycle*/verify/benchmark_summary.json

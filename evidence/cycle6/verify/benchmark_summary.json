@@ -1,0 +1,4626 @@
+{
+  "runs": [
+    {
+      "label": "probe_s2_hip_oidn_gpu_512",
+      "exit_code": 0,
+      "output": "/home/k/Projects/BlenderRX5700xt/evidence/cycle6/verify/probe_s2_hip_oidn_gpu_512.png",
+      "log": "/home/k/Projects/BlenderRX5700xt/evidence/cycle6/verify/probe_s2_hip_oidn_gpu_512.log",
+      "telemetry": "/home/k/Projects/BlenderRX5700xt/evidence/cycle6/verify/probe_s2_hip_oidn_gpu_512.telemetry.json",
+      "telemetry_data": {
+        "cmd": [
+          "/home/k/Projects/BlenderRX5700xt/install/blender",
+          "--factory-startup",
+          "--background",
+          "--debug-cycles",
+          "--log-level",
+          "3",
+          "--python-exit-code",
+          "1",
+          "--python",
+          "/home/k/Projects/BlenderRX5700xt/tests/scenes/scene2_minimal_cycles.py",
+          "--",
+          "--backend",
+          "hip_oidn",
+          "--output",
+          "/home/k/Projects/BlenderRX5700xt/evidence/cycle6/verify/probe_s2_hip_oidn_gpu_512.png",
+          "--res",
+          "512",
+          "--samples",
+          "32",
+          "--meta",
+          "/home/k/Projects/BlenderRX5700xt/evidence/cycle6/verify/probe_s2_hip_oidn_gpu_512.meta.json"
+        ],
+        "env_overrides": {
+          "WAYLAND_DISPLAY": "wayland-1",
+          "XDG_RUNTIME_DIR": "/run/user/1000"
+        },
+        "exit_code": 0,
+        "wall_time_s": 2.0656,
+        "samples_count": 21,
+        "gpu_busy_percent": {
+          "min": 2,
+          "mean": 47.29,
+          "max": 99,
+          "samples_gt_0": 21,
+          "samples_ge_20": 10
+        },
+        "vram_bytes": {
+          "total": 8573157376,
+          "baseline": 1526951936,
+          "peak": 2858971136,
+          "delta_peak_minus_baseline": 1332019200,
+          "delta_mib": 1270.31
+        },
+        "rocm_smi_sample_count": 4,
+        "log_path": "/home/k/Projects/BlenderRX5700xt/evidence/cycle6/verify/probe_s2_hip_oidn_gpu_512.log"
+      },
+      "meta_data": {
+        "requested_backend": "hip_oidn",
+        "blender_version": "5.3.1",
+        "blender_binary": "/home/k/Projects/BlenderRX5700xt/install/blender",
+        "gpu_backend_cli": null,
+        "devices_seen": [
+          {
+            "name": "AMD Ryzen 5 5500",
+            "type": "CPU",
+            "id": "CPU",
+            "use": false
+          },
+          {
+            "name": "AMD Radeon RX 5700 XT",
+            "type": "HIP",
+            "id": "HIP_AMD Radeon RX 5700 XT_0000:12:00",
+            "use": true
+          }
+        ],
+        "devices_enabled": [
+          {
+            "name": "AMD Radeon RX 5700 XT",
+            "type": "HIP",
+            "id": "HIP_AMD Radeon RX 5700 XT_0000:12:00"
+          }
+        ],
+        "use_hiprt": false,
+        "cycles_device_mode": "GPU",
+        "compute_device_type": "HIP",
+        "internal_render_time_s": 1.2241,
+        "output_path": "/home/k/Projects/BlenderRX5700xt/evidence/cycle6/verify/probe_s2_hip_oidn_gpu_512.png",
+        "scene": "scene2_minimal_cycles"
+      }
+    },
+    {
+      "label": "probe_s2_hip_oidn_cpu_512",
+      "exit_code": 0,
+      "output": "/home/k/Projects/BlenderRX5700xt/evidence/cycle6/verify/probe_s2_hip_oidn_cpu_512.png",
+      "log": "/home/k/Projects/BlenderRX5700xt/evidence/cycle6/verify/probe_s2_hip_oidn_cpu_512.log",
+      "telemetry": "/home/k/Projects/BlenderRX5700xt/evidence/cycle6/verify/probe_s2_hip_oidn_cpu_512.telemetry.json",
+      "telemetry_data": {
+        "cmd": [
+          "/home/k/Projects/BlenderRX5700xt/install/blender",
+          "--factory-startup",
+          "--background",
+          "--debug-cycles",
+          "--log-level",
+          "3",
+          "--python-exit-code",
+          "1",
+          "--python",
+          "/home/k/Projects/BlenderRX5700xt/tests/scenes/scene2_minimal_cycles.py",
+          "--",
+          "--backend",
+          "hip_oidn_cpu",
+          "--output",
+          "/home/k/Projects/BlenderRX5700xt/evidence/cycle6/verify/probe_s2_hip_oidn_cpu_512.png",
+          "--res",
+          "512",
+          "--samples",
+          "32",
+          "--meta",
+          "/home/k/Projects/BlenderRX5700xt/evidence/cycle6/verify/probe_s2_hip_oidn_cpu_512.meta.json"
+        ],
+        "env_overrides": {
+          "WAYLAND_DISPLAY": "wayland-1",
+          "XDG_RUNTIME_DIR": "/run/user/1000"
+        },
+        "exit_code": 0,
+        "wall_time_s": 2.6517,
+        "samples_count": 27,
+        "gpu_busy_percent": {
+          "min": 2,
+          "mean": 32.37,
+          "max": 99,
+          "samples_gt_0": 27,
+          "samples_ge_20": 9
+        },
+        "vram_bytes": {
+          "total": 8573157376,
+          "baseline": 1526951936,
+          "peak": 2752892928,
+          "delta_peak_minus_baseline": 1225940992,
+          "delta_mib": 1169.15
+        },
+        "rocm_smi_sample_count": 5,
+        "log_path": "/home/k/Projects/BlenderRX5700xt/evidence/cycle6/verify/probe_s2_hip_oidn_cpu_512.log"
+      },
+      "meta_data": {
+        "requested_backend": "hip_oidn_cpu",
+        "blender_version": "5.3.1",
+        "blender_binary": "/home/k/Projects/BlenderRX5700xt/install/blender",
+        "gpu_backend_cli": null,
+        "devices_seen": [
+          {
+            "name": "AMD Ryzen 5 5500",
+            "type": "CPU",
+            "id": "CPU",
+            "use": false
+          },
+          {
+            "name": "AMD Radeon RX 5700 XT",
+            "type": "HIP",
+            "id": "HIP_AMD Radeon RX 5700 XT_0000:12:00",
+            "use": true
+          }
+        ],
+        "devices_enabled": [
+          {
+            "name": "AMD Radeon RX 5700 XT",
+            "type": "HIP",
+            "id": "HIP_AMD Radeon RX 5700 XT_0000:12:00"
+          }
+        ],
+        "use_hiprt": false,
+        "cycles_device_mode": "GPU",
+        "compute_device_type": "HIP",
+        "internal_render_time_s": 1.8471,
+        "output_path": "/home/k/Projects/BlenderRX5700xt/evidence/cycle6/verify/probe_s2_hip_oidn_cpu_512.png",
+        "scene": "scene2_minimal_cycles"
+      }
+    },
+    {
+      "label": "probe_s2_hip_oidn_gpu_1024",
+      "exit_code": 0,
+      "output": "/home/k/Projects/BlenderRX5700xt/evidence/cycle6/verify/probe_s2_hip_oidn_gpu_1024.png",
+      "log": "/home/k/Projects/BlenderRX5700xt/evidence/cycle6/verify/probe_s2_hip_oidn_gpu_1024.log",
+      "telemetry": "/home/k/Projects/BlenderRX5700xt/evidence/cycle6/verify/probe_s2_hip_oidn_gpu_1024.telemetry.json",
+      "telemetry_data": {
+        "cmd": [
+          "/home/k/Projects/BlenderRX5700xt/install/blender",
+          "--factory-startup",
+          "--background",
+          "--debug-cycles",
+          "--log-level",
+          "3",
+          "--python-exit-code",
+          "1",
+          "--python",
+          "/home/k/Projects/BlenderRX5700xt/tests/scenes/scene2_minimal_cycles.py",
+          "--",
+          "--backend",
+          "hip_oidn",
+          "--output",
+          "/home/k/Projects/BlenderRX5700xt/evidence/cycle6/verify/probe_s2_hip_oidn_gpu_1024.png",
+          "--res",
+          "1024",
+          "--samples",
+          "32",
+          "--meta",
+          "/home/k/Projects/BlenderRX5700xt/evidence/cycle6/verify/probe_s2_hip_oidn_gpu_1024.meta.json"
+        ],
+        "env_overrides": {
+          "WAYLAND_DISPLAY": "wayland-1",
+          "XDG_RUNTIME_DIR": "/run/user/1000"
+        },
+        "exit_code": 0,
+        "wall_time_s": 4.7498,
+        "samples_count": 48,
+        "gpu_busy_percent": {
+          "min": 2,
+          "mean": 77.54,
+          "max": 99,
+          "samples_gt_0": 48,
+          "samples_ge_20": 38
+        },
+        "vram_bytes": {
+          "total": 8573157376,
+          "baseline": 1538859008,
+          "peak": 3237883904,
+          "delta_peak_minus_baseline": 1699024896,
+          "delta_mib": 1620.32
+        },
+        "rocm_smi_sample_count": 8,
+        "log_path": "/home/k/Projects/BlenderRX5700xt/evidence/cycle6/verify/probe_s2_hip_oidn_gpu_1024.log"
+      },
+      "meta_data": {
+        "requested_backend": "hip_oidn",
+        "blender_version": "5.3.1",
+        "blender_binary": "/home/k/Projects/BlenderRX5700xt/install/blender",
+        "gpu_backend_cli": null,
+        "devices_seen": [
+          {
+            "name": "AMD Ryzen 5 5500",
+            "type": "CPU",
+            "id": "CPU",
+            "use": false
+          },
+          {
+            "name": "AMD Radeon RX 5700 XT",
+            "type": "HIP",
+            "id": "HIP_AMD Radeon RX 5700 XT_0000:12:00",
+            "use": true
+          }
+        ],
+        "devices_enabled": [
+          {
+            "name": "AMD Radeon RX 5700 XT",
+            "type": "HIP",
+            "id": "HIP_AMD Radeon RX 5700 XT_0000:12:00"
+          }
+        ],
+        "use_hiprt": false,
+        "cycles_device_mode": "GPU",
+        "compute_device_type": "HIP",
+        "internal_render_time_s": 3.9453,
+        "output_path": "/home/k/Projects/BlenderRX5700xt/evidence/cycle6/verify/probe_s2_hip_oidn_gpu_1024.png",
+        "scene": "scene2_minimal_cycles"
+      }
+    },
+    {
+      "label": "probe_s2_hip_oidn_cpu_1024",
+      "exit_code": 0,
+      "output": "/home/k/Projects/BlenderRX5700xt/evidence/cycle6/verify/probe_s2_hip_oidn_cpu_1024.png",
+      "log": "/home/k/Projects/BlenderRX5700xt/evidence/cycle6/verify/probe_s2_hip_oidn_cpu_1024.log",
+      "telemetry": "/home/k/Projects/BlenderRX5700xt/evidence/cycle6/verify/probe_s2_hip_oidn_cpu_1024.telemetry.json",
+      "telemetry_data": {
+        "cmd": [
+          "/home/k/Projects/BlenderRX5700xt/install/blender",
+          "--factory-startup",
+          "--background",
+          "--debug-cycles",
+          "--log-level",
+          "3",
+          "--python-exit-code",
+          "1",
+          "--python",
+          "/home/k/Projects/BlenderRX5700xt/tests/scenes/scene2_minimal_cycles.py",
+          "--",
+          "--backend",
+          "hip_oidn_cpu",
+          "--output",
+          "/home/k/Projects/BlenderRX5700xt/evidence/cycle6/verify/probe_s2_hip_oidn_cpu_1024.png",
+          "--res",
+          "1024",
+          "--samples",
+          "32",
+          "--meta",
+          "/home/k/Projects/BlenderRX5700xt/evidence/cycle6/verify/probe_s2_hip_oidn_cpu_1024.meta.json"
+        ],
+        "env_overrides": {
+          "WAYLAND_DISPLAY": "wayland-1",
+          "XDG_RUNTIME_DIR": "/run/user/1000"
+        },
+        "exit_code": 0,
+        "wall_time_s": 7.6298,
+        "samples_count": 76,
+        "gpu_busy_percent": {
+          "min": 1,
+          "mean": 42.42,
+          "max": 99,
+          "samples_gt_0": 76,
+          "samples_ge_20": 32
+        },
+        "vram_bytes": {
+          "total": 8573157376,
+          "baseline": 1534664704,
+          "peak": 2805575680,
+          "delta_peak_minus_baseline": 1270910976,
+          "delta_mib": 1212.04
+        },
+        "rocm_smi_sample_count": 12,
+        "log_path": "/home/k/Projects/BlenderRX5700xt/evidence/cycle6/verify/probe_s2_hip_oidn_cpu_1024.log"
+      },
+      "meta_data": {
+        "requested_backend": "hip_oidn_cpu",
+        "blender_version": "5.3.1",
+        "blender_binary": "/home/k/Projects/BlenderRX5700xt/install/blender",
+        "gpu_backend_cli": null,
+        "devices_seen": [
+          {
+            "name": "AMD Ryzen 5 5500",
+            "type": "CPU",
+            "id": "CPU",
+            "use": false
+          },
+          {
+            "name": "AMD Radeon RX 5700 XT",
+            "type": "HIP",
+            "id": "HIP_AMD Radeon RX 5700 XT_0000:12:00",
+            "use": true
+          }
+        ],
+        "devices_enabled": [
+          {
+            "name": "AMD Radeon RX 5700 XT",
+            "type": "HIP",
+            "id": "HIP_AMD Radeon RX 5700 XT_0000:12:00"
+          }
+        ],
+        "use_hiprt": false,
+        "cycles_device_mode": "GPU",
+        "compute_device_type": "HIP",
+        "internal_render_time_s": 6.8222,
+        "output_path": "/home/k/Projects/BlenderRX5700xt/evidence/cycle6/verify/probe_s2_hip_oidn_cpu_1024.png",
+        "scene": "scene2_minimal_cycles"
+      }
+    },
+    {
+      "label": "s1_eevee_gl",
+      "exit_code": 0,
+      "output": "/home/k/Projects/BlenderRX5700xt/evidence/cycle6/verify/s1_eevee_gl.png",
+      "log": "/home/k/Projects/BlenderRX5700xt/evidence/cycle6/verify/s1_eevee_gl.log",
+      "telemetry": "/home/k/Projects/BlenderRX5700xt/evidence/cycle6/verify/s1_eevee_gl.telemetry.json",
+      "telemetry_data": {
+        "cmd": [
+          "/home/k/Projects/BlenderRX5700xt/install/blender",
+          "--factory-startup",
+          "--background",
+          "--gpu-backend",
+          "opengl",
+          "--debug-gpu",
+          "--python-exit-code",
+          "1",
+          "--python",
+          "/home/k/Projects/BlenderRX5700xt/tests/scenes/scene1_minimal_eevee.py",
+          "--",
+          "--backend",
+          "eevee_gl",
+          "--output",
+          "/home/k/Projects/BlenderRX5700xt/evidence/cycle6/verify/s1_eevee_gl.png",
+          "--res",
+          "512",
+          "--samples",
+          "32",
+          "--meta",
+          "/home/k/Projects/BlenderRX5700xt/evidence/cycle6/verify/s1_eevee_gl.meta.json"
+        ],
+        "env_overrides": {
+          "WAYLAND_DISPLAY": "wayland-1",
+          "XDG_RUNTIME_DIR": "/run/user/1000"
+        },
+        "exit_code": 0,
+        "wall_time_s": 1.4675,
+        "samples_count": 15,
+        "gpu_busy_percent": {
+          "min": 2,
+          "mean": 12.53,
+          "max": 87,
+          "samples_gt_0": 15,
+          "samples_ge_20": 2
+        },
+        "vram_bytes": {
+          "total": 8573157376,
+          "baseline": 1543217152,
+          "peak": 2745716736,
+          "delta_peak_minus_baseline": 1202499584,
+          "delta_mib": 1146.79
+        },
+        "rocm_smi_sample_count": 3,
+        "log_path": "/home/k/Projects/BlenderRX5700xt/evidence/cycle6/verify/s1_eevee_gl.log"
+      },
+      "meta_data": {
+        "requested_backend": "eevee_gl",
+        "blender_version": "5.3.1",
+        "blender_binary": "/home/k/Projects/BlenderRX5700xt/install/blender",
+        "gpu_backend_cli": null,
+        "devices_seen": [],
+        "devices_enabled": [],
+        "engine_id": "BLENDER_EEVEE",
+        "gpu_platform_error": "GPU functions for drawing requires the gpu module to be initialized. See gpu.init.",
+        "internal_render_time_s": 0.6118,
+        "output_path": "/home/k/Projects/BlenderRX5700xt/evidence/cycle6/verify/s1_eevee_gl.png",
+        "scene": "scene1_minimal_eevee"
+      }
+    },
+    {
+      "label": "s1_eevee_vk",
+      "exit_code": 0,
+      "output": "/home/k/Projects/BlenderRX5700xt/evidence/cycle6/verify/s1_eevee_vk.png",
+      "log": "/home/k/Projects/BlenderRX5700xt/evidence/cycle6/verify/s1_eevee_vk.log",
+      "telemetry": "/home/k/Projects/BlenderRX5700xt/evidence/cycle6/verify/s1_eevee_vk.telemetry.json",
+      "telemetry_data": {
+        "cmd": [
+          "/home/k/Projects/BlenderRX5700xt/install/blender",
+          "--factory-startup",
+          "--background",
+          "--gpu-backend",
+          "vulkan",
+          "--debug-gpu",
+          "--python-exit-code",
+          "1",
+          "--python",
+          "/home/k/Projects/BlenderRX5700xt/tests/scenes/scene1_minimal_eevee.py",
+          "--",
+          "--backend",
+          "eevee_vk",
+          "--output",
+          "/home/k/Projects/BlenderRX5700xt/evidence/cycle6/verify/s1_eevee_vk.png",
+          "--res",
+          "512",
+          "--samples",
+          "32",
+          "--meta",
+          "/home/k/Projects/BlenderRX5700xt/evidence/cycle6/verify/s1_eevee_vk.meta.json"
+        ],
+        "env_overrides": {
+          "WAYLAND_DISPLAY": "wayland-1",
+          "XDG_RUNTIME_DIR": "/run/user/1000"
+        },
+        "exit_code": 0,
+        "wall_time_s": 1.6024,
+        "samples_count": 16,
+        "gpu_busy_percent": {
+          "min": 2,
+          "mean": 12.62,
+          "max": 94,
+          "samples_gt_0": 16,
+          "samples_ge_20": 2
+        },
+        "vram_bytes": {
+          "total": 8573157376,
+          "baseline": 1543217152,
+          "peak": 2709696512,
+          "delta_peak_minus_baseline": 1166479360,
+          "delta_mib": 1112.44
+        },
+        "rocm_smi_sample_count": 3,
+        "log_path": "/home/k/Projects/BlenderRX5700xt/evidence/cycle6/verify/s1_eevee_vk.log"
+      },
+      "meta_data": {
+        "requested_backend": "eevee_vk",
+        "blender_version": "5.3.1",
+        "blender_binary": "/home/k/Projects/BlenderRX5700xt/install/blender",
+        "gpu_backend_cli": null,
+        "devices_seen": [],
+        "devices_enabled": [],
+        "engine_id": "BLENDER_EEVEE",
+        "gpu_platform_error": "GPU functions for drawing requires the gpu module to be initialized. See gpu.init.",
+        "internal_render_time_s": 0.8346,
+        "output_path": "/home/k/Projects/BlenderRX5700xt/evidence/cycle6/verify/s1_eevee_vk.png",
+        "scene": "scene1_minimal_eevee"
+      }
+    },
+    {
+      "label": "s1_cycles_cpu",
+      "exit_code": 0,
+      "output": "/home/k/Projects/BlenderRX5700xt/evidence/cycle6/verify/s1_cycles_cpu.png",
+      "log": "/home/k/Projects/BlenderRX5700xt/evidence/cycle6/verify/s1_cycles_cpu.log",
+      "telemetry": "/home/k/Projects/BlenderRX5700xt/evidence/cycle6/verify/s1_cycles_cpu.telemetry.json",
+      "telemetry_data": {
+        "cmd": [
+          "/home/k/Projects/BlenderRX5700xt/install/blender",
+          "--factory-startup",
+          "--background",
+          "--debug-cycles",
+          "--log-level",
+          "3",
+          "--python-exit-code",
+          "1",
+          "--python",
+          "/home/k/Projects/BlenderRX5700xt/tests/scenes/scene1_minimal_eevee.py",
+          "--",
+          "--backend",
+          "cpu",
+          "--output",
+          "/home/k/Projects/BlenderRX5700xt/evidence/cycle6/verify/s1_cycles_cpu.png",
+          "--res",
+          "512",
+          "--samples",
+          "32",
+          "--meta",
+          "/home/k/Projects/BlenderRX5700xt/evidence/cycle6/verify/s1_cycles_cpu.meta.json"
+        ],
+        "env_overrides": {
+          "WAYLAND_DISPLAY": "wayland-1",
+          "XDG_RUNTIME_DIR": "/run/user/1000"
+        },
+        "exit_code": 0,
+        "wall_time_s": 2.6359,
+        "samples_count": 27,
+        "gpu_busy_percent": {
+          "min": 2,
+          "mean": 2.56,
+          "max": 5,
+          "samples_gt_0": 27,
+          "samples_ge_20": 0
+        },
+        "vram_bytes": {
+          "total": 8573157376,
+          "baseline": 1540562944,
+          "peak": 1540620288,
+          "delta_peak_minus_baseline": 57344,
+          "delta_mib": 0.05
+        },
+        "rocm_smi_sample_count": 4,
+        "log_path": "/home/k/Projects/BlenderRX5700xt/evidence/cycle6/verify/s1_cycles_cpu.log"
+      },
+      "meta_data": {
+        "requested_backend": "cpu",
+        "blender_version": "5.3.1",
+        "blender_binary": "/home/k/Projects/BlenderRX5700xt/install/blender",
+        "gpu_backend_cli": null,
+        "devices_seen": [
+          {
+            "name": "AMD Ryzen 5 5500",
+            "type": "CPU",
+            "id": "CPU",
+            "use": true
+          },
+          {
+            "name": "AMD Radeon RX 5700 XT",
+            "type": "HIP",
+            "id": "HIP_AMD Radeon RX 5700 XT_0000:12:00",
+            "use": false
+          }
+        ],
+        "devices_enabled": [
+          {
+            "name": "AMD Ryzen 5 5500",
+            "type": "CPU",
+            "id": "CPU"
+          }
+        ],
+        "cycles_device_mode": "CPU",
+        "compute_device_type": "NONE",
+        "internal_render_time_s": 1.8987,
+        "output_path": "/home/k/Projects/BlenderRX5700xt/evidence/cycle6/verify/s1_cycles_cpu.png",
+        "scene": "scene1_minimal_eevee"
+      }
+    },
+    {
+      "label": "s2_cycles_cpu_512",
+      "exit_code": 0,
+      "output": "/home/k/Projects/BlenderRX5700xt/evidence/cycle6/verify/s2_cycles_cpu_512.png",
+      "log": "/home/k/Projects/BlenderRX5700xt/evidence/cycle6/verify/s2_cycles_cpu_512.log",
+      "telemetry": "/home/k/Projects/BlenderRX5700xt/evidence/cycle6/verify/s2_cycles_cpu_512.telemetry.json",
+      "telemetry_data": {
+        "cmd": [
+          "/home/k/Projects/BlenderRX5700xt/install/blender",
+          "--factory-startup",
+          "--background",
+          "--debug-cycles",
+          "--log-level",
+          "3",
+          "--python-exit-code",
+          "1",
+          "--python",
+          "/home/k/Projects/BlenderRX5700xt/tests/scenes/scene2_minimal_cycles.py",
+          "--",
+          "--backend",
+          "cpu",
+          "--output",
+          "/home/k/Projects/BlenderRX5700xt/evidence/cycle6/verify/s2_cycles_cpu_512.png",
+          "--res",
+          "512",
+          "--samples",
+          "64",
+          "--meta",
+          "/home/k/Projects/BlenderRX5700xt/evidence/cycle6/verify/s2_cycles_cpu_512.meta.json"
+        ],
+        "env_overrides": {
+          "WAYLAND_DISPLAY": "wayland-1",
+          "XDG_RUNTIME_DIR": "/run/user/1000"
+        },
+        "exit_code": 0,
+        "wall_time_s": 10.8921,
+        "samples_count": 109,
+        "gpu_busy_percent": {
+          "min": 0,
+          "mean": 2.48,
+          "max": 6,
+          "samples_gt_0": 108,
+          "samples_ge_20": 0
+        },
+        "vram_bytes": {
+          "total": 8573157376,
+          "baseline": 1537146880,
+          "peak": 1539846144,
+          "delta_peak_minus_baseline": 2699264,
+          "delta_mib": 2.57
+        },
+        "rocm_smi_sample_count": 15,
+        "log_path": "/home/k/Projects/BlenderRX5700xt/evidence/cycle6/verify/s2_cycles_cpu_512.log"
+      },
+      "meta_data": {
+        "requested_backend": "cpu",
+        "blender_version": "5.3.1",
+        "blender_binary": "/home/k/Projects/BlenderRX5700xt/install/blender",
+        "gpu_backend_cli": null,
+        "devices_seen": [
+          {
+            "name": "AMD Ryzen 5 5500",
+            "type": "CPU",
+            "id": "CPU",
+            "use": true
+          },
+          {
+            "name": "AMD Radeon RX 5700 XT",
+            "type": "HIP",
+            "id": "HIP_AMD Radeon RX 5700 XT_0000:12:00",
+            "use": false
+          }
+        ],
+        "devices_enabled": [
+          {
+            "name": "AMD Ryzen 5 5500",
+            "type": "CPU",
+            "id": "CPU"
+          }
+        ],
+        "cycles_device_mode": "CPU",
+        "compute_device_type": "NONE",
+        "internal_render_time_s": 10.0835,
+        "output_path": "/home/k/Projects/BlenderRX5700xt/evidence/cycle6/verify/s2_cycles_cpu_512.png",
+        "scene": "scene2_minimal_cycles"
+      }
+    },
+    {
+      "label": "s2_cycles_hip_512",
+      "exit_code": 0,
+      "output": "/home/k/Projects/BlenderRX5700xt/evidence/cycle6/verify/s2_cycles_hip_512.png",
+      "log": "/home/k/Projects/BlenderRX5700xt/evidence/cycle6/verify/s2_cycles_hip_512.log",
+      "telemetry": "/home/k/Projects/BlenderRX5700xt/evidence/cycle6/verify/s2_cycles_hip_512.telemetry.json",
+      "telemetry_data": {
+        "cmd": [
+          "/home/k/Projects/BlenderRX5700xt/install/blender",
+          "--factory-startup",
+          "--background",
+          "--debug-cycles",
+          "--log-level",
+          "3",
+          "--python-exit-code",
+          "1",
+          "--python",
+          "/home/k/Projects/BlenderRX5700xt/tests/scenes/scene2_minimal_cycles.py",
+          "--",
+          "--backend",
+          "hip",
+          "--output",
+          "/home/k/Projects/BlenderRX5700xt/evidence/cycle6/verify/s2_cycles_hip_512.png",
+          "--res",
+          "512",
+          "--samples",
+          "64",
+          "--meta",
+          "/home/k/Projects/BlenderRX5700xt/evidence/cycle6/verify/s2_cycles_hip_512.meta.json"
+        ],
+        "env_overrides": {
+          "WAYLAND_DISPLAY": "wayland-1",
+          "XDG_RUNTIME_DIR": "/run/user/1000"
+        },
+        "exit_code": 0,
+        "wall_time_s": 2.5412,
+        "samples_count": 26,
+        "gpu_busy_percent": {
+          "min": 2,
+          "mean": 60.38,
+          "max": 99,
+          "samples_gt_0": 26,
+          "samples_ge_20": 16
+        },
+        "vram_bytes": {
+          "total": 8573157376,
+          "baseline": 1535598592,
+          "peak": 2716176384,
+          "delta_peak_minus_baseline": 1180577792,
+          "delta_mib": 1125.89
+        },
+        "rocm_smi_sample_count": 5,
+        "log_path": "/home/k/Projects/BlenderRX5700xt/evidence/cycle6/verify/s2_cycles_hip_512.log"
+      },
+      "meta_data": {
+        "requested_backend": "hip",
+        "blender_version": "5.3.1",
+        "blender_binary": "/home/k/Projects/BlenderRX5700xt/install/blender",
+        "gpu_backend_cli": null,
+        "devices_seen": [
+          {
+            "name": "AMD Ryzen 5 5500",
+            "type": "CPU",
+            "id": "CPU",
+            "use": false
+          },
+          {
+            "name": "AMD Radeon RX 5700 XT",
+            "type": "HIP",
+            "id": "HIP_AMD Radeon RX 5700 XT_0000:12:00",
+            "use": true
+          }
+        ],
+        "devices_enabled": [
+          {
+            "name": "AMD Radeon RX 5700 XT",
+            "type": "HIP",
+            "id": "HIP_AMD Radeon RX 5700 XT_0000:12:00"
+          }
+        ],
+        "use_hiprt": false,
+        "cycles_device_mode": "GPU",
+        "compute_device_type": "HIP",
+        "internal_render_time_s": 1.7173,
+        "output_path": "/home/k/Projects/BlenderRX5700xt/evidence/cycle6/verify/s2_cycles_hip_512.png",
+        "scene": "scene2_minimal_cycles"
+      }
+    },
+    {
+      "label": "s2_cycles_cpu_1024",
+      "exit_code": 0,
+      "output": "/home/k/Projects/BlenderRX5700xt/evidence/cycle6/verify/s2_cycles_cpu_1024.png",
+      "log": "/home/k/Projects/BlenderRX5700xt/evidence/cycle6/verify/s2_cycles_cpu_1024.log",
+      "telemetry": "/home/k/Projects/BlenderRX5700xt/evidence/cycle6/verify/s2_cycles_cpu_1024.telemetry.json",
+      "telemetry_data": {
+        "cmd": [
+          "/home/k/Projects/BlenderRX5700xt/install/blender",
+          "--factory-startup",
+          "--background",
+          "--debug-cycles",
+          "--log-level",
+          "3",
+          "--python-exit-code",
+          "1",
+          "--python",
+          "/home/k/Projects/BlenderRX5700xt/tests/scenes/scene2_minimal_cycles.py",
+          "--",
+          "--backend",
+          "cpu",
+          "--output",
+          "/home/k/Projects/BlenderRX5700xt/evidence/cycle6/verify/s2_cycles_cpu_1024.png",
+          "--res",
+          "1024",
+          "--samples",
+          "64",
+          "--meta",
+          "/home/k/Projects/BlenderRX5700xt/evidence/cycle6/verify/s2_cycles_cpu_1024.meta.json"
+        ],
+        "env_overrides": {
+          "WAYLAND_DISPLAY": "wayland-1",
+          "XDG_RUNTIME_DIR": "/run/user/1000"
+        },
+        "exit_code": 0,
+        "wall_time_s": 41.1394,
+        "samples_count": 409,
+        "gpu_busy_percent": {
+          "min": 1,
+          "mean": 2.66,
+          "max": 12,
+          "samples_gt_0": 409,
+          "samples_ge_20": 0
+        },
+        "vram_bytes": {
+          "total": 8573157376,
+          "baseline": 1532944384,
+          "peak": 1539850240,
+          "delta_peak_minus_baseline": 6905856,
+          "delta_mib": 6.59
+        },
+        "rocm_smi_sample_count": 55,
+        "log_path": "/home/k/Projects/BlenderRX5700xt/evidence/cycle6/verify/s2_cycles_cpu_1024.log"
+      },
+      "meta_data": {
+        "requested_backend": "cpu",
+        "blender_version": "5.3.1",
+        "blender_binary": "/home/k/Projects/BlenderRX5700xt/install/blender",
+        "gpu_backend_cli": null,
+        "devices_seen": [
+          {
+            "name": "AMD Ryzen 5 5500",
+            "type": "CPU",
+            "id": "CPU",
+            "use": true
+          },
+          {
+            "name": "AMD Radeon RX 5700 XT",
+            "type": "HIP",
+            "id": "HIP_AMD Radeon RX 5700 XT_0000:12:00",
+            "use": false
+          }
+        ],
+        "devices_enabled": [
+          {
+            "name": "AMD Ryzen 5 5500",
+            "type": "CPU",
+            "id": "CPU"
+          }
+        ],
+        "cycles_device_mode": "CPU",
+        "compute_device_type": "NONE",
+        "internal_render_time_s": 40.3413,
+        "output_path": "/home/k/Projects/BlenderRX5700xt/evidence/cycle6/verify/s2_cycles_cpu_1024.png",
+        "scene": "scene2_minimal_cycles"
+      }
+    },
+    {
+      "label": "s2_cycles_hip_1024",
+      "exit_code": 0,
+      "output": "/home/k/Projects/BlenderRX5700xt/evidence/cycle6/verify/s2_cycles_hip_1024.png",
+      "log": "/home/k/Projects/BlenderRX5700xt/evidence/cycle6/verify/s2_cycles_hip_1024.log",
+      "telemetry": "/home/k/Projects/BlenderRX5700xt/evidence/cycle6/verify/s2_cycles_hip_1024.telemetry.json",
+      "telemetry_data": {
+        "cmd": [
+          "/home/k/Projects/BlenderRX5700xt/install/blender",
+          "--factory-startup",
+          "--background",
+          "--debug-cycles",
+          "--log-level",
+          "3",
+          "--python-exit-code",
+          "1",
+          "--python",
+          "/home/k/Projects/BlenderRX5700xt/tests/scenes/scene2_minimal_cycles.py",
+          "--",
+          "--backend",
+          "hip",
+          "--output",
+          "/home/k/Projects/BlenderRX5700xt/evidence/cycle6/verify/s2_cycles_hip_1024.png",
+          "--res",
+          "1024",
+          "--samples",
+          "64",
+          "--meta",
+          "/home/k/Projects/BlenderRX5700xt/evidence/cycle6/verify/s2_cycles_hip_1024.meta.json"
+        ],
+        "env_overrides": {
+          "WAYLAND_DISPLAY": "wayland-1",
+          "XDG_RUNTIME_DIR": "/run/user/1000"
+        },
+        "exit_code": 0,
+        "wall_time_s": 7.2485,
+        "samples_count": 73,
+        "gpu_busy_percent": {
+          "min": 2,
+          "mean": 84.07,
+          "max": 99,
+          "samples_gt_0": 73,
+          "samples_ge_20": 62
+        },
+        "vram_bytes": {
+          "total": 8573157376,
+          "baseline": 1531289600,
+          "peak": 2727120896,
+          "delta_peak_minus_baseline": 1195831296,
+          "delta_mib": 1140.43
+        },
+        "rocm_smi_sample_count": 12,
+        "log_path": "/home/k/Projects/BlenderRX5700xt/evidence/cycle6/verify/s2_cycles_hip_1024.log"
+      },
+      "meta_data": {
+        "requested_backend": "hip",
+        "blender_version": "5.3.1",
+        "blender_binary": "/home/k/Projects/BlenderRX5700xt/install/blender",
+        "gpu_backend_cli": null,
+        "devices_seen": [
+          {
+            "name": "AMD Ryzen 5 5500",
+            "type": "CPU",
+            "id": "CPU",
+            "use": false
+          },
+          {
+            "name": "AMD Radeon RX 5700 XT",
+            "type": "HIP",
+            "id": "HIP_AMD Radeon RX 5700 XT_0000:12:00",
+            "use": true
+          }
+        ],
+        "devices_enabled": [
+          {
+            "name": "AMD Radeon RX 5700 XT",
+            "type": "HIP",
+            "id": "HIP_AMD Radeon RX 5700 XT_0000:12:00"
+          }
+        ],
+        "use_hiprt": false,
+        "cycles_device_mode": "GPU",
+        "compute_device_type": "HIP",
+        "internal_render_time_s": 6.4206,
+        "output_path": "/home/k/Projects/BlenderRX5700xt/evidence/cycle6/verify/s2_cycles_hip_1024.png",
+        "scene": "scene2_minimal_cycles"
+      }
+    },
+    {
+      "label": "s3_cycles_cpu_512",
+      "exit_code": 0,
+      "output": "/home/k/Projects/BlenderRX5700xt/evidence/cycle6/verify/s3_cycles_cpu_512.png",
+      "log": "/home/k/Projects/BlenderRX5700xt/evidence/cycle6/verify/s3_cycles_cpu_512.log",
+      "telemetry": "/home/k/Projects/BlenderRX5700xt/evidence/cycle6/verify/s3_cycles_cpu_512.telemetry.json",
+      "telemetry_data": {
+        "cmd": [
+          "/home/k/Projects/BlenderRX5700xt/install/blender",
+          "--factory-startup",
+          "--background",
+          "--debug-cycles",
+          "--log-level",
+          "3",
+          "--python-exit-code",
+          "1",
+          "--python",
+          "/home/k/Projects/BlenderRX5700xt/tests/scenes/scene3_shader_heavy.py",
+          "--",
+          "--backend",
+          "cpu",
+          "--output",
+          "/home/k/Projects/BlenderRX5700xt/evidence/cycle6/verify/s3_cycles_cpu_512.png",
+          "--res",
+          "512",
+          "--samples",
+          "64",
+          "--meta",
+          "/home/k/Projects/BlenderRX5700xt/evidence/cycle6/verify/s3_cycles_cpu_512.meta.json"
+        ],
+        "env_overrides": {
+          "WAYLAND_DISPLAY": "wayland-1",
+          "XDG_RUNTIME_DIR": "/run/user/1000"
+        },
+        "exit_code": 0,
+        "wall_time_s": 9.9088,
+        "samples_count": 99,
+        "gpu_busy_percent": {
+          "min": 1,
+          "mean": 2.41,
+          "max": 6,
+          "samples_gt_0": 99,
+          "samples_ge_20": 0
+        },
+        "vram_bytes": {
+          "total": 8573157376,
+          "baseline": 1529978880,
+          "peak": 1539846144,
+          "delta_peak_minus_baseline": 9867264,
+          "delta_mib": 9.41
+        },
+        "rocm_smi_sample_count": 14,
+        "log_path": "/home/k/Projects/BlenderRX5700xt/evidence/cycle6/verify/s3_cycles_cpu_512.log"
+      },
+      "meta_data": {
+        "requested_backend": "cpu",
+        "blender_version": "5.3.1",
+        "blender_binary": "/home/k/Projects/BlenderRX5700xt/install/blender",
+        "gpu_backend_cli": null,
+        "devices_seen": [
+          {
+            "name": "AMD Ryzen 5 5500",
+            "type": "CPU",
+            "id": "CPU",
+            "use": true
+          },
+          {
+            "name": "AMD Radeon RX 5700 XT",
+            "type": "HIP",
+            "id": "HIP_AMD Radeon RX 5700 XT_0000:12:00",
+            "use": false
+          }
+        ],
+        "devices_enabled": [
+          {
+            "name": "AMD Ryzen 5 5500",
+            "type": "CPU",
+            "id": "CPU"
+          }
+        ],
+        "cycles_device_mode": "CPU",
+        "compute_device_type": "NONE",
+        "internal_render_time_s": 9.1085,
+        "output_path": "/home/k/Projects/BlenderRX5700xt/evidence/cycle6/verify/s3_cycles_cpu_512.png",
+        "scene": "scene3_shader_heavy"
+      }
+    },
+    {
+      "label": "s3_cycles_hip_512",
+      "exit_code": 0,
+      "output": "/home/k/Projects/BlenderRX5700xt/evidence/cycle6/verify/s3_cycles_hip_512.png",
+      "log": "/home/k/Projects/BlenderRX5700xt/evidence/cycle6/verify/s3_cycles_hip_512.log",
+      "telemetry": "/home/k/Projects/BlenderRX5700xt/evidence/cycle6/verify/s3_cycles_hip_512.telemetry.json",
+      "telemetry_data": {
+        "cmd": [
+          "/home/k/Projects/BlenderRX5700xt/install/blender",
+          "--factory-startup",
+          "--background",
+          "--debug-cycles",
+          "--log-level",
+          "3",
+          "--python-exit-code",
+          "1",
+          "--python",
+          "/home/k/Projects/BlenderRX5700xt/tests/scenes/scene3_shader_heavy.py",
+          "--",
+          "--backend",
+          "hip",
+          "--output",
+          "/home/k/Projects/BlenderRX5700xt/evidence/cycle6/verify/s3_cycles_hip_512.png",
+          "--res",
+          "512",
+          "--samples",
+          "64",
+          "--meta",
+          "/home/k/Projects/BlenderRX5700xt/evidence/cycle6/verify/s3_cycles_hip_512.meta.json"
+        ],
+        "env_overrides": {
+          "WAYLAND_DISPLAY": "wayland-1",
+          "XDG_RUNTIME_DIR": "/run/user/1000"
+        },
+        "exit_code": 0,
+        "wall_time_s": 2.047,
+        "samples_count": 21,
+        "gpu_busy_percent": {
+          "min": 2,
+          "mean": 49.9,
+          "max": 99,
+          "samples_gt_0": 21,
+          "samples_ge_20": 10
+        },
+        "vram_bytes": {
+          "total": 8573157376,
+          "baseline": 1535598592,
+          "peak": 3171975168,
+          "delta_peak_minus_baseline": 1636376576,
+          "delta_mib": 1560.57
+        },
+        "rocm_smi_sample_count": 4,
+        "log_path": "/home/k/Projects/BlenderRX5700xt/evidence/cycle6/verify/s3_cycles_hip_512.log"
+      },
+      "meta_data": {
+        "requested_backend": "hip",
+        "blender_version": "5.3.1",
+        "blender_binary": "/home/k/Projects/BlenderRX5700xt/install/blender",
+        "gpu_backend_cli": null,
+        "devices_seen": [
+          {
+            "name": "AMD Ryzen 5 5500",
+            "type": "CPU",
+            "id": "CPU",
+            "use": false
+          },
+          {
+            "name": "AMD Radeon RX 5700 XT",
+            "type": "HIP",
+            "id": "HIP_AMD Radeon RX 5700 XT_0000:12:00",
+            "use": true
+          }
+        ],
+        "devices_enabled": [
+          {
+            "name": "AMD Radeon RX 5700 XT",
+            "type": "HIP",
+            "id": "HIP_AMD Radeon RX 5700 XT_0000:12:00"
+          }
+        ],
+        "use_hiprt": false,
+        "cycles_device_mode": "GPU",
+        "compute_device_type": "HIP",
+        "internal_render_time_s": 1.2343,
+        "output_path": "/home/k/Projects/BlenderRX5700xt/evidence/cycle6/verify/s3_cycles_hip_512.png",
+        "scene": "scene3_shader_heavy"
+      }
+    },
+    {
+      "label": "s3_eevee_gl_512",
+      "exit_code": 0,
+      "output": "/home/k/Projects/BlenderRX5700xt/evidence/cycle6/verify/s3_eevee_gl_512.png",
+      "log": "/home/k/Projects/BlenderRX5700xt/evidence/cycle6/verify/s3_eevee_gl_512.log",
+      "telemetry": "/home/k/Projects/BlenderRX5700xt/evidence/cycle6/verify/s3_eevee_gl_512.telemetry.json",
+      "telemetry_data": {
+        "cmd": [
+          "/home/k/Projects/BlenderRX5700xt/install/blender",
+          "--factory-startup",
+          "--background",
+          "--gpu-backend",
+          "opengl",
+          "--debug-gpu",
+          "--python-exit-code",
+          "1",
+          "--python",
+          "/home/k/Projects/BlenderRX5700xt/tests/scenes/scene3_shader_heavy.py",
+          "--",
+          "--backend",
+          "eevee_gl",
+          "--output",
+          "/home/k/Projects/BlenderRX5700xt/evidence/cycle6/verify/s3_eevee_gl_512.png",
+          "--res",
+          "512",
+          "--samples",
+          "32",
+          "--meta",
+          "/home/k/Projects/BlenderRX5700xt/evidence/cycle6/verify/s3_eevee_gl_512.meta.json"
+        ],
+        "env_overrides": {
+          "WAYLAND_DISPLAY": "wayland-1",
+          "XDG_RUNTIME_DIR": "/run/user/1000"
+        },
+        "exit_code": 0,
+        "wall_time_s": 1.2546,
+        "samples_count": 13,
+        "gpu_busy_percent": {
+          "min": 2,
+          "mean": 15.31,
+          "max": 82,
+          "samples_gt_0": 13,
+          "samples_ge_20": 2
+        },
+        "vram_bytes": {
+          "total": 8573157376,
+          "baseline": 1535598592,
+          "peak": 2761326592,
+          "delta_peak_minus_baseline": 1225728000,
+          "delta_mib": 1168.95
+        },
+        "rocm_smi_sample_count": 3,
+        "log_path": "/home/k/Projects/BlenderRX5700xt/evidence/cycle6/verify/s3_eevee_gl_512.log"
+      },
+      "meta_data": {
+        "requested_backend": "eevee_gl",
+        "blender_version": "5.3.1",
+        "blender_binary": "/home/k/Projects/BlenderRX5700xt/install/blender",
+        "gpu_backend_cli": null,
+        "devices_seen": [],
+        "devices_enabled": [],
+        "engine_id": "BLENDER_EEVEE",
+        "gpu_platform_error": "GPU functions for drawing requires the gpu module to be initialized. See gpu.init.",
+        "internal_render_time_s": 0.449,
+        "output_path": "/home/k/Projects/BlenderRX5700xt/evidence/cycle6/verify/s3_eevee_gl_512.png",
+        "scene": "scene3_shader_heavy"
+      }
+    },
+    {
+      "label": "s3_eevee_vk_512",
+      "exit_code": 0,
+      "output": "/home/k/Projects/BlenderRX5700xt/evidence/cycle6/verify/s3_eevee_vk_512.png",
+      "log": "/home/k/Projects/BlenderRX5700xt/evidence/cycle6/verify/s3_eevee_vk_512.log",
+      "telemetry": "/home/k/Projects/BlenderRX5700xt/evidence/cycle6/verify/s3_eevee_vk_512.telemetry.json",
+      "telemetry_data": {
+        "cmd": [
+          "/home/k/Projects/BlenderRX5700xt/install/blender",
+          "--factory-startup",
+          "--background",
+          "--gpu-backend",
+          "vulkan",
+          "--debug-gpu",
+          "--python-exit-code",
+          "1",
+          "--python",
+          "/home/k/Projects/BlenderRX5700xt/tests/scenes/scene3_shader_heavy.py",
+          "--",
+          "--backend",
+          "eevee_vk",
+          "--output",
+          "/home/k/Projects/BlenderRX5700xt/evidence/cycle6/verify/s3_eevee_vk_512.png",
+          "--res",
+          "512",
+          "--samples",
+          "32",
+          "--meta",
+          "/home/k/Projects/BlenderRX5700xt/evidence/cycle6/verify/s3_eevee_vk_512.meta.json"
+        ],
+        "env_overrides": {
+          "WAYLAND_DISPLAY": "wayland-1",
+          "XDG_RUNTIME_DIR": "/run/user/1000"
+        },
+        "exit_code": 0,
+        "wall_time_s": 1.1932,
+        "samples_count": 12,
+        "gpu_busy_percent": {
+          "min": 2,
+          "mean": 15.42,
+          "max": 92,
+          "samples_gt_0": 12,
+          "samples_ge_20": 2
+        },
+        "vram_bytes": {
+          "total": 8573157376,
+          "baseline": 1545162752,
+          "peak": 2714034176,
+          "delta_peak_minus_baseline": 1168871424,
+          "delta_mib": 1114.72
+        },
+        "rocm_smi_sample_count": 2,
+        "log_path": "/home/k/Projects/BlenderRX5700xt/evidence/cycle6/verify/s3_eevee_vk_512.log"
+      },
+      "meta_data": {
+        "requested_backend": "eevee_vk",
+        "blender_version": "5.3.1",
+        "blender_binary": "/home/k/Projects/BlenderRX5700xt/install/blender",
+        "gpu_backend_cli": null,
+        "devices_seen": [],
+        "devices_enabled": [],
+        "engine_id": "BLENDER_EEVEE",
+        "gpu_platform_error": "GPU functions for drawing requires the gpu module to be initialized. See gpu.init.",
+        "internal_render_time_s": 0.4281,
+        "output_path": "/home/k/Projects/BlenderRX5700xt/evidence/cycle6/verify/s3_eevee_vk_512.png",
+        "scene": "scene3_shader_heavy"
+      }
+    },
+    {
+      "label": "s3_cycles_cpu_1024",
+      "exit_code": 0,
+      "output": "/home/k/Projects/BlenderRX5700xt/evidence/cycle6/verify/s3_cycles_cpu_1024.png",
+      "log": "/home/k/Projects/BlenderRX5700xt/evidence/cycle6/verify/s3_cycles_cpu_1024.log",
+      "telemetry": "/home/k/Projects/BlenderRX5700xt/evidence/cycle6/verify/s3_cycles_cpu_1024.telemetry.json",
+      "telemetry_data": {
+        "cmd": [
+          "/home/k/Projects/BlenderRX5700xt/install/blender",
+          "--factory-startup",
+          "--background",
+          "--debug-cycles",
+          "--log-level",
+          "3",
+          "--python-exit-code",
+          "1",
+          "--python",
+          "/home/k/Projects/BlenderRX5700xt/tests/scenes/scene3_shader_heavy.py",
+          "--",
+          "--backend",
+          "cpu",
+          "--output",
+          "/home/k/Projects/BlenderRX5700xt/evidence/cycle6/verify/s3_cycles_cpu_1024.png",
+          "--res",
+          "1024",
+          "--samples",
+          "64",
+          "--meta",
+          "/home/k/Projects/BlenderRX5700xt/evidence/cycle6/verify/s3_cycles_cpu_1024.meta.json"
+        ],
+        "env_overrides": {
+          "WAYLAND_DISPLAY": "wayland-1",
+          "XDG_RUNTIME_DIR": "/run/user/1000"
+        },
+        "exit_code": 0,
+        "wall_time_s": 37.12,
+        "samples_count": 369,
+        "gpu_busy_percent": {
+          "min": 1,
+          "mean": 2.43,
+          "max": 7,
+          "samples_gt_0": 369,
+          "samples_ge_20": 0
+        },
+        "vram_bytes": {
+          "total": 8573157376,
+          "baseline": 1545162752,
+          "peak": 1545211904,
+          "delta_peak_minus_baseline": 49152,
+          "delta_mib": 0.05
+        },
+        "rocm_smi_sample_count": 50,
+        "log_path": "/home/k/Projects/BlenderRX5700xt/evidence/cycle6/verify/s3_cycles_cpu_1024.log"
+      },
+      "meta_data": {
+        "requested_backend": "cpu",
+        "blender_version": "5.3.1",
+        "blender_binary": "/home/k/Projects/BlenderRX5700xt/install/blender",
+        "gpu_backend_cli": null,
+        "devices_seen": [
+          {
+            "name": "AMD Ryzen 5 5500",
+            "type": "CPU",
+            "id": "CPU",
+            "use": true
+          },
+          {
+            "name": "AMD Radeon RX 5700 XT",
+            "type": "HIP",
+            "id": "HIP_AMD Radeon RX 5700 XT_0000:12:00",
+            "use": false
+          }
+        ],
+        "devices_enabled": [
+          {
+            "name": "AMD Ryzen 5 5500",
+            "type": "CPU",
+            "id": "CPU"
+          }
+        ],
+        "cycles_device_mode": "CPU",
+        "compute_device_type": "NONE",
+        "internal_render_time_s": 36.3407,
+        "output_path": "/home/k/Projects/BlenderRX5700xt/evidence/cycle6/verify/s3_cycles_cpu_1024.png",
+        "scene": "scene3_shader_heavy"
+      }
+    },
+    {
+      "label": "s3_cycles_hip_1024",
+      "exit_code": 0,
+      "output": "/home/k/Projects/BlenderRX5700xt/evidence/cycle6/verify/s3_cycles_hip_1024.png",
+      "log": "/home/k/Projects/BlenderRX5700xt/evidence/cycle6/verify/s3_cycles_hip_1024.log",
+      "telemetry": "/home/k/Projects/BlenderRX5700xt/evidence/cycle6/verify/s3_cycles_hip_1024.telemetry.json",
+      "telemetry_data": {
+        "cmd": [
+          "/home/k/Projects/BlenderRX5700xt/install/blender",
+          "--factory-startup",
+          "--background",
+          "--debug-cycles",
+          "--log-level",
+          "3",
+          "--python-exit-code",
+          "1",
+          "--python",
+          "/home/k/Projects/BlenderRX5700xt/tests/scenes/scene3_shader_heavy.py",
+          "--",
+          "--backend",
+          "hip",
+          "--output",
+          "/home/k/Projects/BlenderRX5700xt/evidence/cycle6/verify/s3_cycles_hip_1024.png",
+          "--res",
+          "1024",
+          "--samples",
+          "64",
+          "--meta",
+          "/home/k/Projects/BlenderRX5700xt/evidence/cycle6/verify/s3_cycles_hip_1024.meta.json"
+        ],
+        "env_overrides": {
+          "WAYLAND_DISPLAY": "wayland-1",
+          "XDG_RUNTIME_DIR": "/run/user/1000"
+        },
+        "exit_code": 0,
+        "wall_time_s": 5.038,
+        "samples_count": 51,
+        "gpu_busy_percent": {
+          "min": 2,
+          "mean": 79.61,
+          "max": 99,
+          "samples_gt_0": 51,
+          "samples_ge_20": 41
+        },
+        "vram_bytes": {
+          "total": 8573157376,
+          "baseline": 1531842560,
+          "peak": 3180789760,
+          "delta_peak_minus_baseline": 1648947200,
+          "delta_mib": 1572.56
+        },
+        "rocm_smi_sample_count": 9,
+        "log_path": "/home/k/Projects/BlenderRX5700xt/evidence/cycle6/verify/s3_cycles_hip_1024.log"
+      },
+      "meta_data": {
+        "requested_backend": "hip",
+        "blender_version": "5.3.1",
+        "blender_binary": "/home/k/Projects/BlenderRX5700xt/install/blender",
+        "gpu_backend_cli": null,
+        "devices_seen": [
+          {
+            "name": "AMD Ryzen 5 5500",
+            "type": "CPU",
+            "id": "CPU",
+            "use": false
+          },
+          {
+            "name": "AMD Radeon RX 5700 XT",
+            "type": "HIP",
+            "id": "HIP_AMD Radeon RX 5700 XT_0000:12:00",
+            "use": true
+          }
+        ],
+        "devices_enabled": [
+          {
+            "name": "AMD Radeon RX 5700 XT",
+            "type": "HIP",
+            "id": "HIP_AMD Radeon RX 5700 XT_0000:12:00"
+          }
+        ],
+        "use_hiprt": false,
+        "cycles_device_mode": "GPU",
+        "compute_device_type": "HIP",
+        "internal_render_time_s": 4.2369,
+        "output_path": "/home/k/Projects/BlenderRX5700xt/evidence/cycle6/verify/s3_cycles_hip_1024.png",
+        "scene": "scene3_shader_heavy"
+      }
+    },
+    {
+      "label": "s3_eevee_gl_1024",
+      "exit_code": 0,
+      "output": "/home/k/Projects/BlenderRX5700xt/evidence/cycle6/verify/s3_eevee_gl_1024.png",
+      "log": "/home/k/Projects/BlenderRX5700xt/evidence/cycle6/verify/s3_eevee_gl_1024.log",
+      "telemetry": "/home/k/Projects/BlenderRX5700xt/evidence/cycle6/verify/s3_eevee_gl_1024.telemetry.json",
+      "telemetry_data": {
+        "cmd": [
+          "/home/k/Projects/BlenderRX5700xt/install/blender",
+          "--factory-startup",
+          "--background",
+          "--gpu-backend",
+          "opengl",
+          "--debug-gpu",
+          "--python-exit-code",
+          "1",
+          "--python",
+          "/home/k/Projects/BlenderRX5700xt/tests/scenes/scene3_shader_heavy.py",
+          "--",
+          "--backend",
+          "eevee_gl",
+          "--output",
+          "/home/k/Projects/BlenderRX5700xt/evidence/cycle6/verify/s3_eevee_gl_1024.png",
+          "--res",
+          "1024",
+          "--samples",
+          "32",
+          "--meta",
+          "/home/k/Projects/BlenderRX5700xt/evidence/cycle6/verify/s3_eevee_gl_1024.meta.json"
+        ],
+        "env_overrides": {
+          "WAYLAND_DISPLAY": "wayland-1",
+          "XDG_RUNTIME_DIR": "/run/user/1000"
+        },
+        "exit_code": 0,
+        "wall_time_s": 1.3836,
+        "samples_count": 14,
+        "gpu_busy_percent": {
+          "min": 1,
+          "mean": 20.07,
+          "max": 92,
+          "samples_gt_0": 14,
+          "samples_ge_20": 3
+        },
+        "vram_bytes": {
+          "total": 8573157376,
+          "baseline": 1526222848,
+          "peak": 2846961664,
+          "delta_peak_minus_baseline": 1320738816,
+          "delta_mib": 1259.55
+        },
+        "rocm_smi_sample_count": 3,
+        "log_path": "/home/k/Projects/BlenderRX5700xt/evidence/cycle6/verify/s3_eevee_gl_1024.log"
+      },
+      "meta_data": {
+        "requested_backend": "eevee_gl",
+        "blender_version": "5.3.1",
+        "blender_binary": "/home/k/Projects/BlenderRX5700xt/install/blender",
+        "gpu_backend_cli": null,
+        "devices_seen": [],
+        "devices_enabled": [],
+        "engine_id": "BLENDER_EEVEE",
+        "gpu_platform_error": "GPU functions for drawing requires the gpu module to be initialized. See gpu.init.",
+        "internal_render_time_s": 0.613,
+        "output_path": "/home/k/Projects/BlenderRX5700xt/evidence/cycle6/verify/s3_eevee_gl_1024.png",
+        "scene": "scene3_shader_heavy"
+      }
+    },
+    {
+      "label": "s3_eevee_vk_1024",
+      "exit_code": 0,
+      "output": "/home/k/Projects/BlenderRX5700xt/evidence/cycle6/verify/s3_eevee_vk_1024.png",
+      "log": "/home/k/Projects/BlenderRX5700xt/evidence/cycle6/verify/s3_eevee_vk_1024.log",
+      "telemetry": "/home/k/Projects/BlenderRX5700xt/evidence/cycle6/verify/s3_eevee_vk_1024.telemetry.json",
+      "telemetry_data": {
+        "cmd": [
+          "/home/k/Projects/BlenderRX5700xt/install/blender",
+          "--factory-startup",
+          "--background",
+          "--gpu-backend",
+          "vulkan",
+          "--debug-gpu",
+          "--python-exit-code",
+          "1",
+          "--python",
+          "/home/k/Projects/BlenderRX5700xt/tests/scenes/scene3_shader_heavy.py",
+          "--",
+          "--backend",
+          "eevee_vk",
+          "--output",
+          "/home/k/Projects/BlenderRX5700xt/evidence/cycle6/verify/s3_eevee_vk_1024.png",
+          "--res",
+          "1024",
+          "--samples",
+          "32",
+          "--meta",
+          "/home/k/Projects/BlenderRX5700xt/evidence/cycle6/verify/s3_eevee_vk_1024.meta.json"
+        ],
+        "env_overrides": {
+          "WAYLAND_DISPLAY": "wayland-1",
+          "XDG_RUNTIME_DIR": "/run/user/1000"
+        },
+        "exit_code": 0,
+        "wall_time_s": 1.4377,
+        "samples_count": 15,
+        "gpu_busy_percent": {
+          "min": 2,
+          "mean": 15.0,
+          "max": 95,
+          "samples_gt_0": 15,
+          "samples_ge_20": 2
+        },
+        "vram_bytes": {
+          "total": 8573157376,
+          "baseline": 1529974784,
+          "peak": 2967494656,
+          "delta_peak_minus_baseline": 1437519872,
+          "delta_mib": 1370.93
+        },
+        "rocm_smi_sample_count": 3,
+        "log_path": "/home/k/Projects/BlenderRX5700xt/evidence/cycle6/verify/s3_eevee_vk_1024.log"
+      },
+      "meta_data": {
+        "requested_backend": "eevee_vk",
+        "blender_version": "5.3.1",
+        "blender_binary": "/home/k/Projects/BlenderRX5700xt/install/blender",
+        "gpu_backend_cli": null,
+        "devices_seen": [],
+        "devices_enabled": [],
+        "engine_id": "BLENDER_EEVEE",
+        "gpu_platform_error": "GPU functions for drawing requires the gpu module to be initialized. See gpu.init.",
+        "internal_render_time_s": 0.6394,
+        "output_path": "/home/k/Projects/BlenderRX5700xt/evidence/cycle6/verify/s3_eevee_vk_1024.png",
+        "scene": "scene3_shader_heavy"
+      }
+    },
+    {
+      "label": "s4_cycles_cpu",
+      "exit_code": 0,
+      "output": "/home/k/Projects/BlenderRX5700xt/evidence/cycle6/verify/s4_cycles_cpu.png",
+      "log": "/home/k/Projects/BlenderRX5700xt/evidence/cycle6/verify/s4_cycles_cpu.log",
+      "telemetry": "/home/k/Projects/BlenderRX5700xt/evidence/cycle6/verify/s4_cycles_cpu.telemetry.json",
+      "telemetry_data": {
+        "cmd": [
+          "/home/k/Projects/BlenderRX5700xt/install/blender",
+          "--factory-startup",
+          "--background",
+          "--debug-cycles",
+          "--log-level",
+          "3",
+          "--python-exit-code",
+          "1",
+          "--python",
+          "/home/k/Projects/BlenderRX5700xt/tests/scenes/scene4_memory_pressure.py",
+          "--",
+          "--backend",
+          "cpu",
+          "--output",
+          "/home/k/Projects/BlenderRX5700xt/evidence/cycle6/verify/s4_cycles_cpu.png",
+          "--res",
+          "512",
+          "--samples",
+          "32",
+          "--meta",
+          "/home/k/Projects/BlenderRX5700xt/evidence/cycle6/verify/s4_cycles_cpu.meta.json"
+        ],
+        "env_overrides": {
+          "WAYLAND_DISPLAY": "wayland-1",
+          "XDG_RUNTIME_DIR": "/run/user/1000"
+        },
+        "exit_code": 0,
+        "wall_time_s": 15.1222,
+        "samples_count": 151,
+        "gpu_busy_percent": {
+          "min": 1,
+          "mean": 2.36,
+          "max": 6,
+          "samples_gt_0": 151,
+          "samples_ge_20": 0
+        },
+        "vram_bytes": {
+          "total": 8573157376,
+          "baseline": 1529974784,
+          "peak": 1539842048,
+          "delta_peak_minus_baseline": 9867264,
+          "delta_mib": 9.41
+        },
+        "rocm_smi_sample_count": 24,
+        "log_path": "/home/k/Projects/BlenderRX5700xt/evidence/cycle6/verify/s4_cycles_cpu.log"
+      },
+      "meta_data": {
+        "requested_backend": "cpu",
+        "blender_version": "5.3.1",
+        "blender_binary": "/home/k/Projects/BlenderRX5700xt/install/blender",
+        "gpu_backend_cli": null,
+        "devices_seen": [
+          {
+            "name": "AMD Ryzen 5 5500",
+            "type": "CPU",
+            "id": "CPU",
+            "use": true
+          },
+          {
+            "name": "AMD Radeon RX 5700 XT",
+            "type": "HIP",
+            "id": "HIP_AMD Radeon RX 5700 XT_0000:12:00",
+            "use": false
+          }
+        ],
+        "devices_enabled": [
+          {
+            "name": "AMD Ryzen 5 5500",
+            "type": "CPU",
+            "id": "CPU"
+          }
+        ],
+        "cycles_device_mode": "CPU",
+        "compute_device_type": "NONE",
+        "internal_render_time_s": 2.6242,
+        "output_path": "/home/k/Projects/BlenderRX5700xt/evidence/cycle6/verify/s4_cycles_cpu.png",
+        "scene": "scene4_memory_pressure",
+        "total_polys": 327700,
+        "est_texture_gib": 1.375
+      }
+    },
+    {
+      "label": "s4_cycles_hip",
+      "exit_code": 0,
+      "output": "/home/k/Projects/BlenderRX5700xt/evidence/cycle6/verify/s4_cycles_hip.png",
+      "log": "/home/k/Projects/BlenderRX5700xt/evidence/cycle6/verify/s4_cycles_hip.log",
+      "telemetry": "/home/k/Projects/BlenderRX5700xt/evidence/cycle6/verify/s4_cycles_hip.telemetry.json",
+      "telemetry_data": {
+        "cmd": [
+          "/home/k/Projects/BlenderRX5700xt/install/blender",
+          "--factory-startup",
+          "--background",
+          "--debug-cycles",
+          "--log-level",
+          "3",
+          "--python-exit-code",
+          "1",
+          "--python",
+          "/home/k/Projects/BlenderRX5700xt/tests/scenes/scene4_memory_pressure.py",
+          "--",
+          "--backend",
+          "hip",
+          "--output",
+          "/home/k/Projects/BlenderRX5700xt/evidence/cycle6/verify/s4_cycles_hip.png",
+          "--res",
+          "512",
+          "--samples",
+          "32",
+          "--meta",
+          "/home/k/Projects/BlenderRX5700xt/evidence/cycle6/verify/s4_cycles_hip.meta.json"
+        ],
+        "env_overrides": {
+          "WAYLAND_DISPLAY": "wayland-1",
+          "XDG_RUNTIME_DIR": "/run/user/1000"
+        },
+        "exit_code": 0,
+        "wall_time_s": 12.6773,
+        "samples_count": 127,
+        "gpu_busy_percent": {
+          "min": 1,
+          "mean": 6.35,
+          "max": 99,
+          "samples_gt_0": 127,
+          "samples_ge_20": 7
+        },
+        "vram_bytes": {
+          "total": 8573157376,
+          "baseline": 1539788800,
+          "peak": 4210642944,
+          "delta_peak_minus_baseline": 2670854144,
+          "delta_mib": 2547.12
+        },
+        "rocm_smi_sample_count": 21,
+        "log_path": "/home/k/Projects/BlenderRX5700xt/evidence/cycle6/verify/s4_cycles_hip.log"
+      },
+      "meta_data": {
+        "requested_backend": "hip",
+        "blender_version": "5.3.1",
+        "blender_binary": "/home/k/Projects/BlenderRX5700xt/install/blender",
+        "gpu_backend_cli": null,
+        "devices_seen": [
+          {
+            "name": "AMD Ryzen 5 5500",
+            "type": "CPU",
+            "id": "CPU",
+            "use": false
+          },
+          {
+            "name": "AMD Radeon RX 5700 XT",
+            "type": "HIP",
+            "id": "HIP_AMD Radeon RX 5700 XT_0000:12:00",
+            "use": true
+          }
+        ],
+        "devices_enabled": [
+          {
+            "name": "AMD Radeon RX 5700 XT",
+            "type": "HIP",
+            "id": "HIP_AMD Radeon RX 5700 XT_0000:12:00"
+          }
+        ],
+        "use_hiprt": false,
+        "cycles_device_mode": "GPU",
+        "compute_device_type": "HIP",
+        "internal_render_time_s": 1.303,
+        "output_path": "/home/k/Projects/BlenderRX5700xt/evidence/cycle6/verify/s4_cycles_hip.png",
+        "scene": "scene4_memory_pressure",
+        "total_polys": 327700,
+        "est_texture_gib": 1.375
+      }
+    },
+    {
+      "label": "s5_cycles_cpu",
+      "exit_code": 0,
+      "output": "/home/k/Projects/BlenderRX5700xt/evidence/cycle6/verify/s5_cycles_cpu.png",
+      "log": "/home/k/Projects/BlenderRX5700xt/evidence/cycle6/verify/s5_cycles_cpu.log",
+      "telemetry": "/home/k/Projects/BlenderRX5700xt/evidence/cycle6/verify/s5_cycles_cpu.telemetry.json",
+      "telemetry_data": {
+        "cmd": [
+          "/home/k/Projects/BlenderRX5700xt/install/blender",
+          "--factory-startup",
+          "--background",
+          "--debug-cycles",
+          "--log-level",
+          "3",
+          "--python-exit-code",
+          "1",
+          "--python",
+          "/home/k/Projects/BlenderRX5700xt/tests/scenes/scene5_correctness_suite.py",
+          "--",
+          "--backend",
+          "cpu",
+          "--output",
+          "/home/k/Projects/BlenderRX5700xt/evidence/cycle6/verify/s5_cycles_cpu.png",
+          "--res",
+          "512",
+          "--samples",
+          "128",
+          "--meta",
+          "/home/k/Projects/BlenderRX5700xt/evidence/cycle6/verify/s5_cycles_cpu.meta.json"
+        ],
+        "env_overrides": {
+          "WAYLAND_DISPLAY": "wayland-1",
+          "XDG_RUNTIME_DIR": "/run/user/1000"
+        },
+        "exit_code": 0,
+        "wall_time_s": 3.7133,
+        "samples_count": 37,
+        "gpu_busy_percent": {
+          "min": 0,
+          "mean": 2.32,
+          "max": 3,
+          "samples_gt_0": 36,
+          "samples_ge_20": 0
+        },
+        "vram_bytes": {
+          "total": 8573157376,
+          "baseline": 1538138112,
+          "peak": 1538138112,
+          "delta_peak_minus_baseline": 0,
+          "delta_mib": 0.0
+        },
+        "rocm_smi_sample_count": 6,
+        "log_path": "/home/k/Projects/BlenderRX5700xt/evidence/cycle6/verify/s5_cycles_cpu.log"
+      },
+      "meta_data": {
+        "requested_backend": "cpu",
+        "blender_version": "5.3.1",
+        "blender_binary": "/home/k/Projects/BlenderRX5700xt/install/blender",
+        "gpu_backend_cli": null,
+        "devices_seen": [
+          {
+            "name": "AMD Ryzen 5 5500",
+            "type": "CPU",
+            "id": "CPU",
+            "use": true
+          },
+          {
+            "name": "AMD Radeon RX 5700 XT",
+            "type": "HIP",
+            "id": "HIP_AMD Radeon RX 5700 XT_0000:12:00",
+            "use": false
+          }
+        ],
+        "devices_enabled": [
+          {
+            "name": "AMD Ryzen 5 5500",
+            "type": "CPU",
+            "id": "CPU"
+          }
+        ],
+        "cycles_device_mode": "CPU",
+        "compute_device_type": "NONE",
+        "internal_render_time_s": 2.7787,
+        "output_path": "/home/k/Projects/BlenderRX5700xt/evidence/cycle6/verify/s5_cycles_cpu.png",
+        "scene": "scene5_correctness_suite",
+        "regions_path": "/home/k/Projects/BlenderRX5700xt/evidence/cycle6/verify/s5_cycles_cpu.regions.json"
+      }
+    },
+    {
+      "label": "s5_cycles_hip",
+      "exit_code": 0,
+      "output": "/home/k/Projects/BlenderRX5700xt/evidence/cycle6/verify/s5_cycles_hip.png",
+      "log": "/home/k/Projects/BlenderRX5700xt/evidence/cycle6/verify/s5_cycles_hip.log",
+      "telemetry": "/home/k/Projects/BlenderRX5700xt/evidence/cycle6/verify/s5_cycles_hip.telemetry.json",
+      "telemetry_data": {
+        "cmd": [
+          "/home/k/Projects/BlenderRX5700xt/install/blender",
+          "--factory-startup",
+          "--background",
+          "--debug-cycles",
+          "--log-level",
+          "3",
+          "--python-exit-code",
+          "1",
+          "--python",
+          "/home/k/Projects/BlenderRX5700xt/tests/scenes/scene5_correctness_suite.py",
+          "--",
+          "--backend",
+          "hip",
+          "--output",
+          "/home/k/Projects/BlenderRX5700xt/evidence/cycle6/verify/s5_cycles_hip.png",
+          "--res",
+          "512",
+          "--samples",
+          "128",
+          "--meta",
+          "/home/k/Projects/BlenderRX5700xt/evidence/cycle6/verify/s5_cycles_hip.meta.json"
+        ],
+        "env_overrides": {
+          "WAYLAND_DISPLAY": "wayland-1",
+          "XDG_RUNTIME_DIR": "/run/user/1000"
+        },
+        "exit_code": 0,
+        "wall_time_s": 1.7744,
+        "samples_count": 18,
+        "gpu_busy_percent": {
+          "min": 2,
+          "mean": 44.39,
+          "max": 99,
+          "samples_gt_0": 18,
+          "samples_ge_20": 8
+        },
+        "vram_bytes": {
+          "total": 8573157376,
+          "baseline": 1533943808,
+          "peak": 3368493056,
+          "delta_peak_minus_baseline": 1834549248,
+          "delta_mib": 1749.56
+        },
+        "rocm_smi_sample_count": 3,
+        "log_path": "/home/k/Projects/BlenderRX5700xt/evidence/cycle6/verify/s5_cycles_hip.log"
+      },
+      "meta_data": {
+        "requested_backend": "hip",
+        "blender_version": "5.3.1",
+        "blender_binary": "/home/k/Projects/BlenderRX5700xt/install/blender",
+        "gpu_backend_cli": null,
+        "devices_seen": [
+          {
+            "name": "AMD Ryzen 5 5500",
+            "type": "CPU",
+            "id": "CPU",
+            "use": false
+          },
+          {
+            "name": "AMD Radeon RX 5700 XT",
+            "type": "HIP",
+            "id": "HIP_AMD Radeon RX 5700 XT_0000:12:00",
+            "use": true
+          }
+        ],
+        "devices_enabled": [
+          {
+            "name": "AMD Radeon RX 5700 XT",
+            "type": "HIP",
+            "id": "HIP_AMD Radeon RX 5700 XT_0000:12:00"
+          }
+        ],
+        "use_hiprt": false,
+        "cycles_device_mode": "GPU",
+        "compute_device_type": "HIP",
+        "internal_render_time_s": 0.8737,
+        "output_path": "/home/k/Projects/BlenderRX5700xt/evidence/cycle6/verify/s5_cycles_hip.png",
+        "scene": "scene5_correctness_suite",
+        "regions_path": "/home/k/Projects/BlenderRX5700xt/evidence/cycle6/verify/s5_cycles_hip.regions.json"
+      }
+    },
+    {
+      "label": "s5_cycles_cpu_bvh2",
+      "exit_code": 0,
+      "output": "/home/k/Projects/BlenderRX5700xt/evidence/cycle6/verify/s5_cycles_cpu_bvh2.png",
+      "log": "/home/k/Projects/BlenderRX5700xt/evidence/cycle6/verify/s5_cycles_cpu_bvh2.log",
+      "telemetry": "/home/k/Projects/BlenderRX5700xt/evidence/cycle6/verify/s5_cycles_cpu_bvh2.telemetry.json",
+      "telemetry_data": {
+        "cmd": [
+          "/home/k/Projects/BlenderRX5700xt/install/blender",
+          "--factory-startup",
+          "--background",
+          "--debug-cycles",
+          "--log-level",
+          "3",
+          "--python-exit-code",
+          "1",
+          "--python",
+          "/home/k/Projects/BlenderRX5700xt/tests/scenes/scene5_correctness_suite.py",
+          "--",
+          "--backend",
+          "cpu",
+          "--output",
+          "/home/k/Projects/BlenderRX5700xt/evidence/cycle6/verify/s5_cycles_cpu_bvh2.png",
+          "--res",
+          "512",
+          "--samples",
+          "128",
+          "--meta",
+          "/home/k/Projects/BlenderRX5700xt/evidence/cycle6/verify/s5_cycles_cpu_bvh2.meta.json",
+          "--bvh-layout",
+          "BVH2"
+        ],
+        "env_overrides": {
+          "WAYLAND_DISPLAY": "wayland-1",
+          "XDG_RUNTIME_DIR": "/run/user/1000"
+        },
+        "exit_code": 0,
+        "wall_time_s": 3.6319,
+        "samples_count": 37,
+        "gpu_busy_percent": {
+          "min": 1,
+          "mean": 2.73,
+          "max": 7,
+          "samples_gt_0": 37,
+          "samples_ge_20": 0
+        },
+        "vram_bytes": {
+          "total": 8573157376,
+          "baseline": 1533943808,
+          "peak": 1533997056,
+          "delta_peak_minus_baseline": 53248,
+          "delta_mib": 0.05
+        },
+        "rocm_smi_sample_count": 6,
+        "log_path": "/home/k/Projects/BlenderRX5700xt/evidence/cycle6/verify/s5_cycles_cpu_bvh2.log"
+      },
+      "meta_data": {
+        "requested_backend": "cpu",
+        "blender_version": "5.3.1",
+        "blender_binary": "/home/k/Projects/BlenderRX5700xt/install/blender",
+        "gpu_backend_cli": null,
+        "devices_seen": [
+          {
+            "name": "AMD Ryzen 5 5500",
+            "type": "CPU",
+            "id": "CPU",
+            "use": true
+          },
+          {
+            "name": "AMD Radeon RX 5700 XT",
+            "type": "HIP",
+            "id": "HIP_AMD Radeon RX 5700 XT_0000:12:00",
+            "use": false
+          }
+        ],
+        "devices_enabled": [
+          {
+            "name": "AMD Ryzen 5 5500",
+            "type": "CPU",
+            "id": "CPU"
+          }
+        ],
+        "cycles_device_mode": "CPU",
+        "compute_device_type": "NONE",
+        "bvh_layout_requested": "BVH2",
+        "internal_render_time_s": 2.7499,
+        "output_path": "/home/k/Projects/BlenderRX5700xt/evidence/cycle6/verify/s5_cycles_cpu_bvh2.png",
+        "scene": "scene5_correctness_suite",
+        "regions_path": "/home/k/Projects/BlenderRX5700xt/evidence/cycle6/verify/s5_cycles_cpu_bvh2.regions.json"
+      }
+    },
+    {
+      "label": "cycles_bake_cpu",
+      "exit_code": 0,
+      "output": "/home/k/Projects/BlenderRX5700xt/evidence/cycle6/verify/cycles_bake_cpu.png",
+      "log": "/home/k/Projects/BlenderRX5700xt/evidence/cycle6/verify/cycles_bake_cpu.log",
+      "telemetry": "/home/k/Projects/BlenderRX5700xt/evidence/cycle6/verify/cycles_bake_cpu.telemetry.json",
+      "telemetry_data": {
+        "cmd": [
+          "/home/k/Projects/BlenderRX5700xt/install/blender",
+          "--factory-startup",
+          "--background",
+          "--debug-cycles",
+          "--log-level",
+          "3",
+          "--python-exit-code",
+          "1",
+          "--python",
+          "/home/k/Projects/BlenderRX5700xt/tests/test_cycles_bake.py",
+          "--",
+          "--backend",
+          "cpu",
+          "--output",
+          "/home/k/Projects/BlenderRX5700xt/evidence/cycle6/verify/cycles_bake_cpu.png",
+          "--res",
+          "512",
+          "--samples",
+          "32",
+          "--meta",
+          "/home/k/Projects/BlenderRX5700xt/evidence/cycle6/verify/cycles_bake_cpu.meta.json"
+        ],
+        "env_overrides": {
+          "WAYLAND_DISPLAY": "wayland-1",
+          "XDG_RUNTIME_DIR": "/run/user/1000"
+        },
+        "exit_code": 0,
+        "wall_time_s": 2.121,
+        "samples_count": 22,
+        "gpu_busy_percent": {
+          "min": 1,
+          "mean": 2.68,
+          "max": 6,
+          "samples_gt_0": 22,
+          "samples_ge_20": 0
+        },
+        "vram_bytes": {
+          "total": 8573157376,
+          "baseline": 1533943808,
+          "peak": 1533988864,
+          "delta_peak_minus_baseline": 45056,
+          "delta_mib": 0.04
+        },
+        "rocm_smi_sample_count": 4,
+        "log_path": "/home/k/Projects/BlenderRX5700xt/evidence/cycle6/verify/cycles_bake_cpu.log"
+      },
+      "meta_data": {
+        "backend": "cpu",
+        "active_device": "CPU",
+        "resolution": 512,
+        "samples": 32,
+        "seed": 42,
+        "wall_time_s": 1.2957584709947696,
+        "devices_seen": [
+          {
+            "name": "AMD Ryzen 5 5500",
+            "type": "CPU",
+            "id": "CPU",
+            "use": true
+          },
+          {
+            "name": "AMD Radeon RX 5700 XT",
+            "type": "HIP",
+            "id": "HIP_AMD Radeon RX 5700 XT_0000:12:00",
+            "use": false
+          }
+        ]
+      }
+    },
+    {
+      "label": "cycles_bake_hip",
+      "exit_code": 0,
+      "output": "/home/k/Projects/BlenderRX5700xt/evidence/cycle6/verify/cycles_bake_hip.png",
+      "log": "/home/k/Projects/BlenderRX5700xt/evidence/cycle6/verify/cycles_bake_hip.log",
+      "telemetry": "/home/k/Projects/BlenderRX5700xt/evidence/cycle6/verify/cycles_bake_hip.telemetry.json",
+      "telemetry_data": {
+        "cmd": [
+          "/home/k/Projects/BlenderRX5700xt/install/blender",
+          "--factory-startup",
+          "--background",
+          "--debug-cycles",
+          "--log-level",
+          "3",
+          "--python-exit-code",
+          "1",
+          "--python",
+          "/home/k/Projects/BlenderRX5700xt/tests/test_cycles_bake.py",
+          "--",
+          "--backend",
+          "hip",
+          "--output",
+          "/home/k/Projects/BlenderRX5700xt/evidence/cycle6/verify/cycles_bake_hip.png",
+          "--res",
+          "512",
+          "--samples",
+          "32",
+          "--meta",
+          "/home/k/Projects/BlenderRX5700xt/evidence/cycle6/verify/cycles_bake_hip.meta.json"
+        ],
+        "env_overrides": {
+          "WAYLAND_DISPLAY": "wayland-1",
+          "XDG_RUNTIME_DIR": "/run/user/1000"
+        },
+        "exit_code": 0,
+        "wall_time_s": 1.1297,
+        "samples_count": 12,
+        "gpu_busy_percent": {
+          "min": 1,
+          "mean": 23.67,
+          "max": 99,
+          "samples_gt_0": 12,
+          "samples_ge_20": 3
+        },
+        "vram_bytes": {
+          "total": 8573157376,
+          "baseline": 1533943808,
+          "peak": 2712477696,
+          "delta_peak_minus_baseline": 1178533888,
+          "delta_mib": 1123.94
+        },
+        "rocm_smi_sample_count": 2,
+        "log_path": "/home/k/Projects/BlenderRX5700xt/evidence/cycle6/verify/cycles_bake_hip.log"
+      },
+      "meta_data": {
+        "backend": "hip",
+        "active_device": "GPU",
+        "resolution": 512,
+        "samples": 32,
+        "seed": 42,
+        "wall_time_s": 0.31065344701346476,
+        "devices_seen": [
+          {
+            "name": "AMD Ryzen 5 5500",
+            "type": "CPU",
+            "id": "CPU",
+            "use": false
+          },
+          {
+            "name": "AMD Radeon RX 5700 XT",
+            "type": "HIP",
+            "id": "HIP_AMD Radeon RX 5700 XT_0000:12:00",
+            "use": true
+          }
+        ]
+      }
+    },
+    {
+      "label": "s6_cycles_cpu",
+      "exit_code": 0,
+      "output": "/home/k/Projects/BlenderRX5700xt/evidence/cycle6/verify/s6_cycles_cpu.png",
+      "log": "/home/k/Projects/BlenderRX5700xt/evidence/cycle6/verify/s6_cycles_cpu.log",
+      "telemetry": "/home/k/Projects/BlenderRX5700xt/evidence/cycle6/verify/s6_cycles_cpu.telemetry.json",
+      "telemetry_data": {
+        "cmd": [
+          "/home/k/Projects/BlenderRX5700xt/install/blender",
+          "--factory-startup",
+          "--background",
+          "--debug-cycles",
+          "--log-level",
+          "3",
+          "--python-exit-code",
+          "1",
+          "--python",
+          "/home/k/Projects/BlenderRX5700xt/tests/scenes/scene6_vram_stress.py",
+          "--",
+          "--backend",
+          "cpu",
+          "--output",
+          "/home/k/Projects/BlenderRX5700xt/evidence/cycle6/verify/s6_cycles_cpu.png",
+          "--res",
+          "512",
+          "--samples",
+          "16",
+          "--meta",
+          "/home/k/Projects/BlenderRX5700xt/evidence/cycle6/verify/s6_cycles_cpu.meta.json"
+        ],
+        "env_overrides": {
+          "WAYLAND_DISPLAY": "wayland-1",
+          "XDG_RUNTIME_DIR": "/run/user/1000"
+        },
+        "exit_code": 0,
+        "wall_time_s": 18.4391,
+        "samples_count": 184,
+        "gpu_busy_percent": {
+          "min": 0,
+          "mean": 2.43,
+          "max": 7,
+          "samples_gt_0": 183,
+          "samples_ge_20": 0
+        },
+        "vram_bytes": {
+          "total": 8573157376,
+          "baseline": 1533943808,
+          "peak": 1539846144,
+          "delta_peak_minus_baseline": 5902336,
+          "delta_mib": 5.63
+        },
+        "rocm_smi_sample_count": 30,
+        "log_path": "/home/k/Projects/BlenderRX5700xt/evidence/cycle6/verify/s6_cycles_cpu.log"
+      },
+      "meta_data": {
+        "requested_backend": "cpu",
+        "blender_version": "5.3.1",
+        "blender_binary": "/home/k/Projects/BlenderRX5700xt/install/blender",
+        "gpu_backend_cli": null,
+        "devices_seen": [
+          {
+            "name": "AMD Ryzen 5 5500",
+            "type": "CPU",
+            "id": "CPU",
+            "use": true
+          },
+          {
+            "name": "AMD Radeon RX 5700 XT",
+            "type": "HIP",
+            "id": "HIP_AMD Radeon RX 5700 XT_0000:12:00",
+            "use": false
+          }
+        ],
+        "devices_enabled": [
+          {
+            "name": "AMD Ryzen 5 5500",
+            "type": "CPU",
+            "id": "CPU"
+          }
+        ],
+        "cycles_device_mode": "CPU",
+        "compute_device_type": "NONE",
+        "internal_render_time_s": 2.1707,
+        "output_path": "/home/k/Projects/BlenderRX5700xt/evidence/cycle6/verify/s6_cycles_cpu.png",
+        "scene": "scene6_vram_stress",
+        "texture_count": 14,
+        "texture_size": [
+          4096,
+          4096
+        ],
+        "float32_texture_count": 10,
+        "byte_texture_count": 4,
+        "estimated_raw_texture_gib": 3.5,
+        "triangle_count": 1312200
+      }
+    },
+    {
+      "label": "s6_cycles_hip",
+      "exit_code": 0,
+      "output": "/home/k/Projects/BlenderRX5700xt/evidence/cycle6/verify/s6_cycles_hip.png",
+      "log": "/home/k/Projects/BlenderRX5700xt/evidence/cycle6/verify/s6_cycles_hip.log",
+      "telemetry": "/home/k/Projects/BlenderRX5700xt/evidence/cycle6/verify/s6_cycles_hip.telemetry.json",
+      "telemetry_data": {
+        "cmd": [
+          "/home/k/Projects/BlenderRX5700xt/install/blender",
+          "--factory-startup",
+          "--background",
+          "--debug-cycles",
+          "--log-level",
+          "3",
+          "--python-exit-code",
+          "1",
+          "--python",
+          "/home/k/Projects/BlenderRX5700xt/tests/scenes/scene6_vram_stress.py",
+          "--",
+          "--backend",
+          "hip",
+          "--output",
+          "/home/k/Projects/BlenderRX5700xt/evidence/cycle6/verify/s6_cycles_hip.png",
+          "--res",
+          "512",
+          "--samples",
+          "16",
+          "--meta",
+          "/home/k/Projects/BlenderRX5700xt/evidence/cycle6/verify/s6_cycles_hip.meta.json"
+        ],
+        "env_overrides": {
+          "WAYLAND_DISPLAY": "wayland-1",
+          "XDG_RUNTIME_DIR": "/run/user/1000"
+        },
+        "exit_code": 0,
+        "wall_time_s": 17.4503,
+        "samples_count": 174,
+        "gpu_busy_percent": {
+          "min": 0,
+          "mean": 5.23,
+          "max": 99,
+          "samples_gt_0": 172,
+          "samples_ge_20": 6
+        },
+        "vram_bytes": {
+          "total": 8573157376,
+          "baseline": 1535594496,
+          "peak": 5801033728,
+          "delta_peak_minus_baseline": 4265439232,
+          "delta_mib": 4067.84
+        },
+        "rocm_smi_sample_count": 28,
+        "log_path": "/home/k/Projects/BlenderRX5700xt/evidence/cycle6/verify/s6_cycles_hip.log"
+      },
+      "meta_data": {
+        "requested_backend": "hip",
+        "blender_version": "5.3.1",
+        "blender_binary": "/home/k/Projects/BlenderRX5700xt/install/blender",
+        "gpu_backend_cli": null,
+        "devices_seen": [
+          {
+            "name": "AMD Ryzen 5 5500",
+            "type": "CPU",
+            "id": "CPU",
+            "use": false
+          },
+          {
+            "name": "AMD Radeon RX 5700 XT",
+            "type": "HIP",
+            "id": "HIP_AMD Radeon RX 5700 XT_0000:12:00",
+            "use": true
+          }
+        ],
+        "devices_enabled": [
+          {
+            "name": "AMD Radeon RX 5700 XT",
+            "type": "HIP",
+            "id": "HIP_AMD Radeon RX 5700 XT_0000:12:00"
+          }
+        ],
+        "use_hiprt": false,
+        "cycles_device_mode": "GPU",
+        "compute_device_type": "HIP",
+        "internal_render_time_s": 2.3658,
+        "output_path": "/home/k/Projects/BlenderRX5700xt/evidence/cycle6/verify/s6_cycles_hip.png",
+        "scene": "scene6_vram_stress",
+        "texture_count": 14,
+        "texture_size": [
+          4096,
+          4096
+        ],
+        "float32_texture_count": 10,
+        "byte_texture_count": 4,
+        "estimated_raw_texture_gib": 3.5,
+        "triangle_count": 1312200
+      }
+    },
+    {
+      "label": "comp_vk_gpu_denoise",
+      "exit_code": 0,
+      "output": "/home/k/Projects/BlenderRX5700xt/evidence/cycle6/verify/comp_vk_gpu_denoise.png",
+      "log": "/home/k/Projects/BlenderRX5700xt/evidence/cycle6/verify/comp_vk_gpu_denoise.log",
+      "telemetry": "/home/k/Projects/BlenderRX5700xt/evidence/cycle6/verify/comp_vk_gpu_denoise.telemetry.json",
+      "telemetry_data": {
+        "cmd": [
+          "/home/k/Projects/BlenderRX5700xt/install/blender",
+          "--factory-startup",
+          "--background",
+          "--gpu-backend",
+          "vulkan",
+          "--debug-cycles",
+          "--log",
+          "compositor.oidn,cycles.*",
+          "--log-level",
+          "info",
+          "--python-exit-code",
+          "1",
+          "--python",
+          "/home/k/Projects/BlenderRX5700xt/tests/test_compositor_oidn.py",
+          "--",
+          "--comp-device",
+          "GPU",
+          "--denoise-device",
+          "GPU",
+          "--res",
+          "1024",
+          "--samples",
+          "16",
+          "--output",
+          "/home/k/Projects/BlenderRX5700xt/evidence/cycle6/verify/comp_vk_gpu_denoise.png",
+          "--meta",
+          "/home/k/Projects/BlenderRX5700xt/evidence/cycle6/verify/comp_vk_gpu_denoise.meta.json"
+        ],
+        "env_overrides": {
+          "WAYLAND_DISPLAY": "wayland-1",
+          "XDG_RUNTIME_DIR": "/run/user/1000"
+        },
+        "exit_code": 0,
+        "wall_time_s": 3.9824,
+        "samples_count": 40,
+        "gpu_busy_percent": {
+          "min": 2,
+          "mean": 30.85,
+          "max": 99,
+          "samples_gt_0": 40,
+          "samples_ge_20": 14
+        },
+        "vram_bytes": {
+          "total": 8573157376,
+          "baseline": 1537691648,
+          "peak": 3108990976,
+          "delta_peak_minus_baseline": 1571299328,
+          "delta_mib": 1498.51
+        },
+        "rocm_smi_sample_count": 7,
+        "log_path": "/home/k/Projects/BlenderRX5700xt/evidence/cycle6/verify/comp_vk_gpu_denoise.log"
+      },
+      "meta_data": {
+        "scene": "compositor_oidn",
+        "compositor_device": "GPU",
+        "denoise_device": "GPU",
+        "resolution": 1024,
+        "samples": 16,
+        "wall_time_s": 2.3588489090034273,
+        "cycles_device": "GPU",
+        "devices": [
+          {
+            "name": "AMD Ryzen 5 5500",
+            "type": "CPU",
+            "use": false
+          },
+          {
+            "name": "AMD Radeon RX 5700 XT",
+            "type": "HIP",
+            "use": true
+          }
+        ]
+      }
+    },
+    {
+      "label": "comp_vk_cpu_denoise",
+      "exit_code": 0,
+      "output": "/home/k/Projects/BlenderRX5700xt/evidence/cycle6/verify/comp_vk_cpu_denoise.png",
+      "log": "/home/k/Projects/BlenderRX5700xt/evidence/cycle6/verify/comp_vk_cpu_denoise.log",
+      "telemetry": "/home/k/Projects/BlenderRX5700xt/evidence/cycle6/verify/comp_vk_cpu_denoise.telemetry.json",
+      "telemetry_data": {
+        "cmd": [
+          "/home/k/Projects/BlenderRX5700xt/install/blender",
+          "--factory-startup",
+          "--background",
+          "--gpu-backend",
+          "vulkan",
+          "--debug-cycles",
+          "--log",
+          "compositor.oidn,cycles.*",
+          "--log-level",
+          "info",
+          "--python-exit-code",
+          "1",
+          "--python",
+          "/home/k/Projects/BlenderRX5700xt/tests/test_compositor_oidn.py",
+          "--",
+          "--comp-device",
+          "GPU",
+          "--denoise-device",
+          "CPU",
+          "--res",
+          "1024",
+          "--samples",
+          "16",
+          "--output",
+          "/home/k/Projects/BlenderRX5700xt/evidence/cycle6/verify/comp_vk_cpu_denoise.png",
+          "--meta",
+          "/home/k/Projects/BlenderRX5700xt/evidence/cycle6/verify/comp_vk_cpu_denoise.meta.json"
+        ],
+        "env_overrides": {
+          "WAYLAND_DISPLAY": "wayland-1",
+          "XDG_RUNTIME_DIR": "/run/user/1000"
+        },
+        "exit_code": 0,
+        "wall_time_s": 5.4907,
+        "samples_count": 55,
+        "gpu_busy_percent": {
+          "min": 2,
+          "mean": 11.13,
+          "max": 99,
+          "samples_gt_0": 55,
+          "samples_ge_20": 4
+        },
+        "vram_bytes": {
+          "total": 8573157376,
+          "baseline": 1537691648,
+          "peak": 2863046656,
+          "delta_peak_minus_baseline": 1325355008,
+          "delta_mib": 1263.96
+        },
+        "rocm_smi_sample_count": 9,
+        "log_path": "/home/k/Projects/BlenderRX5700xt/evidence/cycle6/verify/comp_vk_cpu_denoise.log"
+      },
+      "meta_data": {
+        "scene": "compositor_oidn",
+        "compositor_device": "GPU",
+        "denoise_device": "CPU",
+        "resolution": 1024,
+        "samples": 16,
+        "wall_time_s": 4.657364206999773,
+        "cycles_device": "GPU",
+        "devices": [
+          {
+            "name": "AMD Ryzen 5 5500",
+            "type": "CPU",
+            "use": false
+          },
+          {
+            "name": "AMD Radeon RX 5700 XT",
+            "type": "HIP",
+            "use": true
+          }
+        ]
+      }
+    },
+    {
+      "label": "comp_gl_gpu_denoise",
+      "exit_code": 0,
+      "output": "/home/k/Projects/BlenderRX5700xt/evidence/cycle6/verify/comp_gl_gpu_denoise.png",
+      "log": "/home/k/Projects/BlenderRX5700xt/evidence/cycle6/verify/comp_gl_gpu_denoise.log",
+      "telemetry": "/home/k/Projects/BlenderRX5700xt/evidence/cycle6/verify/comp_gl_gpu_denoise.telemetry.json",
+      "telemetry_data": {
+        "cmd": [
+          "/home/k/Projects/BlenderRX5700xt/install/blender",
+          "--factory-startup",
+          "--background",
+          "--gpu-backend",
+          "opengl",
+          "--debug-cycles",
+          "--log",
+          "compositor.oidn,cycles.*",
+          "--log-level",
+          "info",
+          "--python-exit-code",
+          "1",
+          "--python",
+          "/home/k/Projects/BlenderRX5700xt/tests/test_compositor_oidn.py",
+          "--",
+          "--comp-device",
+          "GPU",
+          "--denoise-device",
+          "GPU",
+          "--res",
+          "1024",
+          "--samples",
+          "16",
+          "--output",
+          "/home/k/Projects/BlenderRX5700xt/evidence/cycle6/verify/comp_gl_gpu_denoise.png",
+          "--meta",
+          "/home/k/Projects/BlenderRX5700xt/evidence/cycle6/verify/comp_gl_gpu_denoise.meta.json"
+        ],
+        "env_overrides": {
+          "WAYLAND_DISPLAY": "wayland-1",
+          "XDG_RUNTIME_DIR": "/run/user/1000"
+        },
+        "exit_code": 0,
+        "wall_time_s": 2.6235,
+        "samples_count": 27,
+        "gpu_busy_percent": {
+          "min": 2,
+          "mean": 40.04,
+          "max": 99,
+          "samples_gt_0": 27,
+          "samples_ge_20": 11
+        },
+        "vram_bytes": {
+          "total": 8573157376,
+          "baseline": 1537691648,
+          "peak": 3026706432,
+          "delta_peak_minus_baseline": 1489014784,
+          "delta_mib": 1420.04
+        },
+        "rocm_smi_sample_count": 5,
+        "log_path": "/home/k/Projects/BlenderRX5700xt/evidence/cycle6/verify/comp_gl_gpu_denoise.log"
+      },
+      "meta_data": {
+        "scene": "compositor_oidn",
+        "compositor_device": "GPU",
+        "denoise_device": "GPU",
+        "resolution": 1024,
+        "samples": 16,
+        "wall_time_s": 1.7702475700061768,
+        "cycles_device": "GPU",
+        "devices": [
+          {
+            "name": "AMD Ryzen 5 5500",
+            "type": "CPU",
+            "use": false
+          },
+          {
+            "name": "AMD Radeon RX 5700 XT",
+            "type": "HIP",
+            "use": true
+          }
+        ]
+      }
+    },
+    {
+      "label": "comp_gl_cpu_denoise",
+      "exit_code": 0,
+      "output": "/home/k/Projects/BlenderRX5700xt/evidence/cycle6/verify/comp_gl_cpu_denoise.png",
+      "log": "/home/k/Projects/BlenderRX5700xt/evidence/cycle6/verify/comp_gl_cpu_denoise.log",
+      "telemetry": "/home/k/Projects/BlenderRX5700xt/evidence/cycle6/verify/comp_gl_cpu_denoise.telemetry.json",
+      "telemetry_data": {
+        "cmd": [
+          "/home/k/Projects/BlenderRX5700xt/install/blender",
+          "--factory-startup",
+          "--background",
+          "--gpu-backend",
+          "opengl",
+          "--debug-cycles",
+          "--log",
+          "compositor.oidn,cycles.*",
+          "--log-level",
+          "info",
+          "--python-exit-code",
+          "1",
+          "--python",
+          "/home/k/Projects/BlenderRX5700xt/tests/test_compositor_oidn.py",
+          "--",
+          "--comp-device",
+          "GPU",
+          "--denoise-device",
+          "CPU",
+          "--res",
+          "1024",
+          "--samples",
+          "16",
+          "--output",
+          "/home/k/Projects/BlenderRX5700xt/evidence/cycle6/verify/comp_gl_cpu_denoise.png",
+          "--meta",
+          "/home/k/Projects/BlenderRX5700xt/evidence/cycle6/verify/comp_gl_cpu_denoise.meta.json"
+        ],
+        "env_overrides": {
+          "WAYLAND_DISPLAY": "wayland-1",
+          "XDG_RUNTIME_DIR": "/run/user/1000"
+        },
+        "exit_code": 0,
+        "wall_time_s": 5.5438,
+        "samples_count": 55,
+        "gpu_busy_percent": {
+          "min": 1,
+          "mean": 13.27,
+          "max": 99,
+          "samples_gt_0": 55,
+          "samples_ge_20": 7
+        },
+        "vram_bytes": {
+          "total": 8573157376,
+          "baseline": 1536036864,
+          "peak": 2892111872,
+          "delta_peak_minus_baseline": 1356075008,
+          "delta_mib": 1293.25
+        },
+        "rocm_smi_sample_count": 9,
+        "log_path": "/home/k/Projects/BlenderRX5700xt/evidence/cycle6/verify/comp_gl_cpu_denoise.log"
+      },
+      "meta_data": {
+        "scene": "compositor_oidn",
+        "compositor_device": "GPU",
+        "denoise_device": "CPU",
+        "resolution": 1024,
+        "samples": 16,
+        "wall_time_s": 4.699335190001875,
+        "cycles_device": "GPU",
+        "devices": [
+          {
+            "name": "AMD Ryzen 5 5500",
+            "type": "CPU",
+            "use": false
+          },
+          {
+            "name": "AMD Radeon RX 5700 XT",
+            "type": "HIP",
+            "use": true
+          }
+        ]
+      }
+    },
+    {
+      "label": "s7_cycles_cpu",
+      "exit_code": 0,
+      "output": "/home/k/Projects/BlenderRX5700xt/evidence/cycle6/verify/s7_cycles_cpu.png",
+      "log": "/home/k/Projects/BlenderRX5700xt/evidence/cycle6/verify/s7_cycles_cpu.log",
+      "telemetry": "/home/k/Projects/BlenderRX5700xt/evidence/cycle6/verify/s7_cycles_cpu.telemetry.json",
+      "telemetry_data": {
+        "cmd": [
+          "/home/k/Projects/BlenderRX5700xt/install/blender",
+          "--factory-startup",
+          "--background",
+          "--debug-cycles",
+          "--log-level",
+          "3",
+          "--python-exit-code",
+          "1",
+          "--python",
+          "/home/k/Projects/BlenderRX5700xt/tests/scenes/scene7_advanced_features.py",
+          "--",
+          "--backend",
+          "cpu",
+          "--output",
+          "/home/k/Projects/BlenderRX5700xt/evidence/cycle6/verify/s7_cycles_cpu.png",
+          "--res",
+          "512",
+          "--samples",
+          "64",
+          "--meta",
+          "/home/k/Projects/BlenderRX5700xt/evidence/cycle6/verify/s7_cycles_cpu.meta.json"
+        ],
+        "env_overrides": {
+          "WAYLAND_DISPLAY": "wayland-1",
+          "XDG_RUNTIME_DIR": "/run/user/1000"
+        },
+        "exit_code": 0,
+        "wall_time_s": 7.8703,
+        "samples_count": 79,
+        "gpu_busy_percent": {
+          "min": 1,
+          "mean": 2.56,
+          "max": 5,
+          "samples_gt_0": 79,
+          "samples_ge_20": 0
+        },
+        "vram_bytes": {
+          "total": 8573157376,
+          "baseline": 1533939712,
+          "peak": 1533988864,
+          "delta_peak_minus_baseline": 49152,
+          "delta_mib": 0.05
+        },
+        "rocm_smi_sample_count": 11,
+        "log_path": "/home/k/Projects/BlenderRX5700xt/evidence/cycle6/verify/s7_cycles_cpu.log"
+      },
+      "meta_data": {
+        "requested_backend": "cpu",
+        "blender_version": "5.3.1",
+        "blender_binary": "/home/k/Projects/BlenderRX5700xt/install/blender",
+        "gpu_backend_cli": null,
+        "devices_seen": [
+          {
+            "name": "AMD Ryzen 5 5500",
+            "type": "CPU",
+            "id": "CPU",
+            "use": true
+          },
+          {
+            "name": "AMD Radeon RX 5700 XT",
+            "type": "HIP",
+            "id": "HIP_AMD Radeon RX 5700 XT_0000:12:00",
+            "use": false
+          }
+        ],
+        "devices_enabled": [
+          {
+            "name": "AMD Ryzen 5 5500",
+            "type": "CPU",
+            "id": "CPU"
+          }
+        ],
+        "cycles_device_mode": "CPU",
+        "compute_device_type": "NONE",
+        "internal_render_time_s": 7.1226,
+        "output_path": "/home/k/Projects/BlenderRX5700xt/evidence/cycle6/verify/s7_cycles_cpu.png",
+        "scene": "scene7_advanced_features",
+        "motion_blur": true,
+        "volume_density": 1.5,
+        "true_displacement": true
+      }
+    },
+    {
+      "label": "s7_cycles_hip",
+      "exit_code": 0,
+      "output": "/home/k/Projects/BlenderRX5700xt/evidence/cycle6/verify/s7_cycles_hip.png",
+      "log": "/home/k/Projects/BlenderRX5700xt/evidence/cycle6/verify/s7_cycles_hip.log",
+      "telemetry": "/home/k/Projects/BlenderRX5700xt/evidence/cycle6/verify/s7_cycles_hip.telemetry.json",
+      "telemetry_data": {
+        "cmd": [
+          "/home/k/Projects/BlenderRX5700xt/install/blender",
+          "--factory-startup",
+          "--background",
+          "--debug-cycles",
+          "--log-level",
+          "3",
+          "--python-exit-code",
+          "1",
+          "--python",
+          "/home/k/Projects/BlenderRX5700xt/tests/scenes/scene7_advanced_features.py",
+          "--",
+          "--backend",
+          "hip",
+          "--output",
+          "/home/k/Projects/BlenderRX5700xt/evidence/cycle6/verify/s7_cycles_hip.png",
+          "--res",
+          "512",
+          "--samples",
+          "64",
+          "--meta",
+          "/home/k/Projects/BlenderRX5700xt/evidence/cycle6/verify/s7_cycles_hip.meta.json"
+        ],
+        "env_overrides": {
+          "WAYLAND_DISPLAY": "wayland-1",
+          "XDG_RUNTIME_DIR": "/run/user/1000"
+        },
+        "exit_code": 0,
+        "wall_time_s": 2.3847,
+        "samples_count": 24,
+        "gpu_busy_percent": {
+          "min": 2,
+          "mean": 51.79,
+          "max": 99,
+          "samples_gt_0": 24,
+          "samples_ge_20": 12
+        },
+        "vram_bytes": {
+          "total": 8573157376,
+          "baseline": 1533382656,
+          "peak": 3500441600,
+          "delta_peak_minus_baseline": 1967058944,
+          "delta_mib": 1875.93
+        },
+        "rocm_smi_sample_count": 4,
+        "log_path": "/home/k/Projects/BlenderRX5700xt/evidence/cycle6/verify/s7_cycles_hip.log"
+      },
+      "meta_data": {
+        "requested_backend": "hip",
+        "blender_version": "5.3.1",
+        "blender_binary": "/home/k/Projects/BlenderRX5700xt/install/blender",
+        "gpu_backend_cli": null,
+        "devices_seen": [
+          {
+            "name": "AMD Ryzen 5 5500",
+            "type": "CPU",
+            "id": "CPU",
+            "use": false
+          },
+          {
+            "name": "AMD Radeon RX 5700 XT",
+            "type": "HIP",
+            "id": "HIP_AMD Radeon RX 5700 XT_0000:12:00",
+            "use": true
+          }
+        ],
+        "devices_enabled": [
+          {
+            "name": "AMD Radeon RX 5700 XT",
+            "type": "HIP",
+            "id": "HIP_AMD Radeon RX 5700 XT_0000:12:00"
+          }
+        ],
+        "use_hiprt": false,
+        "cycles_device_mode": "GPU",
+        "compute_device_type": "HIP",
+        "internal_render_time_s": 1.5694,
+        "output_path": "/home/k/Projects/BlenderRX5700xt/evidence/cycle6/verify/s7_cycles_hip.png",
+        "scene": "scene7_advanced_features",
+        "motion_blur": true,
+        "volume_density": 1.5,
+        "true_displacement": true
+      }
+    },
+    {
+      "label": "s7_eevee_gl",
+      "exit_code": 0,
+      "output": "/home/k/Projects/BlenderRX5700xt/evidence/cycle6/verify/s7_eevee_gl.png",
+      "log": "/home/k/Projects/BlenderRX5700xt/evidence/cycle6/verify/s7_eevee_gl.log",
+      "telemetry": "/home/k/Projects/BlenderRX5700xt/evidence/cycle6/verify/s7_eevee_gl.telemetry.json",
+      "telemetry_data": {
+        "cmd": [
+          "/home/k/Projects/BlenderRX5700xt/install/blender",
+          "--factory-startup",
+          "--background",
+          "--gpu-backend",
+          "opengl",
+          "--debug-gpu",
+          "--python-exit-code",
+          "1",
+          "--python",
+          "/home/k/Projects/BlenderRX5700xt/tests/scenes/scene7_advanced_features.py",
+          "--",
+          "--backend",
+          "eevee_gl",
+          "--output",
+          "/home/k/Projects/BlenderRX5700xt/evidence/cycle6/verify/s7_eevee_gl.png",
+          "--res",
+          "512",
+          "--samples",
+          "32",
+          "--meta",
+          "/home/k/Projects/BlenderRX5700xt/evidence/cycle6/verify/s7_eevee_gl.meta.json"
+        ],
+        "env_overrides": {
+          "WAYLAND_DISPLAY": "wayland-1",
+          "XDG_RUNTIME_DIR": "/run/user/1000"
+        },
+        "exit_code": 0,
+        "wall_time_s": 1.733,
+        "samples_count": 18,
+        "gpu_busy_percent": {
+          "min": 1,
+          "mean": 11.06,
+          "max": 98,
+          "samples_gt_0": 18,
+          "samples_ge_20": 3
+        },
+        "vram_bytes": {
+          "total": 8573157376,
+          "baseline": 1533382656,
+          "peak": 2784473088,
+          "delta_peak_minus_baseline": 1251090432,
+          "delta_mib": 1193.13
+        },
+        "rocm_smi_sample_count": 3,
+        "log_path": "/home/k/Projects/BlenderRX5700xt/evidence/cycle6/verify/s7_eevee_gl.log"
+      },
+      "meta_data": {
+        "requested_backend": "eevee_gl",
+        "blender_version": "5.3.1",
+        "blender_binary": "/home/k/Projects/BlenderRX5700xt/install/blender",
+        "gpu_backend_cli": null,
+        "devices_seen": [],
+        "devices_enabled": [],
+        "engine_id": "BLENDER_EEVEE",
+        "gpu_platform_error": "GPU functions for drawing requires the gpu module to be initialized. See gpu.init.",
+        "internal_render_time_s": 0.9515,
+        "output_path": "/home/k/Projects/BlenderRX5700xt/evidence/cycle6/verify/s7_eevee_gl.png",
+        "scene": "scene7_advanced_features",
+        "motion_blur": true,
+        "volume_density": 1.5,
+        "true_displacement": true
+      }
+    },
+    {
+      "label": "s7_eevee_vk",
+      "exit_code": 0,
+      "output": "/home/k/Projects/BlenderRX5700xt/evidence/cycle6/verify/s7_eevee_vk.png",
+      "log": "/home/k/Projects/BlenderRX5700xt/evidence/cycle6/verify/s7_eevee_vk.log",
+      "telemetry": "/home/k/Projects/BlenderRX5700xt/evidence/cycle6/verify/s7_eevee_vk.telemetry.json",
+      "telemetry_data": {
+        "cmd": [
+          "/home/k/Projects/BlenderRX5700xt/install/blender",
+          "--factory-startup",
+          "--background",
+          "--gpu-backend",
+          "vulkan",
+          "--debug-gpu",
+          "--python-exit-code",
+          "1",
+          "--python",
+          "/home/k/Projects/BlenderRX5700xt/tests/scenes/scene7_advanced_features.py",
+          "--",
+          "--backend",
+          "eevee_vk",
+          "--output",
+          "/home/k/Projects/BlenderRX5700xt/evidence/cycle6/verify/s7_eevee_vk.png",
+          "--res",
+          "512",
+          "--samples",
+          "32",
+          "--meta",
+          "/home/k/Projects/BlenderRX5700xt/evidence/cycle6/verify/s7_eevee_vk.meta.json"
+        ],
+        "env_overrides": {
+          "WAYLAND_DISPLAY": "wayland-1",
+          "XDG_RUNTIME_DIR": "/run/user/1000"
+        },
+        "exit_code": 0,
+        "wall_time_s": 1.3709,
+        "samples_count": 14,
+        "gpu_busy_percent": {
+          "min": 1,
+          "mean": 3.71,
+          "max": 17,
+          "samples_gt_0": 14,
+          "samples_ge_20": 0
+        },
+        "vram_bytes": {
+          "total": 8573157376,
+          "baseline": 1531285504,
+          "peak": 2766221312,
+          "delta_peak_minus_baseline": 1234935808,
+          "delta_mib": 1177.73
+        },
+        "rocm_smi_sample_count": 3,
+        "log_path": "/home/k/Projects/BlenderRX5700xt/evidence/cycle6/verify/s7_eevee_vk.log"
+      },
+      "meta_data": {
+        "requested_backend": "eevee_vk",
+        "blender_version": "5.3.1",
+        "blender_binary": "/home/k/Projects/BlenderRX5700xt/install/blender",
+        "gpu_backend_cli": null,
+        "devices_seen": [],
+        "devices_enabled": [],
+        "engine_id": "BLENDER_EEVEE",
+        "gpu_platform_error": "GPU functions for drawing requires the gpu module to be initialized. See gpu.init.",
+        "internal_render_time_s": 0.6213,
+        "output_path": "/home/k/Projects/BlenderRX5700xt/evidence/cycle6/verify/s7_eevee_vk.png",
+        "scene": "scene7_advanced_features",
+        "motion_blur": true,
+        "volume_density": 1.5,
+        "true_displacement": true
+      }
+    },
+    {
+      "label": "viewport_vulkan",
+      "exit_code": 0,
+      "output": "/home/k/Projects/BlenderRX5700xt/evidence/cycle6/verify/viewport_vulkan.png",
+      "log": "/home/k/Projects/BlenderRX5700xt/evidence/cycle6/verify/viewport_vulkan.log",
+      "telemetry": "/home/k/Projects/BlenderRX5700xt/evidence/cycle6/verify/viewport_vulkan.telemetry.json",
+      "telemetry_data": {
+        "cmd": [
+          "/home/k/Projects/BlenderRX5700xt/install/blender",
+          "--factory-startup",
+          "--gpu-backend",
+          "vulkan",
+          "--debug-cycles",
+          "--log-level",
+          "3",
+          "--debug-gpu",
+          "--python-exit-code",
+          "1",
+          "--python",
+          "/home/k/Projects/BlenderRX5700xt/evidence/cycle2/verify/verify_viewport_hip.py",
+          "--",
+          "--output",
+          "/home/k/Projects/BlenderRX5700xt/evidence/cycle6/verify/viewport_vulkan.png"
+        ],
+        "env_overrides": {
+          "WAYLAND_DISPLAY": "wayland-1",
+          "XDG_RUNTIME_DIR": "/run/user/1000"
+        },
+        "exit_code": 0,
+        "wall_time_s": 7.9748,
+        "samples_count": 80,
+        "gpu_busy_percent": {
+          "min": 0,
+          "mean": 19.54,
+          "max": 99,
+          "samples_gt_0": 72,
+          "samples_ge_20": 15
+        },
+        "vram_bytes": {
+          "total": 8573157376,
+          "baseline": 1528320000,
+          "peak": 3108716544,
+          "delta_peak_minus_baseline": 1580396544,
+          "delta_mib": 1507.18
+        },
+        "rocm_smi_sample_count": 14,
+        "log_path": "/home/k/Projects/BlenderRX5700xt/evidence/cycle6/verify/viewport_vulkan.log"
+      }
+    },
+    {
+      "label": "viewport_opengl",
+      "exit_code": 0,
+      "output": "/home/k/Projects/BlenderRX5700xt/evidence/cycle6/verify/viewport_opengl.png",
+      "log": "/home/k/Projects/BlenderRX5700xt/evidence/cycle6/verify/viewport_opengl.log",
+      "telemetry": "/home/k/Projects/BlenderRX5700xt/evidence/cycle6/verify/viewport_opengl.telemetry.json",
+      "telemetry_data": {
+        "cmd": [
+          "/home/k/Projects/BlenderRX5700xt/install/blender",
+          "--factory-startup",
+          "--gpu-backend",
+          "opengl",
+          "--debug-cycles",
+          "--log-level",
+          "3",
+          "--debug-gpu",
+          "--python-exit-code",
+          "1",
+          "--python",
+          "/home/k/Projects/BlenderRX5700xt/evidence/cycle2/verify/verify_viewport_hip.py",
+          "--",
+          "--output",
+          "/home/k/Projects/BlenderRX5700xt/evidence/cycle6/verify/viewport_opengl.png"
+        ],
+        "env_overrides": {
+          "WAYLAND_DISPLAY": "wayland-1",
+          "XDG_RUNTIME_DIR": "/run/user/1000"
+        },
+        "exit_code": 0,
+        "wall_time_s": 7.0404,
+        "samples_count": 71,
+        "gpu_busy_percent": {
+          "min": 1,
+          "mean": 21.97,
+          "max": 99,
+          "samples_gt_0": 71,
+          "samples_ge_20": 15
+        },
+        "vram_bytes": {
+          "total": 8573157376,
+          "baseline": 1543634944,
+          "peak": 3021537280,
+          "delta_peak_minus_baseline": 1477902336,
+          "delta_mib": 1409.44
+        },
+        "rocm_smi_sample_count": 12,
+        "log_path": "/home/k/Projects/BlenderRX5700xt/evidence/cycle6/verify/viewport_opengl.log"
+      }
+    },
+    {
+      "label": "viewport_vulkan_oidn",
+      "exit_code": 0,
+      "output": "/home/k/Projects/BlenderRX5700xt/evidence/cycle6/verify/viewport_vulkan_oidn.png",
+      "log": "/home/k/Projects/BlenderRX5700xt/evidence/cycle6/verify/viewport_vulkan_oidn.log",
+      "telemetry": "/home/k/Projects/BlenderRX5700xt/evidence/cycle6/verify/viewport_vulkan_oidn.telemetry.json",
+      "telemetry_data": {
+        "cmd": [
+          "/home/k/Projects/BlenderRX5700xt/install/blender",
+          "--factory-startup",
+          "--gpu-backend",
+          "vulkan",
+          "--debug-cycles",
+          "--log-level",
+          "3",
+          "--debug-gpu",
+          "--python-exit-code",
+          "1",
+          "--python",
+          "/home/k/Projects/BlenderRX5700xt/tests/test_vk_hip_viewport_oidn.py",
+          "--",
+          "--output",
+          "/home/k/Projects/BlenderRX5700xt/evidence/cycle6/verify/viewport_vulkan_oidn.png"
+        ],
+        "env_overrides": {
+          "WAYLAND_DISPLAY": "wayland-1",
+          "XDG_RUNTIME_DIR": "/run/user/1000"
+        },
+        "exit_code": 0,
+        "wall_time_s": 7.1003,
+        "samples_count": 71,
+        "gpu_busy_percent": {
+          "min": 1,
+          "mean": 48.65,
+          "max": 99,
+          "samples_gt_0": 71,
+          "samples_ge_20": 34
+        },
+        "vram_bytes": {
+          "total": 8573157376,
+          "baseline": 1544941568,
+          "peak": 3748847616,
+          "delta_peak_minus_baseline": 2203906048,
+          "delta_mib": 2101.81
+        },
+        "rocm_smi_sample_count": 12,
+        "log_path": "/home/k/Projects/BlenderRX5700xt/evidence/cycle6/verify/viewport_vulkan_oidn.log"
+      }
+    },
+    {
+      "label": "interop_stress",
+      "exit_code": 0,
+      "output": "/home/k/Projects/BlenderRX5700xt/evidence/cycle6/verify/interop_stress.png",
+      "log": "/home/k/Projects/BlenderRX5700xt/evidence/cycle6/verify/interop_stress.log",
+      "telemetry": "/home/k/Projects/BlenderRX5700xt/evidence/cycle6/verify/interop_stress.telemetry.json",
+      "telemetry_data": {
+        "cmd": [
+          "/home/k/Projects/BlenderRX5700xt/install/blender",
+          "--factory-startup",
+          "--gpu-backend",
+          "vulkan",
+          "--debug-cycles",
+          "--log-level",
+          "3",
+          "--debug-gpu",
+          "--python-exit-code",
+          "1",
+          "--python",
+          "/home/k/Projects/BlenderRX5700xt/tests/test_vk_hip_interop_stress.py",
+          "--",
+          "--output",
+          "/home/k/Projects/BlenderRX5700xt/evidence/cycle6/verify/interop_stress.png",
+          "--json",
+          "/home/k/Projects/BlenderRX5700xt/evidence/cycle6/verify/interop_stress.json",
+          "--cycles-count",
+          "5"
+        ],
+        "env_overrides": {
+          "WAYLAND_DISPLAY": "wayland-1",
+          "XDG_RUNTIME_DIR": "/run/user/1000"
+        },
+        "exit_code": 0,
+        "wall_time_s": 18.9021,
+        "samples_count": 189,
+        "gpu_busy_percent": {
+          "min": 1,
+          "mean": 77.96,
+          "max": 99,
+          "samples_gt_0": 189,
+          "samples_ge_20": 152
+        },
+        "vram_bytes": {
+          "total": 8573157376,
+          "baseline": 1545936896,
+          "peak": 4042313728,
+          "delta_peak_minus_baseline": 2496376832,
+          "delta_mib": 2380.73
+        },
+        "rocm_smi_sample_count": 32,
+        "log_path": "/home/k/Projects/BlenderRX5700xt/evidence/cycle6/verify/interop_stress.log"
+      },
+      "meta_data": {
+        "cycles": 5,
+        "hip_devices": [
+          "AMD Radeon RX 5700 XT"
+        ],
+        "baseline_fd_count": 58,
+        "iterations": [
+          {
+            "cycle": 1,
+            "fd_count": 58,
+            "window": [
+              1920,
+              1012
+            ],
+            "area": [
+              1920,
+              966
+            ],
+            "region": [
+              1920,
+              966
+            ],
+            "ui_region": false,
+            "toolbar_region": false,
+            "samples": 16
+          },
+          {
+            "cycle": 2,
+            "fd_count": 58,
+            "window": [
+              1920,
+              1012
+            ],
+            "area": [
+              1574,
+              891
+            ],
+            "region": [
+              1574,
+              891
+            ],
+            "ui_region": true,
+            "toolbar_region": true,
+            "samples": 16
+          },
+          {
+            "cycle": 3,
+            "fd_count": 58,
+            "window": [
+              1920,
+              1012
+            ],
+            "area": [
+              1920,
+              966
+            ],
+            "region": [
+              1920,
+              966
+            ],
+            "ui_region": true,
+            "toolbar_region": true,
+            "samples": 16
+          },
+          {
+            "cycle": 4,
+            "fd_count": 58,
+            "window": [
+              1920,
+              1012
+            ],
+            "area": [
+              1574,
+              891
+            ],
+            "region": [
+              1574,
+              891
+            ],
+            "ui_region": false,
+            "toolbar_region": false,
+            "samples": 16
+          },
+          {
+            "cycle": 5,
+            "fd_count": 58,
+            "window": [
+              1920,
+              1012
+            ],
+            "area": [
+              1920,
+              966
+            ],
+            "region": [
+              1920,
+              966
+            ],
+            "ui_region": false,
+            "toolbar_region": false,
+            "samples": 16
+          }
+        ],
+        "final_fd_count": 58,
+        "distinct_area_sizes": [
+          [
+            1920,
+            966
+          ],
+          [
+            1574,
+            891
+          ]
+        ],
+        "maximized": false,
+        "cycle": 4,
+        "fd_delta_after_warmup": 0
+      }
+    }
+  ],
+  "comparisons": {
+    "comp_vk_gpu_vs_cpu": {
+      "ref": "/home/k/Projects/BlenderRX5700xt/evidence/cycle6/verify/comp_vk_gpu_denoise.png",
+      "test": "/home/k/Projects/BlenderRX5700xt/evidence/cycle6/verify/comp_vk_cpu_denoise.png",
+      "size": [
+        1024,
+        1024
+      ],
+      "overall": {
+        "has_nonfinite": false,
+        "mean_rgb_a": [
+          0.34944,
+          0.3522,
+          0.36852
+        ],
+        "mean_rgb_b": [
+          0.34943,
+          0.3522,
+          0.36852
+        ],
+        "all_zero_b": false,
+        "mae_0_1": 5.9e-05,
+        "rmse_0_1": 0.000481,
+        "mae_0_255": 0.0151,
+        "rmse_0_255": 0.1228,
+        "max_abs_0_255": 1.0,
+        "psnr_db": 66.349,
+        "frac_pixels_diff_gt_2_255": 0.0,
+        "frac_pixels_diff_gt_8_255": 0.0
+      }
+    },
+    "comp_vk_vs_gl": {
+      "ref": "/home/k/Projects/BlenderRX5700xt/evidence/cycle6/verify/comp_vk_gpu_denoise.png",
+      "test": "/home/k/Projects/BlenderRX5700xt/evidence/cycle6/verify/comp_gl_gpu_denoise.png",
+      "size": [
+        1024,
+        1024
+      ],
+      "overall": {
+        "has_nonfinite": false,
+        "mean_rgb_a": [
+          0.34944,
+          0.3522,
+          0.36852
+        ],
+        "mean_rgb_b": [
+          0.34944,
+          0.3522,
+          0.36852
+        ],
+        "all_zero_b": false,
+        "mae_0_1": 2.1e-05,
+        "rmse_0_1": 0.000285,
+        "mae_0_255": 0.0053,
+        "rmse_0_255": 0.0728,
+        "max_abs_0_255": 1.0,
+        "psnr_db": 70.892,
+        "frac_pixels_diff_gt_2_255": 0.0,
+        "frac_pixels_diff_gt_8_255": 0.0
+      }
+    },
+    "s7_cycles": {
+      "ref": "/home/k/Projects/BlenderRX5700xt/evidence/cycle6/verify/s7_cycles_cpu.png",
+      "test": "/home/k/Projects/BlenderRX5700xt/evidence/cycle6/verify/s7_cycles_hip.png",
+      "size": [
+        512,
+        512
+      ],
+      "overall": {
+        "has_nonfinite": false,
+        "mean_rgb_a": [
+          0.39263,
+          0.43246,
+          0.44691
+        ],
+        "mean_rgb_b": [
+          0.39262,
+          0.43244,
+          0.44691
+        ],
+        "all_zero_b": false,
+        "mae_0_1": 0.000158,
+        "rmse_0_1": 0.000787,
+        "mae_0_255": 0.0402,
+        "rmse_0_255": 0.2007,
+        "max_abs_0_255": 3.0,
+        "psnr_db": 62.078,
+        "frac_pixels_diff_gt_2_255": 1.1e-05,
+        "frac_pixels_diff_gt_8_255": 0.0
+      }
+    },
+    "s7_eevee": {
+      "ref": "/home/k/Projects/BlenderRX5700xt/evidence/cycle6/verify/s7_eevee_gl.png",
+      "test": "/home/k/Projects/BlenderRX5700xt/evidence/cycle6/verify/s7_eevee_vk.png",
+      "size": [
+        512,
+        512
+      ],
+      "overall": {
+        "has_nonfinite": false,
+        "mean_rgb_a": [
+          0.39681,
+          0.43538,
+          0.4551
+        ],
+        "mean_rgb_b": [
+          0.39682,
+          0.43538,
+          0.4551
+        ],
+        "all_zero_b": false,
+        "mae_0_1": 2.1e-05,
+        "rmse_0_1": 0.00032,
+        "mae_0_255": 0.0053,
+        "rmse_0_255": 0.0815,
+        "max_abs_0_255": 11.0,
+        "psnr_db": 69.904,
+        "frac_pixels_diff_gt_2_255": 0.000156,
+        "frac_pixels_diff_gt_8_255": 1.1e-05
+      }
+    },
+    "s1_gl_vs_vk": {
+      "ref": "/home/k/Projects/BlenderRX5700xt/evidence/cycle6/verify/s1_eevee_gl.png",
+      "test": "/home/k/Projects/BlenderRX5700xt/evidence/cycle6/verify/s1_eevee_vk.png",
+      "size": [
+        512,
+        512
+      ],
+      "overall": {
+        "has_nonfinite": false,
+        "mean_rgb_a": [
+          0.52074,
+          0.50469,
+          0.52276
+        ],
+        "mean_rgb_b": [
+          0.52074,
+          0.50469,
+          0.52275
+        ],
+        "all_zero_b": false,
+        "mae_0_1": 5e-06,
+        "rmse_0_1": 0.000158,
+        "mae_0_255": 0.0013,
+        "rmse_0_255": 0.0403,
+        "max_abs_0_255": 6.0,
+        "psnr_db": 76.014,
+        "frac_pixels_diff_gt_2_255": 6.9e-05,
+        "frac_pixels_diff_gt_8_255": 0.0
+      }
+    },
+    "s2_512": {
+      "ref": "/home/k/Projects/BlenderRX5700xt/evidence/cycle6/verify/s2_cycles_cpu_512.png",
+      "test": "/home/k/Projects/BlenderRX5700xt/evidence/cycle6/verify/s2_cycles_hip_512.png",
+      "size": [
+        512,
+        512
+      ],
+      "overall": {
+        "has_nonfinite": false,
+        "mean_rgb_a": [
+          0.6319,
+          0.61485,
+          0.51013
+        ],
+        "mean_rgb_b": [
+          0.63192,
+          0.61486,
+          0.51015
+        ],
+        "all_zero_b": false,
+        "mae_0_1": 5.2e-05,
+        "rmse_0_1": 0.000513,
+        "mae_0_255": 0.0133,
+        "rmse_0_255": 0.1309,
+        "max_abs_0_255": 25.0,
+        "psnr_db": 65.793,
+        "frac_pixels_diff_gt_2_255": 0.000294,
+        "frac_pixels_diff_gt_8_255": 1.9e-05
+      }
+    },
+    "s2_1024": {
+      "ref": "/home/k/Projects/BlenderRX5700xt/evidence/cycle6/verify/s2_cycles_cpu_1024.png",
+      "test": "/home/k/Projects/BlenderRX5700xt/evidence/cycle6/verify/s2_cycles_hip_1024.png",
+      "size": [
+        1024,
+        1024
+      ],
+      "overall": {
+        "has_nonfinite": false,
+        "mean_rgb_a": [
+          0.63157,
+          0.61457,
+          0.50975
+        ],
+        "mean_rgb_b": [
+          0.63158,
+          0.61459,
+          0.50976
+        ],
+        "all_zero_b": false,
+        "mae_0_1": 5.2e-05,
+        "rmse_0_1": 0.000514,
+        "mae_0_255": 0.0133,
+        "rmse_0_255": 0.1311,
+        "max_abs_0_255": 41.0,
+        "psnr_db": 65.779,
+        "frac_pixels_diff_gt_2_255": 0.000257,
+        "frac_pixels_diff_gt_8_255": 2e-05
+      }
+    },
+    "s3_512": {
+      "ref": "/home/k/Projects/BlenderRX5700xt/evidence/cycle6/verify/s3_cycles_cpu_512.png",
+      "test": "/home/k/Projects/BlenderRX5700xt/evidence/cycle6/verify/s3_cycles_hip_512.png",
+      "size": [
+        512,
+        512
+      ],
+      "overall": {
+        "has_nonfinite": false,
+        "mean_rgb_a": [
+          0.52723,
+          0.49338,
+          0.47328
+        ],
+        "mean_rgb_b": [
+          0.52723,
+          0.49338,
+          0.47327
+        ],
+        "all_zero_b": false,
+        "mae_0_1": 1.4e-05,
+        "rmse_0_1": 0.000696,
+        "mae_0_255": 0.0036,
+        "rmse_0_255": 0.1776,
+        "max_abs_0_255": 59.0,
+        "psnr_db": 63.143,
+        "frac_pixels_diff_gt_2_255": 0.000603,
+        "frac_pixels_diff_gt_8_255": 0.000141
+      }
+    },
+    "s3_1024": {
+      "ref": "/home/k/Projects/BlenderRX5700xt/evidence/cycle6/verify/s3_cycles_cpu_1024.png",
+      "test": "/home/k/Projects/BlenderRX5700xt/evidence/cycle6/verify/s3_cycles_hip_1024.png",
+      "size": [
+        1024,
+        1024
+      ],
+      "overall": {
+        "has_nonfinite": false,
+        "mean_rgb_a": [
+          0.52578,
+          0.4922,
+          0.47231
+        ],
+        "mean_rgb_b": [
+          0.52578,
+          0.4922,
+          0.47231
+        ],
+        "all_zero_b": false,
+        "mae_0_1": 1.6e-05,
+        "rmse_0_1": 0.000929,
+        "mae_0_255": 0.004,
+        "rmse_0_255": 0.2369,
+        "max_abs_0_255": 82.0,
+        "psnr_db": 60.638,
+        "frac_pixels_diff_gt_2_255": 0.000591,
+        "frac_pixels_diff_gt_8_255": 0.000143
+      }
+    },
+    "s3_gl_vs_vk_512": {
+      "ref": "/home/k/Projects/BlenderRX5700xt/evidence/cycle6/verify/s3_eevee_gl_512.png",
+      "test": "/home/k/Projects/BlenderRX5700xt/evidence/cycle6/verify/s3_eevee_vk_512.png",
+      "size": [
+        512,
+        512
+      ],
+      "overall": {
+        "has_nonfinite": false,
+        "mean_rgb_a": [
+          0.47767,
+          0.45925,
+          0.44728
+        ],
+        "mean_rgb_b": [
+          0.47767,
+          0.45925,
+          0.44728
+        ],
+        "all_zero_b": false,
+        "mae_0_1": 2.7e-05,
+        "rmse_0_1": 0.000388,
+        "mae_0_255": 0.0068,
+        "rmse_0_255": 0.099,
+        "max_abs_0_255": 18.0,
+        "psnr_db": 68.216,
+        "frac_pixels_diff_gt_2_255": 0.000126,
+        "frac_pixels_diff_gt_8_255": 1.9e-05
+      }
+    },
+    "s3_gl_vs_vk_1024": {
+      "ref": "/home/k/Projects/BlenderRX5700xt/evidence/cycle6/verify/s3_eevee_gl_1024.png",
+      "test": "/home/k/Projects/BlenderRX5700xt/evidence/cycle6/verify/s3_eevee_vk_1024.png",
+      "size": [
+        1024,
+        1024
+      ],
+      "overall": {
+        "has_nonfinite": false,
+        "mean_rgb_a": [
+          0.47654,
+          0.45843,
+          0.44666
+        ],
+        "mean_rgb_b": [
+          0.47654,
+          0.45843,
+          0.44666
+        ],
+        "all_zero_b": false,
+        "mae_0_1": 1.8e-05,
+        "rmse_0_1": 0.000278,
+        "mae_0_255": 0.0045,
+        "rmse_0_255": 0.0708,
+        "max_abs_0_255": 16.0,
+        "psnr_db": 71.126,
+        "frac_pixels_diff_gt_2_255": 3.9e-05,
+        "frac_pixels_diff_gt_8_255": 5e-06
+      }
+    },
+    "s4": {
+      "ref": "/home/k/Projects/BlenderRX5700xt/evidence/cycle6/verify/s4_cycles_cpu.png",
+      "test": "/home/k/Projects/BlenderRX5700xt/evidence/cycle6/verify/s4_cycles_hip.png",
+      "size": [
+        512,
+        512
+      ],
+      "overall": {
+        "has_nonfinite": false,
+        "mean_rgb_a": [
+          0.59896,
+          0.61116,
+          0.61534
+        ],
+        "mean_rgb_b": [
+          0.59896,
+          0.61116,
+          0.61534
+        ],
+        "all_zero_b": false,
+        "mae_0_1": 1e-06,
+        "rmse_0_1": 8.2e-05,
+        "mae_0_255": 0.0003,
+        "rmse_0_255": 0.021,
+        "max_abs_0_255": 6.0,
+        "psnr_db": 81.672,
+        "frac_pixels_diff_gt_2_255": 1.9e-05,
+        "frac_pixels_diff_gt_8_255": 0.0
+      }
+    },
+    "s5": {
+      "ref": "/home/k/Projects/BlenderRX5700xt/evidence/cycle6/verify/s5_cycles_cpu.png",
+      "test": "/home/k/Projects/BlenderRX5700xt/evidence/cycle6/verify/s5_cycles_hip.png",
+      "size": [
+        512,
+        512
+      ],
+      "overall": {
+        "has_nonfinite": false,
+        "mean_rgb_a": [
+          0.24413,
+          0.25455,
+          0.26902
+        ],
+        "mean_rgb_b": [
+          0.24413,
+          0.25455,
+          0.26902
+        ],
+        "all_zero_b": false,
+        "mae_0_1": 2.3e-05,
+        "rmse_0_1": 0.000426,
+        "mae_0_255": 0.0059,
+        "rmse_0_255": 0.1086,
+        "max_abs_0_255": 18.0,
+        "psnr_db": 67.412,
+        "frac_pixels_diff_gt_2_255": 0.001003,
+        "frac_pixels_diff_gt_8_255": 3.4e-05
+      },
+      "regions": {
+        "emissive": {
+          "has_nonfinite": false,
+          "mean_rgb_a": [
+            0.5364,
+            0.53559,
+            0.546
+          ],
+          "mean_rgb_b": [
+            0.5364,
+            0.53559,
+            0.546
+          ],
+          "all_zero_b": false,
+          "mae_0_1": 0.0,
+          "rmse_0_1": 0.0,
+          "mae_0_255": 0.0,
+          "rmse_0_255": 0.0,
+          "max_abs_0_255": 0.0,
+          "psnr_db": "inf",
+          "frac_pixels_diff_gt_2_255": 0.0,
+          "frac_pixels_diff_gt_8_255": 0.0
+        },
+        "alpha_cutout": {
+          "has_nonfinite": false,
+          "mean_rgb_a": [
+            0.20644,
+            0.37631,
+            0.38376
+          ],
+          "mean_rgb_b": [
+            0.20644,
+            0.37631,
+            0.38376
+          ],
+          "all_zero_b": false,
+          "mae_0_1": 1e-05,
+          "rmse_0_1": 0.000231,
+          "mae_0_255": 0.0025,
+          "rmse_0_255": 0.0589,
+          "max_abs_0_255": 3.0,
+          "psnr_db": 72.725,
+          "frac_pixels_diff_gt_2_255": 0.000339,
+          "frac_pixels_diff_gt_8_255": 0.0
+        },
+        "bump_sphere": {
+          "has_nonfinite": false,
+          "mean_rgb_a": [
+            0.46213,
+            0.45972,
+            0.4619
+          ],
+          "mean_rgb_b": [
+            0.46213,
+            0.45973,
+            0.4619
+          ],
+          "all_zero_b": false,
+          "mae_0_1": 2e-06,
+          "rmse_0_1": 7.8e-05,
+          "mae_0_255": 0.0004,
+          "rmse_0_255": 0.02,
+          "max_abs_0_255": 1.0,
+          "psnr_db": 82.109,
+          "frac_pixels_diff_gt_2_255": 0.0,
+          "frac_pixels_diff_gt_8_255": 0.0
+        },
+        "volume_cube": {
+          "has_nonfinite": false,
+          "mean_rgb_a": [
+            0.28075,
+            0.28131,
+            0.29749
+          ],
+          "mean_rgb_b": [
+            0.28074,
+            0.2813,
+            0.29749
+          ],
+          "all_zero_b": false,
+          "mae_0_1": 2.7e-05,
+          "rmse_0_1": 0.000351,
+          "mae_0_255": 0.0068,
+          "rmse_0_255": 0.0896,
+          "max_abs_0_255": 2.0,
+          "psnr_db": 69.086,
+          "frac_pixels_diff_gt_2_255": 0.0,
+          "frac_pixels_diff_gt_8_255": 0.0
+        },
+        "curves_hair": {
+          "has_nonfinite": false,
+          "mean_rgb_a": [
+            0.29211,
+            0.25751,
+            0.24237
+          ],
+          "mean_rgb_b": [
+            0.29203,
+            0.25748,
+            0.24235
+          ],
+          "all_zero_b": false,
+          "mae_0_1": 0.000494,
+          "rmse_0_1": 0.002062,
+          "mae_0_255": 0.126,
+          "rmse_0_255": 0.5257,
+          "max_abs_0_255": 18.0,
+          "psnr_db": 53.716,
+          "frac_pixels_diff_gt_2_255": 0.02439,
+          "frac_pixels_diff_gt_8_255": 0.001016
+        },
+        "diffuse_rgb": {
+          "has_nonfinite": false,
+          "mean_rgb_a": [
+            0.32904,
+            0.36106,
+            0.35325
+          ],
+          "mean_rgb_b": [
+            0.32904,
+            0.36106,
+            0.35325
+          ],
+          "all_zero_b": false,
+          "mae_0_1": 0.0,
+          "rmse_0_1": 2.6e-05,
+          "mae_0_255": 0.0,
+          "rmse_0_255": 0.0066,
+          "max_abs_0_255": 1.0,
+          "psnr_db": 91.678,
+          "frac_pixels_diff_gt_2_255": 0.0,
+          "frac_pixels_diff_gt_8_255": 0.0
+        },
+        "glossy_metal": {
+          "has_nonfinite": false,
+          "mean_rgb_a": [
+            0.27818,
+            0.27311,
+            0.28176
+          ],
+          "mean_rgb_b": [
+            0.27818,
+            0.27311,
+            0.28176
+          ],
+          "all_zero_b": false,
+          "mae_0_1": 1.4e-05,
+          "rmse_0_1": 0.000289,
+          "mae_0_255": 0.0035,
+          "rmse_0_255": 0.0737,
+          "max_abs_0_255": 4.0,
+          "psnr_db": 70.779,
+          "frac_pixels_diff_gt_2_255": 0.000442,
+          "frac_pixels_diff_gt_8_255": 0.0
+        },
+        "glass_sphere": {
+          "has_nonfinite": false,
+          "mean_rgb_a": [
+            0.24511,
+            0.24632,
+            0.26723
+          ],
+          "mean_rgb_b": [
+            0.2451,
+            0.24632,
+            0.26723
+          ],
+          "all_zero_b": false,
+          "mae_0_1": 1.5e-05,
+          "rmse_0_1": 0.00026,
+          "mae_0_255": 0.0039,
+          "rmse_0_255": 0.0664,
+          "max_abs_0_255": 3.0,
+          "psnr_db": 71.684,
+          "frac_pixels_diff_gt_2_255": 9.9e-05,
+          "frac_pixels_diff_gt_8_255": 0.0
+        }
+      }
+    },
+    "s6": {
+      "ref": "/home/k/Projects/BlenderRX5700xt/evidence/cycle6/verify/s6_cycles_cpu.png",
+      "test": "/home/k/Projects/BlenderRX5700xt/evidence/cycle6/verify/s6_cycles_hip.png",
+      "size": [
+        512,
+        512
+      ],
+      "overall": {
+        "has_nonfinite": false,
+        "mean_rgb_a": [
+          0.66549,
+          0.57265,
+          0.54282
+        ],
+        "mean_rgb_b": [
+          0.66549,
+          0.57265,
+          0.54282
+        ],
+        "all_zero_b": false,
+        "mae_0_1": 1e-06,
+        "rmse_0_1": 0.000138,
+        "mae_0_255": 0.0003,
+        "rmse_0_255": 0.0352,
+        "max_abs_0_255": 20.0,
+        "psnr_db": 77.204,
+        "frac_pixels_diff_gt_2_255": 5e-05,
+        "frac_pixels_diff_gt_8_255": 8e-06
+      }
+    }
+  },
+  "gates": {
+    "blender_test_gpu": {
+      "pass": true,
+      "detail": "/home/k/Projects/BlenderRX5700xt/evidence/cycle6/verify/blender_test_gpu.log"
+    },
+    "cycles_test_hip": {
+      "pass": true,
+      "detail": "/home/k/Projects/BlenderRX5700xt/evidence/cycle6/verify/cycles_test_hip.log"
+    },
+    "cycles_test_full": {
+      "pass": true,
+      "detail": "/home/k/Projects/BlenderRX5700xt/evidence/cycle6/verify/cycles_test_full.log"
+    },
+    "api_ui_smoke": {
+      "pass": true,
+      "detail": "/home/k/Projects/BlenderRX5700xt/evidence/cycle6/verify/api_ui_smoke.log"
+    },
+    "comp_vk_gpu_denoise": {
+      "pass": true,
+      "detail": "gpu_max=99 pci_match_count=3 wall_s=2.359"
+    },
+    "comp_vk_cpu_denoise": {
+      "pass": true,
+      "detail": "cpu_select_count=3 wall_s=4.657"
+    },
+    "comp_gl_gpu_denoise": {
+      "pass": true,
+      "detail": "gpu_max=99 pci_match_count=3 wall_s=1.770 oidn==== CMD: /home/k/Projects/BlenderRX5700xt/install/blender --factory-startup --background --gpu-backend opengl --debug-cycles --log compositor.oidn,cycles.* --log-level info --python-exit-code 1 --python /home/k/Projects/BlenderRX5700xt/tests/test_compositor_oidn.py -- --comp-device GPU --denoise-device GPU --res 1024 --samples 16 --output /home/k/Projects/BlenderRX5700xt/evidence/cycle6/verify/comp_gl_gpu_denoise.png --meta /home/k/Projects/BlenderRX5700xt/evidence/cycle6/verify/comp_gl_gpu_denoise.meta.json ===; 00:01.234  compositor.oidn  | Selected OIDN GPU device \"AMD Radeon RX 5700 XT\" by PCI 0000:12:00.; 00:01.269  compositor.oidn  | Selected OIDN GPU device \"AMD Radeon RX 5700 XT\" by PCI 0000:12:00."
+    },
+    "comp_gl_cpu_denoise": {
+      "pass": true,
+      "detail": "cpu_select_count=3 wall_s=4.699"
+    },
+    "comp_vk_gpu_vs_cpu_image": {
+      "pass": true,
+      "detail": 66.349
+    },
+    "comp_vk_vs_gl_image": {
+      "pass": true,
+      "detail": 70.892
+    },
+    "s7_cycles_hip_gpu_active": {
+      "pass": true,
+      "detail": ""
+    },
+    "s7_cycles_image": {
+      "pass": true,
+      "detail": 62.078
+    },
+    "s7_eevee_gl_vs_vk_image": {
+      "pass": true,
+      "detail": 69.904
+    },
+    "probe_s2_hip_oidn_gpu_512_gpu_active": {
+      "pass": true,
+      "detail": ""
+    },
+    "probe_s2_hip_oidn_cpu_512_gpu_active": {
+      "pass": true,
+      "detail": ""
+    },
+    "probe_s2_hip_oidn_gpu_1024_gpu_active": {
+      "pass": true,
+      "detail": ""
+    },
+    "probe_s2_hip_oidn_cpu_1024_gpu_active": {
+      "pass": true,
+      "detail": ""
+    },
+    "s2_cycles_hip_512_gpu_active": {
+      "pass": true,
+      "detail": ""
+    },
+    "s2_cycles_hip_1024_gpu_active": {
+      "pass": true,
+      "detail": ""
+    },
+    "s3_cycles_hip_512_gpu_active": {
+      "pass": true,
+      "detail": ""
+    },
+    "s3_cycles_hip_1024_gpu_active": {
+      "pass": true,
+      "detail": ""
+    },
+    "s4_cycles_hip_gpu_active": {
+      "pass": true,
+      "detail": ""
+    },
+    "s5_cycles_hip_gpu_active": {
+      "pass": true,
+      "detail": ""
+    },
+    "cycles_bake_hip_gpu_active": {
+      "pass": true,
+      "detail": "gpu_max=99 vram_mib=1123.94"
+    },
+    "s6_cycles_hip_gpu_active": {
+      "pass": true,
+      "detail": ""
+    },
+    "probe_s2_hip_oidn_gpu_512_device": {
+      "pass": true,
+      "detail": "0.238384 seconds"
+    },
+    "probe_s2_hip_oidn_cpu_512_device": {
+      "pass": true,
+      "detail": "0.881837 seconds"
+    },
+    "oidn_512_image": {
+      "pass": true,
+      "detail": 62.071
+    },
+    "probe_s2_hip_oidn_gpu_1024_device": {
+      "pass": true,
+      "detail": "0.58614 seconds"
+    },
+    "probe_s2_hip_oidn_cpu_1024_device": {
+      "pass": true,
+      "detail": "3.39032 seconds"
+    },
+    "oidn_1024_image": {
+      "pass": true,
+      "detail": 62.164
+    },
+    "s1_gl_vs_vk_image": {
+      "pass": true,
+      "detail": 76.014
+    },
+    "s2_512_image": {
+      "pass": true,
+      "detail": 65.793
+    },
+    "s2_1024_image": {
+      "pass": true,
+      "detail": 65.779
+    },
+    "s3_512_image": {
+      "pass": true,
+      "detail": 63.143
+    },
+    "s3_1024_image": {
+      "pass": true,
+      "detail": 60.638
+    },
+    "s3_gl_vs_vk_512_image": {
+      "pass": true,
+      "detail": 68.216
+    },
+    "s3_gl_vs_vk_1024_image": {
+      "pass": true,
+      "detail": 71.126
+    },
+    "s4_image": {
+      "pass": true,
+      "detail": 81.672
+    },
+    "s5_image": {
+      "pass": true,
+      "detail": 67.412
+    },
+    "s6_image": {
+      "pass": true,
+      "detail": 77.204
+    },
+    "cycles_bake_image": {
+      "pass": true,
+      "detail": "psnr=97.197 speedup=4.17x"
+    },
+    "s5_bvh2_curves_parity": {
+      "pass": true,
+      "detail": "bvh2_log=True overall_psnr=77.326 curves_hair_psnr=67.592"
+    },
+    "scene6_vram": {
+      "pass": true,
+      "detail": "{'total': 8573157376, 'baseline': 1535594496, 'peak': 5801033728, 'delta_peak_minus_baseline': 4265439232, 'delta_mib': 4067.84}"
+    },
+    "viewport_vk_log": {
+      "pass": true,
+      "detail": "vk_interop_lines=1"
+    },
+    "viewport_crop_psnr": {
+      "pass": true,
+      "detail": "crop_psnr=100.574 vk_mean=0.524 gl_mean=0.524"
+    },
+    "viewport_interop_speedup": {
+      "pass": true,
+      "detail": "vk_ms=0.821 gl_ms=58.402 speedup=71.17x"
+    },
+    "viewport_vulkan_oidn": {
+      "pass": true,
+      "detail": {
+        "mean": 0.5243076086044312,
+        "nonzero_frac": 1.0,
+        "shape": [
+          787,
+          446
+        ]
+      }
+    },
+    "interop_stress": {
+      "pass": true,
+      "detail": "baseline_fd=58 final_fd=58 fd_delta=0 interop_count=6 sizes=[[1920, 966], [1574, 891]] crop_mean=0.490 nonzero=1.0000"
+    },
+    "mesa_untouched": {
+      "pass": true,
+      "detail": ""
+    },
+    "kernel_gpu_fault_scan": {
+      "pass": true,
+      "detail": ""
+    }
+  },
+  "environment": {
+    "mesa_packages": [
+      "mesa-dri-drivers-26.3.2-2.fc45^rdnawait.1.i686",
+      "mesa-dri-drivers-26.3.2-2.fc45^rdnawait.1.x86_64",
+      "mesa-filesystem-26.3.2-2.fc45^rdnawait.1.i686",
+      "mesa-filesystem-26.3.2-2.fc45^rdnawait.1.x86_64",
+      "mesa-libEGL-26.3.2-2.fc45^rdnawait.1.i686",
+      "mesa-libEGL-26.3.2-2.fc45^rdnawait.1.x86_64",
+      "mesa-libGL-26.3.2-2.fc45^rdnawait.1.i686",
+      "mesa-libGL-26.3.2-2.fc45^rdnawait.1.x86_64",
+      "mesa-libGL-devel-26.3.2-2.fc45^rdnawait.1.x86_64",
+      "mesa-libGLU-9.0.3-9.fc45.x86_64",
+      "mesa-libGLU-devel-9.0.3-9.fc45.x86_64",
+      "mesa-libOpenCL-26.3.2-2.fc45^rdnawait.1.x86_64",
+      "mesa-libgbm-26.3.2-2.fc45^rdnawait.1.i686",
+      "mesa-libgbm-26.3.2-2.fc45^rdnawait.1.x86_64",
+      "mesa-vulkan-drivers-26.3.2-2.fc45^rdnawait.1.i686",
+      "mesa-vulkan-drivers-26.3.2-2.fc45^rdnawait.1.x86_64"
+    ],
+    "kernel_faults": []
+  },
+  "viewport": {
+    "vk_display_update_s": 0.000820587,
+    "gl_display_update_s": 0.0584018,
+    "crop": {
+      "vk": {
+        "mean": 0.5237770080566406,
+        "nonzero_frac": 0.999931624321229,
+        "shape": [
+          787,
+          446
+        ]
+      },
+      "gl": {
+        "mean": 0.5237770080566406,
+        "nonzero_frac": 0.999931624321229,
+        "shape": [
+          787,
+          446
+        ]
+      }
+    },
+    "crop_psnr_db": 100.574,
+    "comparison": {
+      "ref": "/home/k/Projects/BlenderRX5700xt/evidence/cycle6/verify/viewport_opengl.png",
+      "test": "/home/k/Projects/BlenderRX5700xt/evidence/cycle6/verify/viewport_vulkan.png",
+      "size": [
+        1574,
+        891
+      ],
+      "overall": {
+        "has_nonfinite": false,
+        "mean_rgb_a": [
+          0.37973,
+          0.38069,
+          0.40828
+        ],
+        "mean_rgb_b": [
+          0.37956,
+          0.38053,
+          0.40813
+        ],
+        "all_zero_b": false,
+        "mae_0_1": 0.000141,
+        "rmse_0_1": 0.002783,
+        "mae_0_255": 0.0361,
+        "rmse_0_255": 0.7096,
+        "max_abs_0_255": 18.0,
+        "psnr_db": 51.111,
+        "frac_pixels_diff_gt_2_255": 0.003515,
+        "frac_pixels_diff_gt_8_255": 0.003442
+      }
+    },
+    "display_update_speedup": 71.171
+  },
+  "cycles_test_hip": {
+    "exit_code": 0,
+    "output": "Note: Google Test filter = *HIP*\n[==========] Running 4 tests from 2 test suites.\n[----------] Global test environment set-up.\n[----------] 3 tests from DeviceHIP\n[ RUN      ] DeviceHIP.ParseDeviceArch\n[       OK ] DeviceHIP.ParseDeviceArch (0 ms)\n[ RUN      ] DeviceHIP.CapabilityHelpers\n[       OK ] DeviceHIP.CapabilityHelpers (0 ms)\n[ RUN      ] DeviceHIP.VulkanInteropDeviceMatching\n[       OK ] DeviceHIP.VulkanInteropDeviceMatching (0 ms)\n[----------] 3 tests from DeviceHIP (0 ms total)\n\n[----------] 1 test from DeviceHIPHardware\n[ RUN      ] DeviceHIPHardware.Enumerate\n[       OK ] DeviceHIPHardware.Enumerate (256 ms)\n[----------] 1 test from DeviceHIPHardware (256 ms total)\n\n[----------] Global test environment tear-down\n[==========] 4 tests from 2 test suites ran. (256 ms total)\n[  PASSED  ] 4 tests.\n"
+  },
+  "cycles_test_full": {
+    "exit_code": 0,
+    "output": "otal)\n\n[----------] 7 tests from util_half_avx2\n[ RUN      ] util_half_avx2.float_to_half\n[       OK ] util_half_avx2.float_to_half (0 ms)\n[ RUN      ] util_half_avx2.float3_to_packed_half3\n[       OK ] util_half_avx2.float3_to_packed_half3 (0 ms)\n[ RUN      ] util_half_avx2.float4_to_half4\n[       OK ] util_half_avx2.float4_to_half4 (0 ms)\n[ RUN      ] util_half_avx2.fallback_float_to_half\n[       OK ] util_half_avx2.fallback_float_to_half (0 ms)\n[ RUN      ] util_half_avx2.half_to_float_flush_to_zero\n[       OK ] util_half_avx2.half_to_float_flush_to_zero (0 ms)\n[ RUN      ] util_half_avx2.fallback_float3_to_packed_half3\n[       OK ] util_half_avx2.fallback_float3_to_packed_half3 (0 ms)\n[ RUN      ] util_half_avx2.fallback_float4_to_half4\n[       OK ] util_half_avx2.fallback_float4_to_half4 (0 ms)\n[----------] 7 tests from util_half_avx2 (0 ms total)\n\n[----------] Global test environment tear-down\n[==========] 253 tests from 51 test suites ran. (514 ms total)\n[  PASSED  ] 253 tests.\n"
+  },
+  "compositor": {
+    "comp_vk_gpu_s": 2.3588,
+    "comp_vk_cpu_s": 4.6574,
+    "comp_gl_gpu_s": 1.7702,
+    "comp_gl_cpu_s": 4.6993,
+    "vk_gpu_vs_cpu_speedup": 1.974,
+    "gl_gpu_vs_cpu_speedup": 2.655,
+    "pci_match_count": 3,
+    "gl_pci_match_count": 3
+  },
+  "oidn_gpu": {
+    "512": {
+      "oidn_gpu_s": 0.238384,
+      "oidn_cpu_s": 0.881837,
+      "oidn_speedup": 3.6992289750989995,
+      "comparison": {
+        "has_nonfinite": false,
+        "mean_rgb_a": [
+          0.63411,
+          0.61618,
+          0.51096
+        ],
+        "mean_rgb_b": [
+          0.63411,
+          0.61619,
+          0.51096
+        ],
+        "all_zero_b": false,
+        "mae_0_1": 0.000158,
+        "rmse_0_1": 0.000788,
+        "mae_0_255": 0.0404,
+        "rmse_0_255": 0.2009,
+        "max_abs_0_255": 2.0,
+        "psnr_db": 62.071,
+        "frac_pixels_diff_gt_2_255": 0.0,
+        "frac_pixels_diff_gt_8_255": 0.0
+      }
+    },
+    "1024": {
+      "oidn_gpu_s": 0.58614,
+      "oidn_cpu_s": 3.39032,
+      "oidn_speedup": 5.784147132084485,
+      "comparison": {
+        "has_nonfinite": false,
+        "mean_rgb_a": [
+          0.63437,
+          0.61593,
+          0.51068
+        ],
+        "mean_rgb_b": [
+          0.63437,
+          0.61593,
+          0.51069
+        ],
+        "all_zero_b": false,
+        "mae_0_1": 0.000155,
+        "rmse_0_1": 0.000779,
+        "mae_0_255": 0.0395,
+        "rmse_0_255": 0.1988,
+        "max_abs_0_255": 2.0,
+        "psnr_db": 62.164,
+        "frac_pixels_diff_gt_2_255": 0.0,
+        "frac_pixels_diff_gt_8_255": 0.0
+      }
+    }
+  },
+  "bake": {
+    "cpu_wall_s": 1.2957584709947696,
+    "hip_wall_s": 0.31065344701346476,
+    "speedup": 4.171073855615731,
+    "psnr": 97.197
+  },
+  "s5_bvh2_parity": {
+    "ref": "/home/k/Projects/BlenderRX5700xt/evidence/cycle6/verify/s5_cycles_cpu_bvh2.png",
+    "test": "/home/k/Projects/BlenderRX5700xt/evidence/cycle6/verify/s5_cycles_hip.png",
+    "size": [
+      512,
+      512
+    ],
+    "overall": {
+      "has_nonfinite": false,
+      "mean_rgb_a": [
+        0.24413,
+        0.25455,
+        0.26902
+      ],
+      "mean_rgb_b": [
+        0.24413,
+        0.25455,
+        0.26902
+      ],
+      "all_zero_b": false,
+      "mae_0_1": 4e-06,
+      "rmse_0_1": 0.000136,
+      "mae_0_255": 0.001,
+      "rmse_0_255": 0.0347,
+      "max_abs_0_255": 4.0,
+      "psnr_db": 77.326,
+      "frac_pixels_diff_gt_2_255": 4.6e-05,
+      "frac_pixels_diff_gt_8_255": 0.0
+    },
+    "regions": {
+      "emissive": {
+        "has_nonfinite": false,
+        "mean_rgb_a": [
+          0.5364,
+          0.53559,
+          0.546
+        ],
+        "mean_rgb_b": [
+          0.5364,
+          0.53559,
+          0.546
+        ],
+        "all_zero_b": false,
+        "mae_0_1": 0.0,
+        "rmse_0_1": 0.0,
+        "mae_0_255": 0.0,
+        "rmse_0_255": 0.0,
+        "max_abs_0_255": 0.0,
+        "psnr_db": "inf",
+        "frac_pixels_diff_gt_2_255": 0.0,
+        "frac_pixels_diff_gt_8_255": 0.0
+      },
+      "alpha_cutout": {
+        "has_nonfinite": false,
+        "mean_rgb_a": [
+          0.20644,
+          0.37631,
+          0.38376
+        ],
+        "mean_rgb_b": [
+          0.20644,
+          0.37631,
+          0.38376
+        ],
+        "all_zero_b": false,
+        "mae_0_1": 1e-05,
+        "rmse_0_1": 0.000232,
+        "mae_0_255": 0.0025,
+        "rmse_0_255": 0.0592,
+        "max_abs_0_255": 3.0,
+        "psnr_db": 72.69,
+        "frac_pixels_diff_gt_2_255": 0.000339,
+        "frac_pixels_diff_gt_8_255": 0.0
+      },
+      "bump_sphere": {
+        "has_nonfinite": false,
+        "mean_rgb_a": [
+          0.46213,
+          0.45972,
+          0.4619
+        ],
+        "mean_rgb_b": [
+          0.46213,
+          0.45973,
+          0.4619
+        ],
+        "all_zero_b": false,
+        "mae_0_1": 1e-06,
+        "rmse_0_1": 7e-05,
+        "mae_0_255": 0.0003,
+        "rmse_0_255": 0.0177,
+        "max_abs_0_255": 1.0,
+        "psnr_db": 83.157,
+        "frac_pixels_diff_gt_2_255": 0.0,
+        "frac_pixels_diff_gt_8_255": 0.0
+      },
+      "volume_cube": {
+        "has_nonfinite": false,
+        "mean_rgb_a": [
+          0.28075,
+          0.28131,
+          0.29749
+        ],
+        "mean_rgb_b": [
+          0.28074,
+          0.2813,
+          0.29749
+        ],
+        "all_zero_b": false,
+        "mae_0_1": 2.7e-05,
+        "rmse_0_1": 0.00035,
+        "mae_0_255": 0.0068,
+        "rmse_0_255": 0.0893,
+        "max_abs_0_255": 2.0,
+        "psnr_db": 69.113,
+        "frac_pixels_diff_gt_2_255": 0.0,
+        "frac_pixels_diff_gt_8_255": 0.0
+      },
+      "curves_hair": {
+        "has_nonfinite": false,
+        "mean_rgb_a": [
+          0.29203,
+          0.25748,
+          0.24235
+        ],
+        "mean_rgb_b": [
+          0.29203,
+          0.25748,
+          0.24235
+        ],
+        "all_zero_b": false,
+        "mae_0_1": 3.7e-05,
+        "rmse_0_1": 0.000417,
+        "mae_0_255": 0.0093,
+        "rmse_0_255": 0.1064,
+        "max_abs_0_255": 4.0,
+        "psnr_db": 67.592,
+        "frac_pixels_diff_gt_2_255": 0.000565,
+        "frac_pixels_diff_gt_8_255": 0.0
+      },
+      "diffuse_rgb": {
+        "has_nonfinite": false,
+        "mean_rgb_a": [
+          0.32904,
+          0.36106,
+          0.35325
+        ],
+        "mean_rgb_b": [
+          0.32904,
+          0.36106,
+          0.35325
+        ],
+        "all_zero_b": false,
+        "mae_0_1": 0.0,
+        "rmse_0_1": 1.5e-05,
+        "mae_0_255": 0.0,
+        "rmse_0_255": 0.0038,
+        "max_abs_0_255": 1.0,
+        "psnr_db": 96.449,
+        "frac_pixels_diff_gt_2_255": 0.0,
+        "frac_pixels_diff_gt_8_255": 0.0
+      },
+      "glossy_metal": {
+        "has_nonfinite": false,
+        "mean_rgb_a": [
+          0.27818,
+          0.27311,
+          0.28176
+        ],
+        "mean_rgb_b": [
+          0.27818,
+          0.27311,
+          0.28176
+        ],
+        "all_zero_b": false,
+        "mae_0_1": 4e-06,
+        "rmse_0_1": 0.000164,
+        "mae_0_255": 0.0011,
+        "rmse_0_255": 0.0418,
+        "max_abs_0_255": 4.0,
+        "psnr_db": 75.712,
+        "frac_pixels_diff_gt_2_255": 0.000177,
+        "frac_pixels_diff_gt_8_255": 0.0
+      },
+      "glass_sphere": {
+        "has_nonfinite": false,
+        "mean_rgb_a": [
+          0.2451,
+          0.24632,
+          0.26723
+        ],
+        "mean_rgb_b": [
+          0.2451,
+          0.24632,
+          0.26723
+        ],
+        "all_zero_b": false,
+        "mae_0_1": 4e-06,
+        "rmse_0_1": 0.000146,
+        "mae_0_255": 0.0011,
+        "rmse_0_255": 0.0373,
+        "max_abs_0_255": 2.0,
+        "psnr_db": 76.707,
+        "frac_pixels_diff_gt_2_255": 0.0,
+        "frac_pixels_diff_gt_8_255": 0.0
+      }
+    }
+  },
+  "viewport_vulkan_oidn": {
+    "mean": 0.5243076086044312,
+    "nonzero_frac": 1.0,
+    "shape": [
+      787,
+      446
+    ]
+  },
+  "interop_stress": {
+    "cycles": 5,
+    "hip_devices": [
+      "AMD Radeon RX 5700 XT"
+    ],
+    "baseline_fd_count": 58,
+    "iterations": [
+      {
+        "cycle": 1,
+        "fd_count": 58,
+        "window": [
+          1920,
+          1012
+        ],
+        "area": [
+          1920,
+          966
+        ],
+        "region": [
+          1920,
+          966
+        ],
+        "ui_region": false,
+        "toolbar_region": false,
+        "samples": 16
+      },
+      {
+        "cycle": 2,
+        "fd_count": 58,
+        "window": [
+          1920,
+          1012
+        ],
+        "area": [
+          1574,
+          891
+        ],
+        "region": [
+          1574,
+          891
+        ],
+        "ui_region": true,
+        "toolbar_region": true,
+        "samples": 16
+      },
+      {
+        "cycle": 3,
+        "fd_count": 58,
+        "window": [
+          1920,
+          1012
+        ],
+        "area": [
+          1920,
+          966
+        ],
+        "region": [
+          1920,
+          966
+        ],
+        "ui_region": true,
+        "toolbar_region": true,
+        "samples": 16
+      },
+      {
+        "cycle": 4,
+        "fd_count": 58,
+        "window": [
+          1920,
+          1012
+        ],
+        "area": [
+          1574,
+          891
+        ],
+        "region": [
+          1574,
+          891
+        ],
+        "ui_region": false,
+        "toolbar_region": false,
+        "samples": 16
+      },
+      {
+        "cycle": 5,
+        "fd_count": 58,
+        "window": [
+          1920,
+          1012
+        ],
+        "area": [
+          1920,
+          966
+        ],
+        "region": [
+          1920,
+          966
+        ],
+        "ui_region": false,
+        "toolbar_region": false,
+        "samples": 16
+      }
+    ],
+    "final_fd_count": 58,
+    "distinct_area_sizes": [
+      [
+        1920,
+        966
+      ],
+      [
+        1574,
+        891
+      ]
+    ],
+    "maximized": false,
+    "cycle": 4,
+    "fd_delta_after_warmup": 0,
+    "crop": {
+      "mean": 0.4900788962841034,
+      "nonzero_frac": 1.0,
+      "shape": [
+        787,
+        446
+      ]
+    },
+    "interop_log_count": 6
+  },
+  "overall_pass": true
+}

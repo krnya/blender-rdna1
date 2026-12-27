@@ -1,0 +1,1391 @@
+diff --git a/CMakeLists.txt b/CMakeLists.txt
+index 99491051..3974c818 100644
+--- a/CMakeLists.txt
++++ b/CMakeLists.txt
+@@ -1706,8 +1706,20 @@ if(WITH_LIBMV OR WITH_GTESTS)
+     if(NOT GLOG_FOUND)
+       message(FATAL_ERROR "System wide Glog is requested but was not found")
+     endif()
+-    # `FindGlog` does not define this, and we are not even sure what to use here.
+     set(GLOG_DEFINES "")
++    find_package(glog CONFIG QUIET)
++    if(TARGET glog::glog)
++      get_target_property(_glog_definitions glog::glog INTERFACE_COMPILE_DEFINITIONS)
++      if(_glog_definitions AND NOT _glog_definitions STREQUAL "_glog_definitions-NOTFOUND")
++        foreach(_glog_definition IN LISTS _glog_definitions)
++          string(REGEX REPLACE "^\\$<[^>]*>" "" _glog_definition "${_glog_definition}")
++          string(REGEX REPLACE "^-D" "" _glog_definition "${_glog_definition}")
++          if(NOT _glog_definition STREQUAL "")
++            list(APPEND GLOG_DEFINES "-D${_glog_definition}")
++          endif()
++        endforeach()
++      endif()
++    endif()
+   else()
+     set(GLOG_DEFINES
+       -DGOOGLE_GLOG_DLL_DECL=
+diff --git a/intern/cycles/blender/addon/properties.py b/intern/cycles/blender/addon/properties.py
+index 1d140a11..e32282ad 100644
+--- a/intern/cycles/blender/addon/properties.py
++++ b/intern/cycles/blender/addon/properties.py
+@@ -5,6 +5,12 @@
+ from __future__ import annotations
+ 
+ import bpy
++
++try:
++    import _cycles
++    _DEFAULT_USE_HIPRT = bool(getattr(_cycles, "with_hiprt", False))
++except Exception:
++    _DEFAULT_USE_HIPRT = False
+ from bpy.props import (
+     BoolProperty,
+     CollectionProperty,
+@@ -1737,7 +1743,7 @@ class CyclesPreferences(bpy.types.AddonPreferences):
+     use_hiprt: BoolProperty(
+         name="HIP RT",
+         description="HIP RT enables AMD hardware ray tracing on RDNA2 and above",
+-        default=True,
++        default=_DEFAULT_USE_HIPRT,
+     )
+ 
+     use_oneapirt: BoolProperty(
+@@ -2155,9 +2161,13 @@ class CyclesPreferences(bpy.types.AddonPreferences):
+                 row.prop(self, "metalrt")
+ 
+         if compute_device_type == 'HIP':
+-            row = layout.row()
+-            row.active = has_hardware_rt
+-            row.prop(self, "use_hiprt")
++            if _cycles.with_hiprt:
++                row = layout.row()
++                row.active = has_hardware_rt
++                row.prop(self, "use_hiprt")
++            if has_disabled_hardware_rt:
++                layout.label(text="HIP-RT unavailable: build lacks HIP-RT or active GPU requires RDNA2+",
++                             icon='INFO')
+ 
+         elif compute_device_type == 'ONEAPI' and _cycles.with_embree_gpu:
+             row = layout.row()
+diff --git a/intern/cycles/blender/addon/ui.py b/intern/cycles/blender/addon/ui.py
+index fac30423..5fd90a9e 100644
+--- a/intern/cycles/blender/addon/ui.py
++++ b/intern/cycles/blender/addon/ui.py
+@@ -295,9 +295,12 @@ class CYCLES_RENDER_PT_sampling_viewport_denoise(CyclesButtonsPanel, Panel):
+         col.prop(cscene, "preview_denoising_start_sample", text="Start Sample")
+ 
+         if effective_preview_denoiser == 'OPENIMAGEDENOISE':
++            has_oidn_gpu = has_oidn_gpu_devices(context)
+             row = col.row()
+-            row.active = has_oidn_gpu_devices(context)
++            row.active = has_oidn_gpu
+             row.prop(cscene, "preview_denoising_use_gpu", text="Use GPU")
++            if use_gpu(context) and cscene.preview_denoising_use_gpu and not has_oidn_gpu:
++                col.label(text="GPU denoising unsupported on active device; using CPU", icon='INFO')
+ 
+ 
+ class CYCLES_RENDER_PT_sampling_render(CyclesButtonsPanel, Panel):
+@@ -364,9 +367,12 @@ class CYCLES_RENDER_PT_sampling_render_denoise(CyclesButtonsPanel, Panel):
+             col.prop(cscene, "denoising_quality", text="Quality")
+ 
+         if cscene.denoiser == 'OPENIMAGEDENOISE':
++            has_oidn_gpu = has_oidn_gpu_devices(context)
+             row = col.row()
+-            row.active = has_oidn_gpu_devices(context)
++            row.active = has_oidn_gpu
+             row.prop(cscene, "denoising_use_gpu", text="Use GPU")
++            if use_gpu(context) and cscene.denoising_use_gpu and not has_oidn_gpu:
++                col.label(text="GPU denoising unsupported on active device; using CPU", icon='INFO')
+ 
+ 
+ class CYCLES_RENDER_PT_sampling_path_guiding(CyclesButtonsPanel, Panel):
+diff --git a/intern/cycles/blender/display_driver.cpp b/intern/cycles/blender/display_driver.cpp
+index 8d4925f5..c50773c2 100644
+--- a/intern/cycles/blender/display_driver.cpp
++++ b/intern/cycles/blender/display_driver.cpp
+@@ -600,6 +600,8 @@ GraphicsInteropDevice BlenderDisplayDriver::graphics_interop_get_device()
+   blender::Span<uint8_t> uuid = blender::GPU_platform_uuid();
+   interop_device.uuid.resize(uuid.size());
+   std::copy_n(uuid.data(), uuid.size(), interop_device.uuid.data());
++  interop_device.has_pci_bus_info = blender::GPU_platform_pci_bus_info(
++      &interop_device.pci_domain, &interop_device.pci_bus, &interop_device.pci_device, nullptr);
+ 
+   return interop_device;
+ }
+diff --git a/intern/cycles/blender/python.cpp b/intern/cycles/blender/python.cpp
+index 5f9f3a04..0bf9485a 100644
+--- a/intern/cycles/blender/python.cpp
++++ b/intern/cycles/blender/python.cpp
+@@ -1001,6 +1001,12 @@ void *blender::CCL_python_module_init()
+   PyModule_AddObjectRef(mod, "with_embree_gpu", Py_False);
+ #endif /* WITH_EMBREE_GPU */
+ 
++#ifdef WITH_HIPRT
++  PyModule_AddObjectRef(mod, "with_hiprt", Py_True);
++#else
++  PyModule_AddObjectRef(mod, "with_hiprt", Py_False);
++#endif
++
+   if (ccl::openimagedenoise_supported()) {
+     PyModule_AddObjectRef(mod, "with_openimagedenoise", Py_True);
+   }
+diff --git a/intern/cycles/device/hip/device.cpp b/intern/cycles/device/hip/device.cpp
+index febc3648..e89c53f2 100644
+--- a/intern/cycles/device/hip/device.cpp
++++ b/intern/cycles/device/hip/device.cpp
+@@ -172,6 +172,20 @@ void device_hip_info(vector<DeviceInfo> &devices)
+       continue;
+     }
+ 
++    hipDeviceProp_t props = {};
++    result = hipGetDeviceProperties(&props, num);
++    if (result != hipSuccess) {
++      LOG_WARNING << "HIP hipGetDeviceProperties: " << hipewErrorString(result);
++      continue;
++    }
++    const std::string arch = hipParseDeviceArch(props.gcnArchName);
++    int major = 0, minor = 0;
++    if (hipDeviceGetAttribute(&major, hipDeviceAttributeComputeCapabilityMajor, num) != hipSuccess ||
++        hipDeviceGetAttribute(&minor, hipDeviceAttributeComputeCapabilityMinor, num) != hipSuccess) {
++      LOG_WARNING << "Unable to query HIP compute capability for device " << name;
++      continue;
++    }
++
+     DeviceInfo info;
+ 
+     info.type = DEVICE_HIP;
+@@ -195,6 +209,18 @@ void device_hip_info(vector<DeviceInfo> &devices)
+     /* Disable on RDNA1 due to bug rendering curves in HIP-RT 2.5 or HIP SDK 6.3. */
+     info.use_hardware_raytracing = has_hardware_raytracing && hipIsRDNA2OrNewer(num);
+ 
++    LOG_INFO << "HIP device " << name << " architecture " << props.gcnArchName << " (" << arch
++             << "), compute capability " << major << "." << minor << ", VRAM "
++             << props.totalGlobalMem << " bytes.";
++    if (!has_hardware_raytracing) {
++      LOG_INFO << "HIP-RT disabled on " << name
++               << ": Blender was built without HIP-RT or it is unavailable at runtime.";
++    }
++    else if (!hipIsRDNA2OrNewerCapability(major, minor)) {
++      LOG_INFO << "HIP-RT disabled on " << name << ": architecture " << arch
++               << " is RDNA1 and requires RDNA2+ (compute capability 10.3 or newer).";
++    }
++
+     int pci_location[3] = {0, 0, 0};
+     hipDeviceGetAttribute(&pci_location[0], hipDeviceAttributePciDomainID, num);
+     hipDeviceGetAttribute(&pci_location[1], hipDeviceAttributePciBusId, num);
+@@ -215,9 +241,16 @@ void device_hip_info(vector<DeviceInfo> &devices)
+     if (hipSupportsDeviceOIDN(num) && OIDNDenoiserGPU::is_device_supported(info)) {
+ #    endif
+       info.denoisers |= DENOISER_OPENIMAGEDENOISE;
++      LOG_INFO << "GPU OpenImageDenoise enabled on " << name << " (" << arch << ").";
+     }
+ #  endif
+ 
++    if ((info.denoisers & DENOISER_OPENIMAGEDENOISE) == 0) {
++      LOG_INFO << "GPU OpenImageDenoise disabled on " << name << ": architecture " << arch
++               << " is unsupported by HIP OIDN or oidnIsHIPDeviceSupported returned false; "
++                  "CPU OIDN will be used if denoising is enabled.";
++    }
++
+     /* If device has a kernel timeout and no compute preemption, we assume
+      * it is connected to a display and will freeze the display while doing
+      * computations. */
+@@ -268,13 +301,47 @@ string device_hip_capabilities()
+     return string("Error getting devices: ") + hipewErrorString(result);
+   }
+ 
+-  string capabilities;
++  int driver_version = 0;
++  int runtime_version = 0;
++  hipDriverGetVersion(&driver_version);
++  hipRuntimeGetVersion(&runtime_version);
++  string capabilities = string_printf("HIP driver version: %d\nHIP runtime version: %d\n",
++                                      driver_version,
++                                      runtime_version);
+   for (int num = 0; num < count; num++) {
+     char name[256];
+     if (hipDeviceGetName(name, 256, num) != hipSuccess) {
+       continue;
+     }
+-    capabilities += string("\t") + name + "\n";
++    hipDeviceProp_t props = {};
++    if (hipGetDeviceProperties(&props, num) != hipSuccess) {
++      continue;
++    }
++    const std::string arch = hipParseDeviceArch(props.gcnArchName);
++    int major = 0, minor = 0;
++    const bool capability_ok =
++        hipDeviceGetAttribute(&major, hipDeviceAttributeComputeCapabilityMajor, num) == hipSuccess &&
++        hipDeviceGetAttribute(&minor, hipDeviceAttributeComputeCapabilityMinor, num) == hipSuccess;
++    int domain = 0, bus = 0, device = 0;
++    const bool pci_ok = hipDeviceGetAttribute(&domain, hipDeviceAttributePciDomainID, num) == hipSuccess &&
++                        hipDeviceGetAttribute(&bus, hipDeviceAttributePciBusId, num) == hipSuccess &&
++                        hipDeviceGetAttribute(&device, hipDeviceAttributePciDeviceId, num) == hipSuccess;
++    capabilities += string_printf("\t%s\n\t\tgcnArchName: %s\n\t\tparsedArch: %s\n"
++                                  "\t\tcomputeCapability: %s\n"
++                                  "\t\ttotalGlobalMem: %zu\n\t\tPCI: %04x:%02x:%02x\n"
++                                  "\t\thipSupportsDevice: %s\n\t\thipIsRDNA2OrNewer: %s\n"
++                                  "\t\thipSupportsDeviceOIDN: %s\n",
++                                  name,
++                                  props.gcnArchName,
++                                  arch.c_str(),
++                                  capability_ok ? string_printf("%d.%d", major, minor).c_str() : "unavailable",
++                                  props.totalGlobalMem,
++                                  (unsigned int)(pci_ok ? domain : 0),
++                                  (unsigned int)(pci_ok ? bus : 0),
++                                  (unsigned int)(pci_ok ? device : 0),
++                                  hipSupportsDevice(num) ? "true" : "false",
++                                  hipIsRDNA2OrNewer(num) ? "true" : "false",
++                                  hipSupportsDeviceOIDN(num) ? "true" : "false");
+     int value;
+ #  define GET_ATTR(attr) \
+     { \
+diff --git a/intern/cycles/device/hip/device_impl.cpp b/intern/cycles/device/hip/device_impl.cpp
+index a7e96e69..336ada43 100644
+--- a/intern/cycles/device/hip/device_impl.cpp
++++ b/intern/cycles/device/hip/device_impl.cpp
+@@ -91,12 +91,35 @@ HIPDevice::HIPDevice(const DeviceInfo &info, Stats &stats, Profiler &profiler, b
+   /* hipDeviceMapHost for mapping host memory when out of device memory.
+    * hipDeviceLmemResizeToMax for reserving local memory ahead of render,
+    * so we can predict which memory to map to host. */
+-  int value;
+-  hip_assert(hipDeviceGetAttribute(&value, hipDeviceAttributeCanMapHostMemory, hipDevice));
++  int value = 0;
++  result = hipDeviceGetAttribute(&value, hipDeviceAttributeCanMapHostMemory, hipDevice);
++  if (result != hipSuccess) {
++    set_error(string_printf("Failed to query HIP device mapping support (%s)",
++                            hipewErrorString(result)));
++    return;
++  }
+   can_map_host = value != 0;
+ 
+-  hip_assert(
+-      hipDeviceGetAttribute(&pitch_alignment, hipDeviceAttributeTexturePitchAlignment, hipDevice));
++  result = hipDeviceGetAttribute(&pitch_alignment, hipDeviceAttributeTexturePitchAlignment, hipDevice);
++  if (result != hipSuccess) {
++    set_error(string_printf("Failed to query HIP texture pitch alignment (%s)",
++                            hipewErrorString(result)));
++    return;
++  }
++
++  int major = 0, minor = 0;
++  result = hipDeviceGetAttribute(&major, hipDeviceAttributeComputeCapabilityMajor, hipDevId);
++  if (result != hipSuccess) {
++    set_error(string_printf("Failed to query HIP compute capability major (%s)",
++                            hipewErrorString(result)));
++    return;
++  }
++  result = hipDeviceGetAttribute(&minor, hipDeviceAttributeComputeCapabilityMinor, hipDevId);
++  if (result != hipSuccess) {
++    set_error(string_printf("Failed to query HIP compute capability minor (%s)",
++                            hipewErrorString(result)));
++    return;
++  }
+ 
+   unsigned int ctx_flags = hipDeviceLmemResizeToMax;
+   if (can_map_host) {
+@@ -112,9 +135,6 @@ HIPDevice::HIPDevice(const DeviceInfo &info, Stats &stats, Profiler &profiler, b
+     return;
+   }
+ 
+-  int major, minor;
+-  hipDeviceGetAttribute(&major, hipDeviceAttributeComputeCapabilityMajor, hipDevId);
+-  hipDeviceGetAttribute(&minor, hipDeviceAttributeComputeCapabilityMinor, hipDevId);
+   hipDevArchitecture = major * 100 + minor * 10;
+ 
+   /* Get hip runtime Version needed for memory types. */
+@@ -239,10 +259,24 @@ string HIPDevice::compile_kernel(const uint64_t kernel_features,
+                                  const char *base)
+ {
+   /* Compute kernel name. */
+-  int major, minor;
+-  hipDeviceGetAttribute(&major, hipDeviceAttributeComputeCapabilityMajor, hipDevId);
+-  hipDeviceGetAttribute(&minor, hipDeviceAttributeComputeCapabilityMinor, hipDevId);
++  int major = 0, minor = 0;
++  hipError_t result = hipDeviceGetAttribute(&major, hipDeviceAttributeComputeCapabilityMajor, hipDevId);
++  if (result != hipSuccess) {
++    set_error(string_printf("Failed to query HIP compute capability major (%s)",
++                            hipewErrorString(result)));
++    return string();
++  }
++  result = hipDeviceGetAttribute(&minor, hipDeviceAttributeComputeCapabilityMinor, hipDevId);
++  if (result != hipSuccess) {
++    set_error(string_printf("Failed to query HIP compute capability minor (%s)",
++                            hipewErrorString(result)));
++    return string();
++  }
+   const std::string arch = hipDeviceArch(hipDevId);
++  if (arch.empty()) {
++    set_error("Unable to determine HIP device architecture.");
++    return string();
++  }
+ 
+   /* Attempt to use kernel provided with Blender. */
+   if (!use_adaptive_compilation()) {
+@@ -286,25 +320,25 @@ string HIPDevice::compile_kernel(const uint64_t kernel_features,
+     return fatbin;
+   }
+ 
+-#  ifdef _WIN32
+   if (!use_adaptive_compilation() && have_precompiled_kernels()) {
+     if (!hipSupportsDevice(hipDevId)) {
+-      set_error(
+-          string_printf("HIP backend requires compute capability 10.1 or up, but found %d.%d. "
+-                        "Your GPU is not supported.",
+-                        major,
+-                        minor));
++      set_error(string_printf("HIP backend requires compute capability 10.1 or up, but found "
++                              "%d.%d (%s). Your GPU is not supported.",
++                              major,
++                              minor,
++                              arch.c_str()));
++      return string();
+     }
++#  ifdef _WIN32
+     else {
+-      set_error(
+-          string_printf("HIP binary kernel for this graphics card compute "
+-                        "capability (%d.%d) not found.",
+-                        major,
+-                        minor));
++      set_error(string_printf("HIP binary kernel for this graphics card compute "
++                              "capability (%d.%d) not found.",
++                              major,
++                              minor));
++      return string();
+     }
+-    return string();
+-  }
+ #  endif
++  }
+ 
+   /* Compile. */
+   const char *const hipcc = hipewCompilerPath();
+@@ -472,9 +506,16 @@ void HIPDevice::reserve_local_memory(const uint64_t kernel_features)
+ 
+ void HIPDevice::get_device_memory_info(size_t &total, size_t &free)
+ {
++  total = 0;
++  free = 0;
+   HIPContextScope scope(this);
+ 
+-  hipMemGetInfo(&free, &total);
++  const hipError_t result = hipMemGetInfo(&free, &total);
++  if (result != hipSuccess) {
++    LOG_WARNING << "Error querying HIP device memory: " << hipewErrorString(result);
++    total = 0;
++    free = 0;
++  }
+ }
+ 
+ bool HIPDevice::alloc_device(void *&device_pointer, const size_t size)
+@@ -977,10 +1018,58 @@ bool HIPDevice::should_use_graphics_interop(const GraphicsInteropDevice &interop
+ 
+       return found;
+     }
+-    case GraphicsInteropDevice::VULKAN:
++    case GraphicsInteropDevice::VULKAN: {
++#  ifdef WITH_HIP_DYNLOAD
++      if (hipImportExternalMemory == nullptr || hipExternalMemoryGetMappedBuffer == nullptr ||
++          hipDestroyExternalMemory == nullptr) {
++        LOG_INFO << "Graphics interop: HIP external memory entry points unavailable";
++        return false;
++      }
++#  endif
++      int hip_domain = -1, hip_bus = -1, hip_device_id = -1;
++      const bool hip_has_pci = hipDeviceGetAttribute(
++                                  &hip_domain, hipDeviceAttributePciDomainID, hipDevice) == hipSuccess &&
++                              hipDeviceGetAttribute(
++                                  &hip_bus, hipDeviceAttributePciBusId, hipDevice) == hipSuccess &&
++                              hipDeviceGetAttribute(
++                                  &hip_device_id, hipDeviceAttributePciDeviceId, hipDevice) == hipSuccess;
++      hipDeviceProp_t props = {};
++      const bool props_ok = hipGetDeviceProperties(&props, hipDevice) == hipSuccess;
++      const uint8_t *hip_uuid = props_ok ? reinterpret_cast<const uint8_t *>(props.uuid.bytes) : nullptr;
++      const bool found = (hip_has_pci || props_ok) && hipMatchesVulkanInteropDevice(
++          hip_has_pci,
++          hip_domain,
++          hip_bus,
++          hip_device_id,
++          hip_uuid,
++          props_ok ? sizeof(props.uuid) : 0,
++          interop_device.has_pci_bus_info,
++          interop_device.pci_domain,
++          interop_device.pci_bus,
++          interop_device.pci_device,
++          interop_device.uuid.data(),
++          interop_device.uuid.size());
++      if (log) {
++        auto uuid_hex = [](const uint8_t *data, const size_t size) {
++          string result;
++          for (size_t i = 0; i < size; i++) result += string_printf("%02x", data[i]);
++          return result;
++        };
++        LOG_INFO << "Graphics interop: " << (found ? "found matching Vulkan device for HIP" :
++                                               "no matching Vulkan device for HIP")
++                 << " HIP PCI=" << (hip_has_pci ? string_printf("%04x:%02x:%02x",
++                                                                  static_cast<unsigned int>(hip_domain),
++                                                                  static_cast<unsigned int>(hip_bus),
++                                                                  static_cast<unsigned int>(hip_device_id)) : "unavailable")
++                 << " Vulkan PCI=" << (interop_device.has_pci_bus_info ? string_printf("%04x:%02x:%02x", interop_device.pci_domain, interop_device.pci_bus, interop_device.pci_device) : "unavailable")
++                 << " HIP UUID=" << (hip_uuid ? uuid_hex(hip_uuid, sizeof(props.uuid)) : "unavailable")
++                 << " Vulkan UUID=" << uuid_hex(interop_device.uuid.data(), interop_device.uuid.size());
++      }
++      return found;
++    }
++
+     case GraphicsInteropDevice::METAL:
+     case GraphicsInteropDevice::NONE:
+-      /* TODO: Implement Vulkan support. */
+       return false;
+   }
+ 
+diff --git a/intern/cycles/device/hip/graphics_interop.cpp b/intern/cycles/device/hip/graphics_interop.cpp
+index 0aefdf12..473a2c88 100644
+--- a/intern/cycles/device/hip/graphics_interop.cpp
++++ b/intern/cycles/device/hip/graphics_interop.cpp
+@@ -9,6 +9,12 @@
+ #  include "device/hip/device_impl.h"
+ #  include "device/hip/util.h"
+ 
++#  ifdef _WIN32
++#    include "util/windows.h"
++#  else
++#    include <unistd.h>
++#  endif
++
+ CCL_NAMESPACE_BEGIN
+ 
+ HIPDeviceGraphicsInterop::HIPDeviceGraphicsInterop(HIPDeviceQueue *queue)
+@@ -53,10 +59,56 @@ void HIPDeviceGraphicsInterop::set_buffer(GraphicsInteropBuffer &interop_buffer)
+ 
+       break;
+     }
+-    case GraphicsInteropDevice::VULKAN:
++    case GraphicsInteropDevice::VULKAN: {
++      hipExternalMemoryHandleDesc desc = {};
++#  ifdef _WIN32
++      vulkan_windows_handle_ = interop_buffer.take_handle();
++      desc.type = hipExternalMemoryHandleTypeOpaqueWin32;
++      desc.handle.win32.handle = reinterpret_cast<void *>(vulkan_windows_handle_);
++#  else
++      const int fd = int(interop_buffer.take_handle());
++      desc.type = hipExternalMemoryHandleTypeOpaqueFd;
++      desc.handle.fd = fd;
++#  endif
++      desc.size = interop_buffer.get_size();
++      hipError_t result = hipImportExternalMemory(&hip_external_memory_, &desc);
++#  ifndef _WIN32
++      /* Unlike CUDA's cuImportExternalMemory, ROCm HIP's hipImportExternalMemory
++       * imports the DMA-BUF handle without closing the Linux OPAQUE_FD. Close the
++       * descriptor here so repeated viewport buffer allocations do not leak FDs. */
++      if (fd >= 0) {
++        close(fd);
++      }
++#  endif
++      if (result != hipSuccess) {
++#  ifdef _WIN32
++        if (vulkan_windows_handle_) CloseHandle(reinterpret_cast<HANDLE>(vulkan_windows_handle_));
++        vulkan_windows_handle_ = 0;
++#  endif
++        LOG_ERROR << "Error importing Vulkan memory: " << hipewErrorString(result);
++        break;
++      }
++      hipExternalMemoryBufferDesc buffer_desc = {};
++      buffer_desc.size = desc.size;
++      void *mapped_ptr = nullptr;
++      result = hipExternalMemoryGetMappedBuffer(&mapped_ptr, hip_external_memory_, &buffer_desc);
++      if (result != hipSuccess) {
++        if (mapped_ptr) hipFree(reinterpret_cast<hipDeviceptr_t>(mapped_ptr));
++        hipDestroyExternalMemory(hip_external_memory_);
++        hip_external_memory_ = nullptr;
++#  ifdef _WIN32
++        if (vulkan_windows_handle_) CloseHandle(reinterpret_cast<HANDLE>(vulkan_windows_handle_));
++        vulkan_windows_handle_ = 0;
++#  endif
++        LOG_ERROR << "Error mapping Vulkan memory: " << hipewErrorString(result);
++        break;
++      }
++      buffer_size_ = interop_buffer.get_size();
++      hip_external_memory_ptr_ = reinterpret_cast<hipDeviceptr_t>(mapped_ptr);
++      break;
++    }
+     case GraphicsInteropDevice::METAL:
+     case GraphicsInteropDevice::NONE:
+-      /* TODO: implement vulkan support. */
+       break;
+   }
+ }
+@@ -110,6 +162,16 @@ void HIPDeviceGraphicsInterop::free()
+     hip_external_memory_ptr_ = 0;
+   }
+ 
++  if (hip_external_memory_) {
++    hip_device_assert(device_, hipDestroyExternalMemory(hip_external_memory_));
++    hip_external_memory_ = nullptr;
++  }
++#  ifdef _WIN32
++  if (vulkan_windows_handle_) {
++    CloseHandle(reinterpret_cast<HANDLE>(vulkan_windows_handle_));
++    vulkan_windows_handle_ = 0;
++  }
++#  endif
+   buffer_size_ = 0;
+ 
+   need_zero_ = false;
+diff --git a/intern/cycles/device/hip/graphics_interop.h b/intern/cycles/device/hip/graphics_interop.h
+index a6217937..d0cde38b 100644
+--- a/intern/cycles/device/hip/graphics_interop.h
++++ b/intern/cycles/device/hip/graphics_interop.h
+@@ -45,6 +45,10 @@ class HIPDeviceGraphicsInterop : public DeviceGraphicsInterop {
+ 
+   hipGraphicsResource hip_graphics_resource_ = nullptr;
+   hipDeviceptr_t hip_external_memory_ptr_ = 0;
++  hipExternalMemory_t hip_external_memory_ = nullptr;
++#  ifdef _WIN32
++  int64_t vulkan_windows_handle_ = 0;
++#  endif
+ 
+   void free();
+ };
+diff --git a/intern/cycles/device/hip/util.cpp b/intern/cycles/device/hip/util.cpp
+index a48f8dfd..65974ea2 100644
+--- a/intern/cycles/device/hip/util.cpp
++++ b/intern/cycles/device/hip/util.cpp
+@@ -7,8 +7,123 @@
+ #  include "device/hip/util.h"
+ #  include "device/hip/device_impl.h"
+ 
++#  include <algorithm>
++
++#  ifdef WITH_OPENIMAGEDENOISE
++#    include <OpenImageDenoise/oidn.h>
++#  endif
++
+ CCL_NAMESPACE_BEGIN
+ 
++std::string hipParseDeviceArch(const char *gcn_arch_name)
++{
++  if (gcn_arch_name == nullptr || gcn_arch_name[0] == '\0') {
++    return std::string();
++  }
++  const char *separator = strchr(gcn_arch_name, ':');
++  return std::string(gcn_arch_name, separator ? size_t(separator - gcn_arch_name) : strlen(gcn_arch_name));
++}
++
++bool hipSupportsComputeCapability(const int major, const int /*minor*/)
++{
++  return major >= 10;
++}
++
++bool hipIsRDNA2OrNewerCapability(const int major, const int minor)
++{
++  return major > 10 || (major == 10 && minor >= 3);
++}
++
++bool hipSupportsArchOIDN(const std::string &arch)
++{
++  return arch == "gfx1010" || arch == "gfx1011" || arch == "gfx1012" ||
++         arch == "gfx1030" || arch == "gfx1031" || arch == "gfx1032" || arch == "gfx1034" ||
++         arch == "gfx1035" || arch == "gfx1036" || arch == "gfx1100" || arch == "gfx1101" ||
++         arch == "gfx1102" || arch == "gfx1103" || arch == "gfx1150" || arch == "gfx1151" ||
++         arch == "gfx1152" || arch == "gfx1200" || arch == "gfx1201";
++}
++
++bool hipSupportsDriverVersion(const int hip_driver_version)
++{
++#  ifdef _WIN32
++  return hip_driver_version >= 60241512;
++#  else
++  return hip_driver_version >= 60342131;
++#  endif
++}
++
++std::string hipDeviceArch(const int hipDevId)
++{
++  hipDeviceProp_t props = {};
++  const hipError_t result = hipGetDeviceProperties(&props, hipDevId);
++  if (result != hipSuccess) {
++    LOG_WARNING << "Error getting HIP device properties: " << hipewErrorString(result);
++    return std::string();
++  }
++  return hipParseDeviceArch(props.gcnArchName);
++}
++
++bool hipSupportsDevice(const int hipDevId)
++{
++  int major = 0, minor = 0;
++  if (hipDeviceGetAttribute(&major, hipDeviceAttributeComputeCapabilityMajor, hipDevId) != hipSuccess ||
++      hipDeviceGetAttribute(&minor, hipDeviceAttributeComputeCapabilityMinor, hipDevId) != hipSuccess) {
++    LOG_WARNING << "Error getting HIP compute capability for device " << hipDevId;
++    return false;
++  }
++  return hipSupportsComputeCapability(major, minor);
++}
++
++bool hipIsRDNA2OrNewer(const int hipDevId)
++{
++  int major = 0, minor = 0;
++  if (hipDeviceGetAttribute(&major, hipDeviceAttributeComputeCapabilityMajor, hipDevId) != hipSuccess ||
++      hipDeviceGetAttribute(&minor, hipDeviceAttributeComputeCapabilityMinor, hipDevId) != hipSuccess) {
++    LOG_WARNING << "Error getting HIP compute capability for device " << hipDevId;
++    return false;
++  }
++  return hipIsRDNA2OrNewerCapability(major, minor);
++}
++
++bool hipMatchesVulkanInteropDevice(const bool hip_has_pci,
++                                   const int hip_domain,
++                                   const int hip_bus,
++                                   const int hip_device,
++                                   const uint8_t *hip_uuid,
++                                   const size_t hip_uuid_size,
++                                   const bool vk_has_pci,
++                                   const uint32_t vk_domain,
++                                   const uint32_t vk_bus,
++                                   const uint32_t vk_device,
++                                   const uint8_t *vk_uuid,
++                                   const size_t vk_uuid_size)
++{
++  if (hip_has_pci && vk_has_pci) {
++    return hip_domain >= 0 && hip_bus >= 0 && hip_device >= 0 &&
++           uint32_t(hip_domain) == vk_domain && uint32_t(hip_bus) == vk_bus &&
++           uint32_t(hip_device) == vk_device;
++  }
++  if (hip_uuid == nullptr || vk_uuid == nullptr || hip_uuid_size != 16 || vk_uuid_size != 16) {
++    return false;
++  }
++  bool nonzero = false;
++  for (size_t i = 0; i < 16; i++) nonzero |= hip_uuid[i] != 0 || vk_uuid[i] != 0;
++  return nonzero && memcmp(hip_uuid, vk_uuid, 16) == 0;
++}
++
++bool hipSupportsDeviceOIDN(const int hipDevId)
++{
++  const std::string arch = hipDeviceArch(hipDevId);
++  if (arch.empty() || !hipSupportsArchOIDN(arch)) {
++    return false;
++  }
++#  if defined(WITH_OPENIMAGEDENOISE) && OIDN_VERSION >= 20300
++  return oidnIsHIPDeviceSupported(hipDevId);
++#  else
++  return true;
++#  endif
++}
++
+ HIPContextScope::HIPContextScope(HIPDevice *device) : device(device)
+ {
+   hip_device_assert(device, hipCtxPushCurrent(device->hipContext));
+@@ -55,21 +170,7 @@ bool hipSupportsDriver()
+ 
+   LOG_TRACE << "Detected HIP driver version: " << hip_driver_version;
+ 
+-#  ifdef _WIN32
+-  if (hip_driver_version < 60241512) {
+-    /* Users get error messages about being unable to find GPU binaries on older GPU drivers.
+-     * 60241512 corresponds to Adrenalin 24.9.1. */
+-    return false;
+-  }
+-#  else /* Linux */
+-  if (hip_driver_version < 60342131) {
+-    /* Users get error messages about being unable to load GPU kernels on older ROCm versions.
+-     * 60342131 corresponds to ROCm 6.3.0 */
+-    return false;
+-  }
+-#  endif
+-
+-  return true;
++  return hipSupportsDriverVersion(hip_driver_version);
+ }
+ 
+ CCL_NAMESPACE_END
+diff --git a/intern/cycles/device/hip/util.h b/intern/cycles/device/hip/util.h
+index 71ce09ac..8b824697 100644
+--- a/intern/cycles/device/hip/util.h
++++ b/intern/cycles/device/hip/util.h
+@@ -51,41 +51,30 @@ int hipewCompilerVersion();
+ 
+ bool hipSupportsDriver();
+ 
+-static std::string hipDeviceArch(const int hipDevId)
+-{
+-  hipDeviceProp_t props;
+-  hipGetDeviceProperties(&props, hipDevId);
+-  const char *arch = strtok(props.gcnArchName, ":");
+-  return (arch == nullptr) ? props.gcnArchName : arch;
+-}
+-
+-static inline bool hipSupportsDevice(const int hipDevId)
+-{
+-  int major, minor;
+-  hipDeviceGetAttribute(&major, hipDeviceAttributeComputeCapabilityMajor, hipDevId);
+-  hipDeviceGetAttribute(&minor, hipDeviceAttributeComputeCapabilityMinor, hipDevId);
+-
+-  return (major >= 10);
+-}
+-
+-static inline bool hipIsRDNA2OrNewer(const int hipDevId)
+-{
+-  int major, minor;
+-  hipDeviceGetAttribute(&major, hipDeviceAttributeComputeCapabilityMajor, hipDevId);
+-  hipDeviceGetAttribute(&minor, hipDeviceAttributeComputeCapabilityMinor, hipDevId);
+-
+-  return (major > 10 || (major == 10 && minor >= 3));
+-}
+-
+-static inline bool hipSupportsDeviceOIDN(const int hipDevId)
+-{
+-  /* Matches HIPDevice::getArch in HIP. */
+-  const std::string arch = hipDeviceArch(hipDevId);
+-  return (arch == "gfx1030" || arch == "gfx1031" || arch == "gfx1032" || arch == "gfx1034" ||
+-          arch == "gfx1035" || arch == "gfx1036" || arch == "gfx1100" || arch == "gfx1101" ||
+-          arch == "gfx1102" || arch == "gfx1103" || arch == "gfx1150" || arch == "gfx1151" ||
+-          arch == "gfx1152" || arch == "gfx1200" || arch == "gfx1201");
+-}
++std::string hipParseDeviceArch(const char *gcn_arch_name);
++bool hipSupportsComputeCapability(int major, int minor);
++bool hipIsRDNA2OrNewerCapability(int major, int minor);
++bool hipSupportsArchOIDN(const std::string &arch);
++bool hipSupportsDriverVersion(int hip_driver_version);
++
++std::string hipDeviceArch(int hipDevId);
++
++bool hipSupportsDevice(int hipDevId);
++bool hipIsRDNA2OrNewer(int hipDevId);
++bool hipSupportsDeviceOIDN(int hipDevId);
++
++bool hipMatchesVulkanInteropDevice(bool hip_has_pci,
++                                    int hip_domain,
++                                    int hip_bus,
++                                    int hip_device,
++                                    const uint8_t *hip_uuid,
++                                    size_t hip_uuid_size,
++                                    bool vk_has_pci,
++                                    uint32_t vk_domain,
++                                    uint32_t vk_bus,
++                                    uint32_t vk_device,
++                                    const uint8_t *vk_uuid,
++                                    size_t vk_uuid_size);
+ 
+ CCL_NAMESPACE_END
+ 
+diff --git a/intern/cycles/integrator/denoiser.cpp b/intern/cycles/integrator/denoiser.cpp
+index 7e997daa..43ba101d 100644
+--- a/intern/cycles/integrator/denoiser.cpp
++++ b/intern/cycles/integrator/denoiser.cpp
+@@ -197,6 +197,12 @@ unique_ptr<Denoiser> Denoiser::create(Device *denoiser_device,
+   }
+ 
+   /* Used preference CPU when possible, and fallback on CPU fallback device otherwise. */
++  if (!is_cpu_denoiser_device && params.type == DENOISER_OPENIMAGEDENOISE && params.use_gpu &&
++      openimagedenoise_supported()) {
++    LOG_WARNING << "GPU OpenImageDenoise is unsupported on device \""
++                << single_denoiser_device->info.description
++                << "\". Falling back to CPU OpenImageDenoise while keeping path tracing on the GPU.";
++  }
+   return make_unique<OIDNDenoiser>(is_cpu_denoiser_device ? single_denoiser_device :
+                                                             cpu_fallback_device,
+                                    effective_denoiser_params);
+diff --git a/intern/cycles/integrator/path_trace.cpp b/intern/cycles/integrator/path_trace.cpp
+index 782e9e78..51e8df31 100644
+--- a/intern/cycles/integrator/path_trace.cpp
++++ b/intern/cycles/integrator/path_trace.cpp
+@@ -622,6 +622,15 @@ void PathTrace::set_denoiser_params(const DenoiseParams &params)
+         effective_denoise_device, cpu_fallback_device, effective_denoise_params, interop_device);
+ 
+     if (denoiser_) {
++      if (effective_denoise_device != nullptr &&
++          effective_denoise_device->info.type != DEVICE_CPU &&
++          params.type == DENOISER_OPENIMAGEDENOISE && params.use_gpu &&
++          !effective_denoise_params.use_gpu)
++      {
++        LOG_WARNING << "GPU OpenImageDenoise is unsupported on device \""
++                    << effective_denoise_device->info.description
++                    << "\". Falling back to CPU OpenImageDenoise while keeping path tracing on the GPU.";
++      }
+       /* Only take into account the "immediate" cancel to have interactive rendering responding to
+        * navigation as quickly as possible, but allow to run denoiser after user hit Escape key
+        * while doing offline rendering. */
+diff --git a/intern/cycles/session/display_driver.h b/intern/cycles/session/display_driver.h
+index ebef400c..274a2d3b 100644
+--- a/intern/cycles/session/display_driver.h
++++ b/intern/cycles/session/display_driver.h
+@@ -24,6 +24,10 @@ class GraphicsInteropDevice {
+ 
+   Type type = NONE;
+   vector<uint8_t> uuid;
++  bool has_pci_bus_info = false;
++  uint32_t pci_domain = 0;
++  uint32_t pci_bus = 0;
++  uint32_t pci_device = 0;
+ };
+ 
+ /* Handle to a native graphics API pixel buffer. If supported, the rendering device
+diff --git a/intern/cycles/test/CMakeLists.txt b/intern/cycles/test/CMakeLists.txt
+index 5f33f96c..90d3b8a5 100644
+--- a/intern/cycles/test/CMakeLists.txt
++++ b/intern/cycles/test/CMakeLists.txt
+@@ -57,6 +57,10 @@ set(SRC
+   util_types_spherical_harmonics_test.cpp
+ )
+ 
++if(WITH_CYCLES_DEVICE_HIP)
++  list(APPEND SRC device_hip_test.cpp)
++endif()
++
+ # Disable AVX tests on macOS. Rosetta has problems running them, and other
+ # platforms should be enough to verify AVX operations are implemented correctly.
+ if(NOT APPLE)
+@@ -73,4 +77,10 @@ endif()
+ if(WITH_GTESTS)
+   set(INC_SYS "")
+   blender_add_test_suite_executable(cycles "${SRC}" "${INC}" "${INC_SYS}" "${LIB}")
++  if(UNIX AND NOT APPLE AND WITH_CYCLES_DEVICE_HIP)
++    # Prevent HIPEW function pointer symbols in static libextern_hipew.a from
++    # interposing on libamdhip64.so symbols in dynamically loaded modules such as
++    # libOpenImageDenoise_device_hip.so.
++    target_link_options(cycles_test PRIVATE "LINKER:--exclude-libs,libextern_hipew.a")
++  endif()
+ endif()
+diff --git a/source/blender/compositor/utilities/intern/oidn.cc b/source/blender/compositor/utilities/intern/oidn.cc
+index 969ec107..4a561142 100644
+--- a/source/blender/compositor/utilities/intern/oidn.cc
++++ b/source/blender/compositor/utilities/intern/oidn.cc
+@@ -10,6 +10,8 @@
+ #  include "BLI_assert.hh"
+ #  include "BLI_span.hh"
+ 
++#  include "CLG_log.h"
++
+ #  include "GPU_platform.hh"
+ 
+ #  include "COM_context.hh"
+@@ -20,6 +22,8 @@
+ 
+ namespace blender::compositor {
+ 
++static CLG_LogRef LOG = {"compositor.oidn"};
++
+ static oidn::DeviceRef create_oidn_gpu_device(const Context &context)
+ {
+ 
+@@ -45,6 +49,7 @@ static oidn::DeviceRef create_oidn_gpu_device(const Context &context)
+     if (platform_luid == Span<uint8_t>(luid.bytes, sizeof(luid.bytes)) &&
+         platform_luid_node_mask == luid_node_mask)
+     {
++      CLOG_INFO(&LOG, "Selected OIDN GPU device \"%s\" by LUID.", physical_device.get<const char *>("name"));
+       return physical_device.newDevice();
+     }
+   }
+@@ -63,10 +68,34 @@ static oidn::DeviceRef create_oidn_gpu_device(const Context &context)
+ 
+     oidn::UUID uuid = physical_device.get<oidn::UUID>("uuid");
+     if (platform_uuid == Span<uint8_t>(uuid.bytes, sizeof(uuid.bytes))) {
++      CLOG_INFO(&LOG, "Selected OIDN GPU device \"%s\" by UUID.", physical_device.get<const char *>("name"));
+       return physical_device.newDevice();
+     }
+   }
+ 
++  uint32_t pci_domain = 0, pci_bus = 0, pci_device = 0;
++  if (GPU_platform_pci_bus_info(&pci_domain, &pci_bus, &pci_device, nullptr)) {
++    for (int i = 0; i < devices_count; i++) {
++      oidn::PhysicalDeviceRef physical_device(i);
++      if (!physical_device.get<bool>("pciAddressSupported")) {
++        continue;
++      }
++      if (uint32_t(physical_device.get<int>("pciDomain")) == pci_domain &&
++          uint32_t(physical_device.get<int>("pciBus")) == pci_bus &&
++          uint32_t(physical_device.get<int>("pciDevice")) == pci_device)
++      {
++        CLOG_INFO(&LOG,
++                  "Selected OIDN GPU device \"%s\" by PCI %04x:%02x:%02x.",
++                  physical_device.get<const char *>("name"),
++                  pci_domain,
++                  pci_bus,
++                  pci_device);
++        return physical_device.newDevice();
++      }
++    }
++  }
++
++  CLOG_INFO(&LOG, "No OIDN physical device matched active GPU context; using OIDN default device.");
+   return oidn::newDevice(oidn::DeviceType::Default);
+ }
+ 
+@@ -75,22 +104,36 @@ oidn::DeviceRef create_oidn_device(const Context &context)
+   const eCompositorDenoiseDevice preferred_denoise_device = static_cast<eCompositorDenoiseDevice>(
+       context.get_render_data().compositor_denoise_device);
+ 
++  oidn::DeviceRef device;
+   switch (preferred_denoise_device) {
+     case SCE_COMPOSITOR_DENOISE_DEVICE_CPU:
+-      return oidn::newDevice(oidn::DeviceType::CPU);
++      device = oidn::newDevice(oidn::DeviceType::CPU);
++      break;
+     case SCE_COMPOSITOR_DENOISE_DEVICE_GPU:
+-      return create_oidn_gpu_device(context);
++      device = create_oidn_gpu_device(context);
++      break;
+     case SCE_COMPOSITOR_DENOISE_DEVICE_AUTO:
+       if (!context.use_gpu()) {
+-        return oidn::newDevice(oidn::DeviceType::CPU);
++        device = oidn::newDevice(oidn::DeviceType::CPU);
+       }
+       else {
+-        return create_oidn_gpu_device(context);
++        device = create_oidn_gpu_device(context);
+       }
++      break;
++    default:
++      BLI_assert_unreachable();
++      device = oidn::newDevice(oidn::DeviceType::Default);
++      break;
+   }
+ 
+-  BLI_assert_unreachable();
+-  return oidn::newDevice(oidn::DeviceType::Default);
++  if (!device) {
++    device = oidn::newDevice(oidn::DeviceType::Default);
++  }
++  if (device.get<oidn::DeviceType>("type") == oidn::DeviceType::CPU) {
++    device.set("setAffinity", false);
++    CLOG_INFO(&LOG, "Selected OIDN CPU device.");
++  }
++  return device;
+ }
+ 
+ oidn::BufferRef create_oidn_buffer(const oidn::DeviceRef &device, Result &image)
+diff --git a/source/blender/gpu/CMakeLists.txt b/source/blender/gpu/CMakeLists.txt
+index e66e5c44..12fbeaa1 100644
+--- a/source/blender/gpu/CMakeLists.txt
++++ b/source/blender/gpu/CMakeLists.txt
+@@ -946,6 +946,8 @@ if(WITH_GTESTS)
+     bf_windowmanager
+   )
+ 
++  list(APPEND TEST_SRC tests/gpu_platform_test.cc)
++
+   if(WITH_GPU_BACKEND_TESTS)
+     list(APPEND TEST_SRC
+       tests/buffer_texture_test.cc
+diff --git a/source/blender/gpu/GPU_platform.hh b/source/blender/gpu/GPU_platform.hh
+index ea7a2cc2..2945ef72 100644
+--- a/source/blender/gpu/GPU_platform.hh
++++ b/source/blender/gpu/GPU_platform.hh
+@@ -103,6 +103,15 @@ Span<uint8_t> GPU_platform_luid();
+  * if LUID is defined. */
+ uint32_t GPU_platform_luid_node_mask();
+ 
++bool GPU_platform_parse_pci_slot_name(const char *slot_name,
++                                      uint32_t *r_domain,
++                                      uint32_t *r_bus,
++                                      uint32_t *r_device,
++                                      uint32_t *r_function);
++
++/** PCI bus identity of the active device, when exposed by the graphics backend. */
++bool GPU_platform_pci_bus_info(uint32_t *r_domain, uint32_t *r_bus, uint32_t *r_device, uint32_t *r_function);
++
+ /* Intel GPU architecture. */
+ enum class GPUIntelGpuArch : uint32_t {
+   Gen9AndOlder,
+diff --git a/source/blender/gpu/intern/gpu_platform.cc b/source/blender/gpu/intern/gpu_platform.cc
+index 5d6ebb94..a0644a9c 100644
+--- a/source/blender/gpu/intern/gpu_platform.cc
++++ b/source/blender/gpu/intern/gpu_platform.cc
+@@ -10,6 +10,8 @@
+  */
+ 
+ #include <cstdint>
++#include <charconv>
++#include <cstring>
+ 
+ #include "MEM_guardedalloc.h"
+ 
+@@ -111,6 +113,8 @@ void GPUPlatformGlobal::clear()
+   device_uuid.reinitialize(0);
+   device_luid.reinitialize(0);
+   device_luid_node_mask = 0;
++  has_pci_bus_info = false;
++  pci_domain = pci_bus = pci_device = pci_function = 0;
+   initialized = false;
+ }
+ 
+@@ -201,6 +205,47 @@ uint32_t GPU_platform_luid_node_mask()
+   return GPG.device_luid_node_mask;
+ }
+ 
++bool GPU_platform_pci_bus_info(uint32_t *r_domain, uint32_t *r_bus, uint32_t *r_device, uint32_t *r_function)
++{
++  if (!GPG.has_pci_bus_info) {
++    return false;
++  }
++  if (r_domain) *r_domain = GPG.pci_domain;
++  if (r_bus) *r_bus = GPG.pci_bus;
++  if (r_device) *r_device = GPG.pci_device;
++  if (r_function) *r_function = GPG.pci_function;
++  return true;
++}
++
++bool GPU_platform_parse_pci_slot_name(const char *slot_name,
++                                      uint32_t *r_domain,
++                                      uint32_t *r_bus,
++                                      uint32_t *r_device,
++                                      uint32_t *r_function)
++{
++  if (!slot_name || std::strlen(slot_name) != 12 || slot_name[4] != ':' || slot_name[7] != ':' ||
++      slot_name[10] != '.')
++  {
++    return false;
++  }
++  auto parse = [](const char *begin, const char *end, uint32_t &value) {
++    const auto result = std::from_chars(begin, end, value, 16);
++    return result.ec == std::errc() && result.ptr == end;
++  };
++  uint32_t domain, bus, device, function;
++  if (!parse(slot_name, slot_name + 4, domain) || !parse(slot_name + 5, slot_name + 7, bus) ||
++      !parse(slot_name + 8, slot_name + 10, device) || !parse(slot_name + 11, slot_name + 12, function) ||
++      domain > 0xffff || bus > 0xff || device > 0x1f || function > 7)
++  {
++    return false;
++  }
++  if (r_domain) *r_domain = domain;
++  if (r_bus) *r_bus = bus;
++  if (r_device) *r_device = device;
++  if (r_function) *r_function = function;
++  return true;
++}
++
+ GPUIntelGpuArch GPU_platform_get_intel_arch(uint32_t device_id)
+ {
+   /* Source for device IDs:
+diff --git a/source/blender/gpu/intern/gpu_platform_private.hh b/source/blender/gpu/intern/gpu_platform_private.hh
+index 7b644792..b5e6dc8d 100644
+--- a/source/blender/gpu/intern/gpu_platform_private.hh
++++ b/source/blender/gpu/intern/gpu_platform_private.hh
+@@ -40,6 +40,11 @@ class GPUPlatformGlobal {
+   /* A bit field with the nth bit active identifying the nth device with the same LUID. Only
+    * matters if device_luid is defined. */
+   uint32_t device_luid_node_mask;
++  bool has_pci_bus_info = false;
++  uint32_t pci_domain = 0;
++  uint32_t pci_bus = 0;
++  uint32_t pci_device = 0;
++  uint32_t pci_function = 0;
+ 
+   void init(GPUDeviceType gpu_device,
+             GPUOSType os_type,
+diff --git a/source/blender/gpu/opengl/gl_backend.cc b/source/blender/gpu/opengl/gl_backend.cc
+index 41d7097a..57dd870c 100644
+--- a/source/blender/gpu/opengl/gl_backend.cc
++++ b/source/blender/gpu/opengl/gl_backend.cc
+@@ -9,8 +9,17 @@
+ #include <cctype>
+ #include <cstdint>
+ #include <cstdlib>
++#include <cstring>
++#include <fstream>
+ #include <string>
+ 
++#if defined(__linux__)
++#  ifndef EGL_NO_X11
++#    define EGL_NO_X11
++#  endif
++#  include <epoxy/egl.h>
++#endif
++
+ #include "BKE_global.hh"
+ #if defined(WIN32)
+ #  include "BLI_winstuff.hh"
+@@ -360,6 +369,48 @@ void GLBackend::platform_init()
+   GPG.device_luid.reinitialize(0);
+   GPG.device_luid_node_mask = 0;
+ 
++#if defined(__linux__)
++  EGLDisplay egl_display = eglGetCurrentDisplay();
++  if (egl_display != EGL_NO_DISPLAY && epoxy_has_egl_extension(nullptr, "EGL_EXT_device_query")) {
++    EGLAttrib egl_device_attr = 0;
++    if (eglQueryDisplayAttribEXT(egl_display, EGL_DEVICE_EXT, &egl_device_attr)) {
++      EGLDeviceEXT egl_device = reinterpret_cast<EGLDeviceEXT>(egl_device_attr);
++      const char *extensions = eglQueryDeviceStringEXT(egl_device, EGL_EXTENSIONS);
++      const char *drm_path = nullptr;
++      auto has_extension = [extensions](const char *name) {
++        if (!extensions) return false;
++        const std::string list = std::string(" ") + extensions + " ";
++        return list.find(std::string(" ") + name + " ") != std::string::npos;
++      };
++      if (has_extension("EGL_EXT_device_drm")) {
++        drm_path = eglQueryDeviceStringEXT(egl_device, EGL_DRM_DEVICE_FILE_EXT);
++      }
++      if (!drm_path && has_extension("EGL_EXT_device_drm_render_node")) {
++        drm_path = eglQueryDeviceStringEXT(egl_device, 0x3377);
++      }
++      if (drm_path && std::strncmp(drm_path, "/dev/dri/", 9) == 0 &&
++          std::strchr(drm_path + 9, '/') == nullptr)
++      {
++        std::ifstream uevent(std::string("/sys/class/drm/") + (drm_path + 9) + "/device/uevent");
++        std::string line;
++        while (std::getline(uevent, line)) {
++          constexpr char prefix[] = "PCI_SLOT_NAME=";
++          if (line.rfind(prefix, 0) == 0 &&
++              GPU_platform_parse_pci_slot_name(line.c_str() + sizeof(prefix) - 1,
++                                               &GPG.pci_domain,
++                                               &GPG.pci_bus,
++                                               &GPG.pci_device,
++                                               &GPG.pci_function))
++          {
++            GPG.has_pci_bus_info = true;
++            break;
++          }
++        }
++      }
++    }
++  }
++#endif
++
+   if (epoxy_has_gl_extension("GL_EXT_memory_object")) {
+     GLint number_of_devices = 0;
+     glGetIntegerv(GL_NUM_DEVICE_UUIDS_EXT, &number_of_devices);
+diff --git a/source/blender/gpu/vulkan/vk_backend.cc b/source/blender/gpu/vulkan/vk_backend.cc
+index d8ca8e7a..7647798d 100644
+--- a/source/blender/gpu/vulkan/vk_backend.cc
++++ b/source/blender/gpu/vulkan/vk_backend.cc
+@@ -483,6 +483,15 @@ void VKBackend::platform_init(const VKDevice &device)
+ 
+   GPG.device_uuid = Array<uint8_t, 16>(Span<uint8_t>(id_properties.deviceUUID, VK_UUID_SIZE));
+ 
++  if (device.has_pci_bus_info()) {
++    const auto &pci = device.physical_device_pci_bus_info_properties_get();
++    GPG.has_pci_bus_info = true;
++    GPG.pci_domain = pci.pciDomain;
++    GPG.pci_bus = pci.pciBus;
++    GPG.pci_device = pci.pciDevice;
++    GPG.pci_function = pci.pciFunction;
++  }
++
+   if (id_properties.deviceLUIDValid) {
+     GPG.device_luid = Array<uint8_t, 8>(Span<uint8_t>(id_properties.deviceUUID, VK_LUID_SIZE));
+     GPG.device_luid_node_mask = id_properties.deviceNodeMask;
+diff --git a/source/blender/gpu/vulkan/vk_device.cc b/source/blender/gpu/vulkan/vk_device.cc
+index 008f7fd1..32836efc 100644
+--- a/source/blender/gpu/vulkan/vk_device.cc
++++ b/source/blender/gpu/vulkan/vk_device.cc
+@@ -211,6 +211,11 @@ void VKDevice::init_physical_device_properties()
+   vk_physical_device_id_properties_.sType = VK_STRUCTURE_TYPE_PHYSICAL_DEVICE_ID_PROPERTIES;
+   vk_physical_device_properties.pNext = &vk_physical_device_driver_properties_;
+   vk_physical_device_driver_properties_.pNext = &vk_physical_device_id_properties_;
++  has_pci_bus_info_ = supports_extension(VK_EXT_PCI_BUS_INFO_EXTENSION_NAME);
++  if (has_pci_bus_info_) {
++    vk_physical_device_pci_bus_info_properties_.pNext = vk_physical_device_properties.pNext;
++    vk_physical_device_properties.pNext = &vk_physical_device_pci_bus_info_properties_;
++  }
+ 
+   if (supports_extension(VK_KHR_MAINTENANCE_4_EXTENSION_NAME)) {
+     vk_physical_device_maintenance4_properties_.pNext = vk_physical_device_properties.pNext;
+diff --git a/source/blender/gpu/vulkan/vk_device.hh b/source/blender/gpu/vulkan/vk_device.hh
+index 8ca2467f..b41f0ca3 100644
+--- a/source/blender/gpu/vulkan/vk_device.hh
++++ b/source/blender/gpu/vulkan/vk_device.hh
+@@ -233,6 +233,9 @@ class VKDevice : public NonCopyable {
+   VkPhysicalDeviceProperties vk_physical_device_properties_ = {};
+   VkPhysicalDeviceDriverProperties vk_physical_device_driver_properties_ = {};
+   VkPhysicalDeviceIDProperties vk_physical_device_id_properties_ = {};
++  bool has_pci_bus_info_ = false;
++  VkPhysicalDevicePCIBusInfoPropertiesEXT vk_physical_device_pci_bus_info_properties_ = {
++      VK_STRUCTURE_TYPE_PHYSICAL_DEVICE_PCI_BUS_INFO_PROPERTIES_EXT};
+   VkPhysicalDeviceMemoryProperties vk_physical_device_memory_properties_ = {};
+   VkPhysicalDeviceMaintenance4Properties vk_physical_device_maintenance4_properties_ = {
+       VK_STRUCTURE_TYPE_PHYSICAL_DEVICE_MAINTENANCE_4_PROPERTIES};
+@@ -302,6 +305,16 @@ class VKDevice : public NonCopyable {
+     return vk_physical_device_maintenance4_properties_;
+   }
+ 
++  bool has_pci_bus_info() const
++  {
++    return has_pci_bus_info_;
++  }
++
++  const VkPhysicalDevicePCIBusInfoPropertiesEXT &physical_device_pci_bus_info_properties_get() const
++  {
++    return vk_physical_device_pci_bus_info_properties_;
++  }
++
+   const VkPhysicalDeviceIDProperties &physical_device_id_properties_get() const
+   {
+     return vk_physical_device_id_properties_;
+diff --git a/source/blender/gpu/vulkan/vk_pixel_buffer.cc b/source/blender/gpu/vulkan/vk_pixel_buffer.cc
+index 45d6a103..9eea97a9 100644
+--- a/source/blender/gpu/vulkan/vk_pixel_buffer.cc
++++ b/source/blender/gpu/vulkan/vk_pixel_buffer.cc
+@@ -33,7 +33,7 @@ void VKPixelBuffer::create(bool memory_export)
+   buffer_.create(size_,
+                  VK_BUFFER_USAGE_TRANSFER_SRC_BIT | VK_BUFFER_USAGE_TRANSFER_DST_BIT,
+                  VMA_MEMORY_USAGE_AUTO_PREFER_DEVICE,
+-                 VMA_ALLOCATION_CREATE_HOST_ACCESS_SEQUENTIAL_WRITE_BIT,
++                 memory_export ? 0 : VMA_ALLOCATION_CREATE_HOST_ACCESS_SEQUENTIAL_WRITE_BIT,
+                  0.8f,
+                  memory_export,
+                  "PixelBuffer");
+diff --git a/source/blender/nodes/composite/nodes/node_composite_denoise.cc b/source/blender/nodes/composite/nodes/node_composite_denoise.cc
+index 0ea1537c..964012bc 100644
+--- a/source/blender/nodes/composite/nodes/node_composite_denoise.cc
++++ b/source/blender/nodes/composite/nodes/node_composite_denoise.cc
+@@ -159,7 +159,6 @@ class DenoiseOperation : public NodeOperation {
+ 
+ #ifdef WITH_OPENIMAGEDENOISE
+     oidn::DeviceRef device = create_oidn_device(this->context());
+-    device.set("setAffinity", false);
+     device.commit();
+ 
+     /* For GPU, we download the input into a temporary result and mark it to be freed later, and
+diff --git a/intern/cycles/test/device_hip_test.cpp b/intern/cycles/test/device_hip_test.cpp
+new file mode 100644
+index 00000000..a9f7b8a8
+--- /dev/null
++++ b/intern/cycles/test/device_hip_test.cpp
+@@ -0,0 +1,119 @@
++/* SPDX-License-Identifier: Apache-2.0 */
++
++#include <gtest/gtest.h>
++
++#ifdef WITH_HIP
++#  include <string>
++#  ifdef WITH_OPENIMAGEDENOISE
++#    include <OpenImageDenoise/oidn.h>
++#  endif
++
++#  include "device/device.h"
++#  include "device/hip/device.h"
++#  include "device/hip/device_impl.h"
++#  include "util/profiling.h"
++#  include "util/stats.h"
++
++CCL_NAMESPACE_BEGIN
++
++TEST(DeviceHIP, ParseDeviceArch)
++{
++  EXPECT_EQ(hipParseDeviceArch(nullptr), "");
++  EXPECT_EQ(hipParseDeviceArch(""), "");
++  EXPECT_EQ(hipParseDeviceArch("gfx1010:xnack-"), "gfx1010");
++  EXPECT_EQ(hipParseDeviceArch("gfx1030:sramecc-:xnack-"), "gfx1030");
++  EXPECT_EQ(hipParseDeviceArch("gfx1100"), "gfx1100");
++}
++
++TEST(DeviceHIP, CapabilityHelpers)
++{
++  EXPECT_TRUE(hipSupportsComputeCapability(10, 1));
++  EXPECT_FALSE(hipSupportsComputeCapability(9, 0));
++  EXPECT_FALSE(hipIsRDNA2OrNewerCapability(10, 1));
++  EXPECT_FALSE(hipIsRDNA2OrNewerCapability(10, 2));
++  EXPECT_TRUE(hipIsRDNA2OrNewerCapability(10, 3));
++  EXPECT_TRUE(hipIsRDNA2OrNewerCapability(11, 0));
++  EXPECT_TRUE(hipSupportsArchOIDN("gfx1010"));
++  EXPECT_TRUE(hipSupportsArchOIDN("gfx1011"));
++  EXPECT_TRUE(hipSupportsArchOIDN("gfx1012"));
++  EXPECT_FALSE(hipSupportsArchOIDN("gfx900"));
++  EXPECT_FALSE(hipSupportsArchOIDN(""));
++  EXPECT_TRUE(hipSupportsArchOIDN("gfx1030"));
++#  ifdef _WIN32
++  EXPECT_TRUE(hipSupportsDriverVersion(60241512));
++  EXPECT_FALSE(hipSupportsDriverVersion(60241511));
++#  else
++  EXPECT_TRUE(hipSupportsDriverVersion(60342131));
++  EXPECT_FALSE(hipSupportsDriverVersion(60342130));
++#  endif
++}
++
++TEST(DeviceHIP, VulkanInteropDeviceMatching)
++{
++  const uint8_t hip_uuid[16] = {0x58, 0x58};
++  const uint8_t vk_uuid[16] = {0x00, 0x00, 0x12};
++  EXPECT_TRUE(hipMatchesVulkanInteropDevice(true, 0, 0x12, 0, hip_uuid, 16,
++                                             true, 0, 0x12, 0, vk_uuid, 16));
++  EXPECT_FALSE(hipMatchesVulkanInteropDevice(true, 0, 0x13, 0, hip_uuid, 16,
++                                              true, 0, 0x12, 0, hip_uuid, 16));
++  const uint8_t same_uuid[16] = {1, 2, 3};
++  const uint8_t different_uuid[16] = {1, 2, 4};
++  const uint8_t zero_uuid[16] = {};
++  EXPECT_TRUE(hipMatchesVulkanInteropDevice(false, -1, -1, -1, same_uuid, 16,
++                                             true, 0, 0, 0, same_uuid, 16));
++  EXPECT_FALSE(hipMatchesVulkanInteropDevice(false, -1, -1, -1, same_uuid, 16,
++                                              true, 0, 0, 0, different_uuid, 16));
++  EXPECT_FALSE(hipMatchesVulkanInteropDevice(false, -1, -1, -1, zero_uuid, 16,
++                                              true, 0, 0, 0, zero_uuid, 16));
++}
++
++TEST(DeviceHIPHardware, Enumerate)
++{
++  if (!device_hip_init()) {
++    GTEST_SKIP() << "HIP unavailable";
++  }
++
++  vector<DeviceInfo> devices;
++  device_hip_info(devices);
++  const string capabilities = device_hip_capabilities();
++  bool found = false;
++  for (const DeviceInfo &info : devices) {
++    if (info.type != DEVICE_HIP || info.description.find("5700") == string::npos) {
++      continue;
++    }
++    found = true;
++    EXPECT_FALSE(info.use_hardware_raytracing);
++#  if defined(WITH_OPENIMAGEDENOISE) && OIDN_VERSION >= 20300
++    const bool oidn_supported = hipSupportsDeviceOIDN(info.num);
++    EXPECT_EQ((info.denoisers & DENOISER_OPENIMAGEDENOISE) != 0, oidn_supported);
++#    if defined(EXPECT_RDNA1_OIDN)
++    EXPECT_TRUE(oidn_supported);
++#    endif
++    if (oidn_supported) {
++      EXPECT_NE(info.denoisers & DENOISER_OPENIMAGEDENOISE, 0);
++      EXPECT_NE(capabilities.find("hipSupportsDeviceOIDN: true"), string::npos);
++    }
++#  else
++    EXPECT_EQ(info.denoisers & DENOISER_OPENIMAGEDENOISE, 0);
++#  endif
++    EXPECT_NE(capabilities.find("gfx1010"), string::npos);
++    EXPECT_NE(capabilities.find("totalGlobalMem"), string::npos);
++    EXPECT_NE(capabilities.find("HIP driver version"), string::npos);
++    EXPECT_NE(capabilities.find("hipSupportsDevice"), string::npos);
++
++    Stats stats;
++    Profiler profiler;
++    unique_ptr<Device> device = device_hip_create(info, stats, profiler, true);
++    ASSERT_TRUE(device);
++    size_t total = 0, free = 0;
++    static_cast<HIPDevice *>(device.get())->get_device_memory_info(total, free);
++    EXPECT_GT(total, 0u);
++    EXPECT_LE(free, total);
++  }
++  if (!found) {
++    GTEST_SKIP() << "RX 5700 XT (gfx1010) not present";
++  }
++}
++
++CCL_NAMESPACE_END
++#endif
+diff --git a/source/blender/gpu/tests/gpu_platform_test.cc b/source/blender/gpu/tests/gpu_platform_test.cc
+new file mode 100644
+index 00000000..3fe8e81b
+--- /dev/null
++++ b/source/blender/gpu/tests/gpu_platform_test.cc
+@@ -0,0 +1,21 @@
++/* SPDX-License-Identifier: Apache-2.0 */
++
++#include "GPU_platform.hh"
++#include "testing/testing.h"
++
++namespace blender::gpu {
++
++TEST(GPUPlatform, ParsePCISlotName)
++{
++  uint32_t domain = 0, bus = 0, device = 0, function = 0;
++  EXPECT_TRUE(GPU_platform_parse_pci_slot_name("0000:12:00.0", &domain, &bus, &device, &function));
++  EXPECT_EQ(domain, 0u); EXPECT_EQ(bus, 0x12u); EXPECT_EQ(device, 0u); EXPECT_EQ(function, 0u);
++  EXPECT_TRUE(GPU_platform_parse_pci_slot_name("0001:ab:1f.7", nullptr, nullptr, nullptr, nullptr));
++  EXPECT_TRUE(GPU_platform_parse_pci_slot_name("0000:0A:01.0", &domain, nullptr, nullptr, nullptr));
++  EXPECT_FALSE(GPU_platform_parse_pci_slot_name(nullptr, nullptr, nullptr, nullptr, nullptr));
++  for (const char *value : {"", "0000:12:00", "0000:12:00.0extra", "zzzz:12:00.0",
++                            "0000:12:00.8", "0000:12:20.0", "0000:100:00.0", " 0000:12:00.0"})
++    EXPECT_FALSE(GPU_platform_parse_pci_slot_name(value, nullptr, nullptr, nullptr, nullptr));
++}
++
++}  // namespace blender::gpu

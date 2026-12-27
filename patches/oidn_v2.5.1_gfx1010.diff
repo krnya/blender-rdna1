@@ -1,0 +1,263 @@
+diff --git a/devices/CMakeLists.txt b/devices/CMakeLists.txt
+index a0ea112..279c6a5 100644
+--- a/devices/CMakeLists.txt
++++ b/devices/CMakeLists.txt
+@@ -167,6 +167,7 @@ if(OIDN_DEVICE_HIP)
+       -DOIDN_INSTALL_DEPENDENCIES:BOOL=${OIDN_INSTALL_DEPENDENCIES}
+       -DOIDN_ZIP_MODE:BOOL=${OIDN_ZIP_MODE}
+       -DOIDN_LIBRARY_NAME:STRING=${OIDN_LIBRARY_NAME}
++      -DOIDN_LIBRARY_VERSIONED:BOOL=${OIDN_LIBRARY_VERSIONED}
+       -DOIDN_API_NAMESPACE:STRING=${OIDN_API_NAMESPACE}
+       -DOIDN_WARN_AS_ERRORS:BOOL=${OIDN_WARN_AS_ERRORS}
+       -DOIDN_SANITIZER:STRING=${OIDN_SANITIZER}
+diff --git a/devices/cpu/CMakeLists.txt b/devices/cpu/CMakeLists.txt
+index 4cc2594..2eec726 100644
+--- a/devices/cpu/CMakeLists.txt
++++ b/devices/cpu/CMakeLists.txt
+@@ -101,12 +101,6 @@ else()
+     cpu_conv.cpp
+   )
+ 
+-  if(OIDN_ARCH STREQUAL "X64" AND NOT APPLE)
+-    list(APPEND OIDN_CPU_SOURCES
+-      cpu_conv_amx.h
+-      cpu_conv_amx.cpp
+-    )
+-  endif()
+ 
+   list(APPEND OIDN_ISPC_SOURCES_COMMON
+     cpu_conv.ispc
+@@ -114,6 +108,7 @@ else()
+ endif()
+ 
+ add_library(OpenImageDenoise_device_cpu ${OIDN_LIB_TYPE} ${OIDN_CPU_SOURCES} ${OIDN_RESOURCE_FILE})
++target_compile_definitions(OpenImageDenoise_device_cpu PRIVATE OIDN_DISABLE_AMX)
+ 
+ set_target_properties(OpenImageDenoise_device_cpu PROPERTIES
+   OUTPUT_NAME ${OIDN_LIBRARY_NAME}_device_cpu
+@@ -149,11 +144,6 @@ if(OIDN_ARCH STREQUAL "X64" AND NOT APPLE)
+     TARGET_LIST avx512gnr-x16
+   )
+ 
+-  ispc_target_add_sources(OpenImageDenoise_device_cpu
+-    cpu_conv_amx.ispc
+-    TARGET_LIST avx512gnr-x16
+-    COMPILE_OPTIONS --enable-llvm-intrinsics # AMX requires LLVM intrinsics
+-  )
+ 
+   ispc_target_add_sources(OpenImageDenoise_device_cpu
+     cpu_pool_f16.ispc
+diff --git a/devices/cpu/cpu_common.cpp b/devices/cpu/cpu_common.cpp
+index 06decc1..6788e75 100644
+--- a/devices/cpu/cpu_common.cpp
++++ b/devices/cpu/cpu_common.cpp
+@@ -4,7 +4,7 @@
+ #include "cpu_common.h"
+ #if !defined(OIDN_BNNS)
+   #include "cpu_conv_ispc.h"
+-  #if defined(OIDN_ARCH_X64) && !defined(__APPLE__)
++  #if defined(OIDN_ARCH_X64) && !defined(__APPLE__) && !defined(OIDN_DISABLE_AMX)
+     #include "cpu_conv_amx_ispc.h"
+   #endif
+ #endif
+@@ -125,7 +125,7 @@ OIDN_NAMESPACE_BEGIN
+     return acc;
+   }
+ 
+-#if defined(OIDN_ARCH_X64) && !defined(__APPLE__)
++#if defined(OIDN_ARCH_X64) && !defined(__APPLE__) && !defined(OIDN_DISABLE_AMX)
+   Tensor::operator ispc::TensorAccessor4D_OIhwPoQiRoSi()
+   {
+     if (getRank() != 4 || layout != TensorLayout::OIhw2o16i16o2i)
+diff --git a/devices/cpu/cpu_device.cpp b/devices/cpu/cpu_device.cpp
+index 8963307..f609e1a 100644
+--- a/devices/cpu/cpu_device.cpp
++++ b/devices/cpu/cpu_device.cpp
+@@ -128,7 +128,9 @@ OIDN_NAMESPACE_BEGIN
+     #if defined(OIDN_ARCH_X64)
+       if (physicalDevice->arch == CPUArch::AVX512_AMXFP16)
+       {
+-      #if defined(_WIN32)
++      #if defined(OIDN_DISABLE_AMX)
++        physicalDevice->arch = CPUArch::AVX512;
++      #elif defined(_WIN32)
+         // Check whether AMX is enabled by Windows
+         const DWORD64 features = GetEnabledXStateFeatures();
+         if ((features & (1 << XFEATURE_XTILECFG))  == 0 ||
+diff --git a/devices/cpu/cpu_engine.cpp b/devices/cpu/cpu_engine.cpp
+index 338c054..9d22bcb 100644
+--- a/devices/cpu/cpu_engine.cpp
++++ b/devices/cpu/cpu_engine.cpp
+@@ -6,7 +6,7 @@
+ #include "cpu_engine.h"
+ #if !defined(OIDN_BNNS)
+   #include "cpu_conv.h"
+-  #if defined(OIDN_ARCH_X64) && !defined(__APPLE__)
++  #if defined(OIDN_ARCH_X64) && !defined(__APPLE__) && !defined(OIDN_DISABLE_AMX)
+     #include "cpu_conv_amx.h"
+   #endif
+ #endif
+@@ -91,7 +91,7 @@ OIDN_NAMESPACE_BEGIN
+ #if !defined(OIDN_BNNS)
+   Ref<Conv> CPUEngine::newConv(const ConvDesc& desc)
+   {
+-  #if defined(OIDN_ARCH_X64) && !defined(__APPLE__)
++  #if defined(OIDN_ARCH_X64) && !defined(__APPLE__) && !defined(OIDN_DISABLE_AMX)
+     if (device->getArch() == CPUArch::AVX512_AMXFP16)
+       return makeRef<CPUConvAMX>(this, desc);
+     else
+@@ -102,7 +102,7 @@ OIDN_NAMESPACE_BEGIN
+ 
+   Ref<ConcatConv> CPUEngine::newConcatConv(const ConcatConvDesc& desc)
+   {
+-  #if defined(OIDN_ARCH_X64) && !defined(__APPLE__)
++  #if defined(OIDN_ARCH_X64) && !defined(__APPLE__) && !defined(OIDN_DISABLE_AMX)
+     if (device->getArch() == CPUArch::AVX512_AMXFP16)
+       return makeRef<CPUConcatConvAMX>(this, desc);
+     else
+diff --git a/devices/hip/CMakeLists.txt b/devices/hip/CMakeLists.txt
+index b9928b3..e2a78d9 100644
+--- a/devices/hip/CMakeLists.txt
++++ b/devices/hip/CMakeLists.txt
+@@ -25,7 +25,7 @@ include(oidn_common_external)
+ # FIXME: Older versions of the HIP runtime have a bug which may cause a crash if the kernels are
+ # not compiled for all targets detected in the system (it seems mostly APUs/integrated GPUs).
+ # As a workaround, we compile for more targets then we actually support to avoid this crash.
+-set(GPU_TARGETS "gfx902,gfx909,gfx90c,gfx1030,gfx1031,gfx1032,gfx1033,gfx1034,gfx1035,gfx1036,gfx1100,gfx1101,gfx1102,gfx1103,gfx1150,gfx1151,gfx1152,gfx1200,gfx1201" CACHE INTERNAL "")
++set(GPU_TARGETS "gfx1010" CACHE INTERNAL "")
+ set(AMDGPU_TARGETS ${GPU_TARGETS} CACHE INTERNAL "")
+ 
+ # Enable parallel Clang jobs per source file: Clang generates code for each GPU
+@@ -45,7 +45,6 @@ find_package(hip REQUIRED)
+ set(OIDN_HIP_SOURCES
+   ck_conv.h
+   ck_conv_dl.cpp
+-  ck_conv_wmma.cpp
+   hip_conv.h
+   hip_conv.cpp
+   hip_device.h
+@@ -59,6 +58,10 @@ set(OIDN_HIP_SOURCES
+   hip_module.cpp
+ )
+ 
++if(GPU_TARGETS MATCHES "gfx11|gfx12")
++  list(APPEND OIDN_HIP_SOURCES ck_conv_wmma.cpp)
++endif()
++
+ add_library(OpenImageDenoise_device_hip SHARED ${OIDN_HIP_SOURCES} ${OIDN_GPU_SOURCES} ${OIDN_RESOURCE_FILE})
+ 
+ set_target_properties(OpenImageDenoise_device_hip PROPERTIES
+@@ -81,6 +84,8 @@ target_include_directories(OpenImageDenoise_device_hip
+ )
+ 
+ target_compile_definitions(OpenImageDenoise_device_hip PRIVATE
++  OIDN_HIP_COMPILED_TARGETS="${GPU_TARGETS}"
++  OIDN_HIP_NO_WMMA
+   CK_ENABLE_INT8
+   CK_ENABLE_FP16
+   DL_KERNELS
+@@ -88,10 +93,12 @@ target_compile_definitions(OpenImageDenoise_device_hip PRIVATE
+   CK_USE_OCP_FP8
+ )
+ 
+-set_source_files_properties(
+-  ck_conv_wmma.cpp
+-  PROPERTIES COMPILE_FLAGS "-mcumode -mno-wavefrontsize64" # Navi3x optimizations
+-)
++if(GPU_TARGETS MATCHES "gfx11|gfx12")
++  set_source_files_properties(
++    ck_conv_wmma.cpp
++    PROPERTIES COMPILE_FLAGS "-mcumode -mno-wavefrontsize64" # Navi3x optimizations
++  )
++endif()
+ 
+ # Fix error with ROCm 7: constexpr function never produces a constant expression
+ target_compile_options(OpenImageDenoise_device_hip PRIVATE -Wno-invalid-constexpr)
+@@ -104,4 +111,4 @@ endif()
+ 
+ target_link_libraries(OpenImageDenoise_device_hip PRIVATE OpenImageDenoise_core hip::device)
+ oidn_strip_symbols(OpenImageDenoise_device_hip)
+-oidn_install_module(OpenImageDenoise_device_hip)
+\ No newline at end of file
++oidn_install_module(OpenImageDenoise_device_hip)
+diff --git a/devices/hip/ck_conv_dl.cpp b/devices/hip/ck_conv_dl.cpp
+index 1acc8c3..382ead7 100644
+--- a/devices/hip/ck_conv_dl.cpp
++++ b/devices/hip/ck_conv_dl.cpp
+@@ -214,4 +214,13 @@ OIDN_NAMESPACE_BEGIN
+     }
+   }
+ 
+-OIDN_NAMESPACE_END
+\ No newline at end of file
++OIDN_NAMESPACE_END
++#if defined(OIDN_HIP_NO_WMMA)
++OIDN_NAMESPACE_BEGIN
++template<>
++std::vector<CKConvFactory> getCKConvInstances<HIPArch::WMMA>(Activation)
++{
++  return {};
++}
++OIDN_NAMESPACE_END
++#endif
+diff --git a/devices/hip/hip_device.cpp b/devices/hip/hip_device.cpp
+index 1843abd..a570ccd 100644
+--- a/devices/hip/hip_device.cpp
++++ b/devices/hip/hip_device.cpp
+@@ -4,8 +4,29 @@
+ #include "hip_device.h"
+ #include "hip_engine.h"
+ 
++#include <string>
++
+ OIDN_NAMESPACE_BEGIN
+ 
++  static bool isCompiledTarget(const std::string& name)
++  {
++#ifdef OIDN_HIP_COMPILED_TARGETS
++    const std::string targets = OIDN_HIP_COMPILED_TARGETS;
++    size_t begin = 0;
++    while (begin <= targets.size())
++    {
++      size_t end = targets.find_first_of(",;", begin);
++      if (end == std::string::npos) end = targets.size();
++      if (targets.substr(begin, end - begin) == name) return true;
++      if (end == targets.size()) break;
++      begin = end + 1;
++    }
++    return false;
++#else
++    return true;
++#endif
++  }
++
+   void checkError(hipError_t error)
+   {
+     if (error == hipSuccess)
+@@ -96,7 +117,12 @@ OIDN_NAMESPACE_BEGIN
+   HIPArch HIPDevice::getArch(const hipDeviceProp_t& prop)
+   {
+     const std::string name = getArchName(prop);
+-    if (name == "gfx1030" || name == "gfx1031" || name == "gfx1032" || name == "gfx1034" ||
++#ifdef OIDN_HIP_COMPILED_TARGETS
++    if (!isCompiledTarget(name))
++      return HIPArch::Unknown;
++#endif
++    if (name == "gfx1010" || name == "gfx1011" || name == "gfx1012" ||
++        name == "gfx1030" || name == "gfx1031" || name == "gfx1032" || name == "gfx1034" ||
+         name == "gfx1035" || name == "gfx1036")
+       return HIPArch::DL;
+     if (name == "gfx1100" || name == "gfx1101" || name == "gfx1102" || name == "gfx1103" ||
+@@ -249,4 +275,4 @@ OIDN_NAMESPACE_BEGIN
+       subdevice->getEngine()->wait();
+   }
+ 
+-OIDN_NAMESPACE_END
+\ No newline at end of file
++OIDN_NAMESPACE_END
+diff --git a/external/composable_kernel b/external/composable_kernel
+--- a/external/composable_kernel
++++ b/external/composable_kernel
+@@ -1 +1 @@
+-Subproject commit 3e6d21adeb33db1319899a3833113c9caf715358
++Subproject commit 3e6d21adeb33db1319899a3833113c9caf715358-dirty
